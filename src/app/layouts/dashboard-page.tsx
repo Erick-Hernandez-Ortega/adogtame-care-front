@@ -1,5 +1,7 @@
 import type { ReactElement } from 'react';
 
+import { TodayCareSection } from '@/features/care/components/today-care-section';
+import type { TodayCare } from '@/features/care/types/care-view.types';
 import { AddPetLink } from '@/features/pet-management/components/add-pet-link';
 import { PetCollection } from '@/features/pet-management/components/pet-collection';
 import type { PetSummary } from '@/features/pet-management/contracts/pet.contract';
@@ -8,12 +10,14 @@ import { m } from '@/shared/i18n/paraglide/messages.js';
 
 interface DashboardPageProps {
     pets: ApiResult<PetSummary[]>;
+    /** Absent when there is no active pet to ask about. */
+    care: ApiResult<TodayCare> | null;
 }
 
-export function DashboardPage({ pets }: DashboardPageProps): ReactElement {
-    // Without pets, the empty state already offers to add one.
-    const hasPets: boolean =
-        pets.isSuccessful && pets.data.some((pet: PetSummary): boolean => pet.status === 'ACTIVE');
+export function DashboardPage({ pets, care }: DashboardPageProps): ReactElement {
+    const activePets: PetSummary[] = pets.isSuccessful
+        ? pets.data.filter((pet: PetSummary): boolean => pet.status === 'ACTIVE')
+        : [];
 
     return (
         <div className="flex flex-col gap-8">
@@ -26,10 +30,12 @@ export function DashboardPage({ pets }: DashboardPageProps): ReactElement {
                     <h2 id="pets-title" className="text-xl font-semibold">
                         {m.pets_title()}
                     </h2>
-                    {hasPets && <AddPetLink />}
+                    {/* Without pets, the empty state already offers to add one. */}
+                    {activePets.length > 0 && <AddPetLink />}
                 </div>
                 <PetCollection result={pets} />
             </section>
+            {care !== null && <TodayCareSection care={care} pets={activePets} />}
         </div>
     );
 }

@@ -21,3 +21,25 @@ export type OpenCareForm =
     | { mode: 'create' }
     | { mode: 'edit' | 'activity'; routineId: string }
     | null;
+
+/** What this feature needs to know about a pet. */
+export interface CarePet {
+    id: string;
+    name: string;
+}
+
+export interface PetRoutines {
+    petId: string;
+    routines: RoutineProgress[];
+}
+
+export interface PendingRoutine {
+    petId: string;
+    progress: RoutineProgress;
+}
+
+/** Care still to do across several pets. */
+export interface TodayCare {
+    hasRoutines: boolean;
+    pending: PendingRoutine[];
+}

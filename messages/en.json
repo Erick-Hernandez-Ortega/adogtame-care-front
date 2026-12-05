@@ -297,5 +297,10 @@
     "care_error_invalid": "Some details of the routine are not valid.",
     "care_error_not_found": "That routine no longer exists.",
     "care_done_today": "Done today: {completed}",
-    "care_done_this_week": "Done this week: {completed}"
+    "care_done_this_week": "Done this week: {completed}",
+    "care_pending_title": "Pending today",
+    "care_pending_none": "All caught up: nothing is pending.",
+    "care_pending_no_routines": "There are no care routines yet. Add them in the Care section of each pet.",
+    "care_pending_times": "Suggested times: {times}",
+    "care_pending_mark": "Mark done: {title}, {pet}"
 }

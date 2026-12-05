@@ -1,6 +1,11 @@
 import { z } from 'zod';
 
-import type { ActivityLog, CareTarget, RoutineSave } from '../contracts/care-inputs.contract';
+import type {
+    ActivityLog,
+    CareTarget,
+    RoutineSave,
+    TodayCareQuery,
+} from '../contracts/care-inputs.contract';
 import { routineTypeSchema } from './care-routine.schema';
 
 export const careTargetSchema: z.ZodType<CareTarget> = z.strictObject({ petId: z.guid() });
@@ -42,4 +47,8 @@ export const activityLogSchema: z.ZodType<ActivityLog> = z.strictObject({
     completedAt: z.iso.datetime(),
     timezone: z.string().min(1).max(100),
     notes: z.string().max(4000).nullable(),
+});
+
+export const todayCareSchema: z.ZodType<TodayCareQuery> = z.strictObject({
+    petIds: z.array(z.guid()).min(1).max(100),
 });

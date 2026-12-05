@@ -297,5 +297,10 @@
     "care_error_invalid": "Algunos datos de la rutina no son válidos.",
     "care_error_not_found": "Esa rutina ya no existe.",
     "care_done_today": "Hechas hoy: {completed}",
-    "care_done_this_week": "Hechas esta semana: {completed}"
+    "care_done_this_week": "Hechas esta semana: {completed}",
+    "care_pending_title": "Pendientes de hoy",
+    "care_pending_none": "Todo al día: no queda nada pendiente.",
+    "care_pending_no_routines": "Todavía no hay rutinas de cuidado. Agrégalas en la sección Cuidados de cada mascota.",
+    "care_pending_times": "Horas sugeridas: {times}",
+    "care_pending_mark": "Marcar hecha: {title}, {pet}"
 }
