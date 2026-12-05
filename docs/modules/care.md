@@ -13,6 +13,8 @@ time one is done, and the recent history.
   done with a date, a time and optional notes.
 - The history shows what was done in the last 30 days.
 - Care of an archived pet is read only.
+- The dashboard lists, under "Pending today", the routines of every active pet that
+  still have something to do, and lets them be marked as done there.
 
 ## Routes
 
@@ -20,6 +22,8 @@ time one is done, and the recent history.
 | --------------------------- | -------- |
 | `/pets/$petId/care`         | Routines |
 | `/pets/$petId/care/history` | History  |
+
+`/dashboard` composes the pending block in `app`.
 
 ## Backend endpoints
 
@@ -41,13 +45,13 @@ src/features/care/
 ├── contracts/   # Routines, activities, summaries and inputs
 ├── schemas/     # Responses and server function inputs
 ├── constants/   # Weekdays and history length
-├── mappers/     # Forms to bodies, progress and history entries
+├── mappers/     # Forms to bodies, progress, history entries and pending care
 ├── validations/ # Routine and activity forms
 ├── messages/    # Labels, progress wording and errors
 ├── utils/       # Pending check and completion date
 ├── api/         # Fetching, request builders and server functions
 ├── hooks/       # useRoutineForm, useActivityForm
-└── components/  # Routine list, cards, forms and history
+└── components/  # Routines, forms, history and the pending block
 ```
 
 ## Decisions and limitations
@@ -63,7 +67,14 @@ src/features/care/
 - The backend cannot delete routines or activities, and there is no way to correct
   an activity.
 - Suggested times are informative: there are no reminders.
-- The dashboard does not summarize care yet.
+- "Pending" means the backend expects more than what was recorded, today or, for
+  weekly routines without fixed days, this week. Daily work comes first, then by
+  the earliest suggested time.
+- The backend has no view across pets: the dashboard makes one request per active
+  pet for its routines and another for their summary, which counts against the
+  [rate limit](../api-integration.md#rate-limits-behind-the-bff).
+- A pet that stopped being accessible is left out. Any other failure shows an error
+  instead of a partial list.
 
 ## Testing
 

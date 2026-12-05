@@ -10,8 +10,9 @@ It is also a software engineering learning project.
 Current state: base setup, internationalization, UI wrappers, tests, the backend
 client with session handling, the design system, the public landing page, identity (registration, login, logout,
 protected area) and pet management (list, registration, profile, editing,
-archiving, collaborators and invitations), the health records of a pet and its care
-routines and history. A dashboard summary is pending.
+archiving, collaborators and invitations), the health records of a pet, its care
+routines and history and the care pending today on the dashboard. Dashboard summary
+tiles are pending.
 
 ## Read before working
 
