@@ -374,5 +374,7 @@
     "health_error_planned_end": "El fin previsto no puede ser anterior al inicio.",
     "health_error_ended": "Un medicamento completado no puede terminar antes de empezar.",
     "weight_chart_title": "Evolución del peso",
-    "weight_chart_summary": "De {first} kg el {firstDate} a {last} kg el {lastDate}."
+    "weight_chart_summary": "De {first} kg el {firstDate} a {last} kg el {lastDate}.",
+    "pets_search": "Buscar por nombre, raza o especie",
+    "pets_search_none": "Ninguna mascota coincide con la búsqueda."
 }

@@ -374,5 +374,7 @@
     "health_error_planned_end": "The planned end cannot be before the start date.",
     "health_error_ended": "A completed medication cannot end before it started.",
     "weight_chart_title": "Weight over time",
-    "weight_chart_summary": "From {first} kg on {firstDate} to {last} kg on {lastDate}."
+    "weight_chart_summary": "From {first} kg on {firstDate} to {last} kg on {lastDate}.",
+    "pets_search": "Search by name, breed or species",
+    "pets_search_none": "No pet matches the search."
 }

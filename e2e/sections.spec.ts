@@ -21,6 +21,16 @@ test('my pets keeps the archived ones apart', async ({ page, account }): Promise
     await expect(active.getByRole('link', { name: 'Toby' })).toBeVisible();
     await expect(archived.getByRole('link', { name: 'Rex' })).toBeVisible();
     await expect(active.getByRole('link', { name: 'Rex' })).toHaveCount(0);
+
+    const search: Locator = page.getByRole('searchbox', {
+        name: 'Search by name, breed or species',
+    });
+
+    await search.fill('rex');
+    await expect(page.getByRole('link', { name: 'Toby' })).toHaveCount(0);
+    await expect(archived.getByRole('link', { name: 'Rex' })).toBeVisible();
+    await search.fill('zzz');
+    await expect(page.getByRole('status')).toContainText('No pet matches');
 });
 
 test('care across pets marks routines and gathers the history', async ({
