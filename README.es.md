@@ -157,5 +157,6 @@ La documentación técnica está en inglés.
 - [Diseño](docs/design/README.md)
 - [Estándares de código y commits](docs/coding-standards.md)
 - [Integración con el backend](docs/api-integration.md)
+- [Lo que el frontend necesita del backend](docs/backend-gaps.md)
 - [Documentación por módulo](docs/modules/README.md)
 - [Instrucciones para agentes de IA](AGENTS.md)

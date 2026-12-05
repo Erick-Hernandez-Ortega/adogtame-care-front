@@ -44,7 +44,8 @@ only; it is not a security boundary.
 
 ## Known limitations
 
-As reviewed on 2026-12-05. Do not work around these by inventing behavior.
+As reviewed on 2026-12-05. Do not work around these by inventing behavior. What
+the backend would need to remove them is in [backend gaps](backend-gaps.md).
 
 | Limitation                                | Impact on the frontend                                  |
 | ----------------------------------------- | ------------------------------------------------------- |

@@ -153,5 +153,6 @@ wrappers in `src/shared/adogtame-care-ui`, where all customization goes. See
 - [Design](docs/design/README.md)
 - [Coding standards and commits](docs/coding-standards.md)
 - [Backend integration](docs/api-integration.md)
+- [What the frontend needs from the backend](docs/backend-gaps.md)
 - [Module documentation](docs/modules/README.md)
 - [Instructions for AI agents](AGENTS.md)
