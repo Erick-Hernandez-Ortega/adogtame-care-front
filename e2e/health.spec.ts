@@ -1,3 +1,5 @@
+import type { Locator } from '@playwright/test';
+
 import { createPet, post } from './support/backend';
 import type { CreatedRecord, Pet } from './support/backend.types';
 import { expect, test } from './support/fixtures';
@@ -59,4 +61,27 @@ test('dates in the wrong order are explained before saving', async ({
     await pickFirstOfMonth(page, 'Next dose', 1);
     await page.getByRole('button', { name: 'Save record' }).click();
     await expect(page.getByText('The next dose must be after the application date.')).toBeVisible();
+});
+
+test('the weights of a pet are drawn over time', async ({ page, account }): Promise<void> => {
+    const pet: Pet = await createPet(account, 'Toby');
+
+    for (const [measuredDate, weightKg] of [
+        ['2026-01-01', '8'],
+        ['2026-03-01', '10.5'],
+        ['2026-09-01', '12'],
+    ]) {
+        await post(`/pets/${pet.id}/health/weight-records`, account.token, {
+            measuredDate,
+            weightKg,
+        });
+    }
+
+    await open(page, `/pets/${pet.id}/health/weight`);
+
+    const chart: Locator = page.getByRole('figure');
+
+    await expect(chart).toContainText('Weight over time');
+    await chart.getByRole('button', { name: 'March 1, 2026: 10.5 kg' }).focus();
+    await expect(chart.getByText('March 1, 2026', { exact: true })).toBeVisible();
 });

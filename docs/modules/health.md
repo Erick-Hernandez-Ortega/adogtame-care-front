@@ -14,6 +14,8 @@ conditions and veterinary visits.
   an ended one includes its end date and, if discontinued, the reason.
 - Medical conditions can be marked resolved, and reopened.
 - Records of an archived pet are read only.
+- With two weights or more, the weight page draws them over time. Pointing at,
+  tapping or focusing the chart reads each one.
 - The dashboard lists, under "Upcoming vaccines", the next doses of every active
   pet that are late or due within 30 days.
 - "Health", in the sidebar, shows one kind of record of every active pet, to read.
@@ -58,7 +60,7 @@ src/features/health/
 ├── api/         # Request builders, fetching and server functions
 ├── queries/     # The cached records of one pet and kind
 ├── hooks/       # useRecordForm
-└── components/  # One page, list, card and form for every kind, upcoming vaccines and the view across pets
+└── components/  # One page, list, card and form for every kind, upcoming vaccines, the view across pets and the weight chart
 ```
 
 ## Decisions and limitations
@@ -92,7 +94,10 @@ src/features/health/
 - The backend has no view across pets: the dashboard asks for the vaccinations of
   each active pet, which counts against the
   [rate limit](../api-integration.md#rate-limits-behind-the-bff).
-- There are no charts, notifications or attachments.
+- The weight chart is plain SVG and HTML, without a charting library. Time runs to
+  scale; the weight axis does not start at zero. Dots are hidden beyond 30 weights,
+  except the one being read and the latest. The records below it are its table.
+- There are no notifications or attachments.
 
 ## Testing
 

@@ -8,6 +8,7 @@ import type { HealthRecord } from '../contracts/health-record.contract';
 import { HEALTH_KINDS } from '../definitions/health-kinds';
 import { HealthRecords } from './health-records';
 import { HealthSectionNav } from './health-section-nav';
+import { WeightChart } from './weight-chart';
 
 interface HealthPageProps {
     target: RecordTarget;
@@ -22,6 +23,9 @@ export function HealthPage({ target, records, isReadOnly }: HealthPageProps): Re
             <h2 id="health-title" className="text-xl font-semibold">
                 {HEALTH_KINDS[target.kind].getTitle()}
             </h2>
+            {target.kind === 'weight' && records.isSuccessful && (
+                <WeightChart records={records.data} />
+            )}
             {records.isSuccessful ? (
                 <HealthRecords
                     key={`${target.petId}-${target.kind}`}
