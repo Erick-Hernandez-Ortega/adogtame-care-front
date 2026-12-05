@@ -23,6 +23,8 @@ experience must be intuitive, accessible, responsive and maintainable.
 These areas mirror the backend capabilities. Do not invent business functionality
 and do not duplicate backend responsibilities.
 
+`landing` is also a feature: the public, presentation only home page.
+
 ## Screaming Architecture
 
 The code is organized around business capabilities, not technical layers.
@@ -169,3 +171,5 @@ they are popular.
 | Locale in a cookie, not in URLs   | A private application does not need localized URLs for SEO.  |
 | Varlock validates the environment | It already validates types and required values.              |
 | Wrappers over untouched shadcn    | Primitives can be updated without losing our changes.        |
+| Self hosted fonts                 | No requests to third parties on each visit.                  |
+| Light theme only                  | The design defines no dark theme.                            |

@@ -15,9 +15,10 @@ testing and accessibility matter as much as features.
 
 ## Status
 
-Early setup. The base application, internationalization (English and Spanish), UI
-wrappers, tests, the backend client with session handling and the documentation
-exist; no functional area has been implemented yet.
+Early development. The base application, internationalization (English and
+Spanish), UI wrappers, tests, the backend client with session handling, the design
+system and the public landing page exist; no functional area has been implemented
+yet.
 
 ## Planned functionality
 
@@ -103,6 +104,7 @@ wrappers in `src/shared/adogtame-care-ui`, where all customization goes. See
 
 - [Architecture](docs/architecture.md)
 - [UI components](docs/ui-components.md)
+- [Design](docs/design/README.md)
 - [Coding standards and commits](docs/coding-standards.md)
 - [Backend integration](docs/api-integration.md)
 - [Module documentation](docs/modules/README.md)

@@ -4,7 +4,7 @@ globs: src/**/*.tsx,src/shared/ui/**,src/shared/adogtame-care-ui/**
 alwaysApply: false
 ---
 
-Full detail: `docs/ui-components.md`.
+Full detail: `docs/ui-components.md`. Design: `docs/design/`.
 
 - Never edit `src/shared/ui` or `src/shared/lib/utils.ts`. Only the shadcn CLI
   changes them.
@@ -13,3 +13,6 @@ Full detail: `docs/ui-components.md`.
 - One directory per component, one file per part, compound API (`Card.Header`).
 - Document wrapper props with JSDoc and keep the catalog up to date.
 - A new primitive needs a wrapper before use.
+- Use design tokens (`text-primary`, `bg-brand-soft`, `font-heading`), never hex
+  values. Light theme only.
+- Do not build UI for anything listed as unsupported in `docs/design/screens.md`.

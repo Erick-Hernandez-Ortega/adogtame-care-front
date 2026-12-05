@@ -18,8 +18,11 @@ The UI has two layers.
   the compound component.
 - Wrappers follow every [coding standard](coding-standards.md) and document their
   props with JSDoc.
-- Design tokens (colors, radius) are not component changes: they live in
-  `src/shared/styles/globals.css`.
+- Design tokens (colors, fonts, radius) are not component changes: they live in
+  `src/shared/styles/globals.css`. See the
+  [design system](design/design-system.md).
+- shadcn primitives of this style have square corners; the wrappers apply the
+  brand radius, sizes and fonts.
 
 ## Usage
 
@@ -54,6 +57,7 @@ the editor to read its documentation.
 | `InputGroup`      | `input-group/input-group`           | Addon, Button, Text, Input, Textarea                                                                                                |
 | `Label`           | `label/label`                       |                                                                                                                                     |
 | `Loader`          | `loader/loader`                     | Own component, not based on shadcn                                                                                                  |
+| `Logo`            | `logo/logo`                         | Own component; `logo/paw-mark` alone                                                                                                |
 | `Marker`          | `marker/marker`                     | Icon, Content                                                                                                                       |
 | `Message`         | `message/message`                   | Group, Avatar, Content, Header, Footer                                                                                              |
 | `MessageScroller` | `message-scroller/message-scroller` | Provider, Viewport, Content, Item, Button                                                                                           |

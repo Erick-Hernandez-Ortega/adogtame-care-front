@@ -7,8 +7,9 @@ their collaborators. It consumes the existing NestJS REST API
 ([backend repository](https://github.com/Erick-Hernandez-Ortega/adogtame-care-backend)).
 It is also a software engineering learning project.
 
-Current state: base setup, internationalization, UI wrappers, tests and the
-backend client with session handling. No feature is implemented yet.
+Current state: base setup, internationalization, UI wrappers, tests, the backend
+client with session handling, the design system and the public landing page. No
+backend functional area is implemented yet.
 
 ## Read before working
 
@@ -16,6 +17,7 @@ backend client with session handling. No feature is implemented yet.
 - [docs/coding-standards.md](docs/coding-standards.md), the canonical rules
 - [docs/api-integration.md](docs/api-integration.md)
 - [docs/ui-components.md](docs/ui-components.md) before writing UI
+- [docs/design](docs/design/README.md) before designing or styling a screen
 - `docs/modules/<feature>.md` for the feature being changed, if it exists
 
 ## Stack
@@ -51,6 +53,8 @@ Run `check`, `check-types` and `test` after changing code.
 - kebab-case files, camelCase members, UpperCamelCase types and components,
   UPPER_UNDERSCORE_CASE critical constants.
 - One component per file, at most 150 lines; logic in custom hooks.
+- Follow the design system: color and font tokens only, light theme, and no UI for
+  capabilities the backend lacks.
 - No hardcoded user-facing text: English (default) and Spanish, in `messages/`.
 - Environment variables are declared in `.env.schema` (Varlock).
 - Conventional Commits in English, directly on `main`: no branches or pull

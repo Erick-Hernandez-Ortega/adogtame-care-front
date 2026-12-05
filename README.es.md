@@ -17,9 +17,10 @@ funcionalidades.
 
 ## Estado
 
-Configuración inicial. Existen la aplicación base, la internacionalización (inglés
-y español), los wrappers de UI, las pruebas, el cliente del backend con manejo de
-sesión y la documentación; todavía no se ha implementado ningún área funcional.
+Desarrollo inicial. Existen la aplicación base, la internacionalización (inglés y
+español), los wrappers de UI, las pruebas, el cliente del backend con manejo de
+sesión, el sistema de diseño y la portada pública; todavía no se ha implementado
+ningún área funcional.
 
 ## Funcionalidad planeada
 
@@ -108,6 +109,7 @@ La documentación técnica está en inglés.
 
 - [Arquitectura](docs/architecture.md)
 - [Componentes de UI](docs/ui-components.md)
+- [Diseño](docs/design/README.md)
 - [Estándares de código y commits](docs/coding-standards.md)
 - [Integración con el backend](docs/api-integration.md)
 - [Documentación por módulo](docs/modules/README.md)

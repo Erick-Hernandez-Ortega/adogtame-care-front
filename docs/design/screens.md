@@ -1,0 +1,65 @@
+# Screens
+
+Reference: [style-guide.webp](references/style-guide.webp). Update the status when
+a screen is built.
+
+| Screen       | Route       | Status      | Feature          |
+| ------------ | ----------- | ----------- | ---------------- |
+| Landing      | `/`         | Implemented | `landing`        |
+| Login        | `/login`    | Pending     | `identity`       |
+| Registration | `/register` | Pending     | `identity`       |
+| Dashboard    | to decide   | Pending     | to decide        |
+| Pet detail   | to decide   | Pending     | `pet-management` |
+
+## Landing
+
+Header (logo, Home, Features, language, Log in, Sign up), hero with headline,
+description, two actions and photo, four highlights, "Everything you need in one
+place" with four tinted tiles, and a footer with a wave and the motto. See
+[the module document](../modules/landing.md).
+
+## Login
+
+Centered column: logo, "Welcome back", "Log in to continue", email, password with
+visibility toggle, primary button, link to registration, wave at the bottom.
+
+## Registration
+
+Same frame: "Create your account", short description, email, password with
+visibility toggle, password rule checklist, primary button, link to login. The
+backend rule is a length from 12 to 128 characters.
+
+## Dashboard
+
+Dark indigo sidebar (`sidebar` tokens) with the active item marked, greeting, four
+summary tiles (pets, health records, pending activities, collaborators), pet cards
+and upcoming activities. On phones the sidebar becomes a menu.
+
+## Pet detail
+
+Back link, photo, name, species and sex chips, edit action, tabs (Information,
+Health, Care, History), a list of breed, color, sex and microchip, and a "Family
+member since" banner.
+
+## Not supported by the backend
+
+These appear in the boards and are **left out of the interface** until the backend
+supports them. Do not fake them.
+
+| Design element                             | Backend today                                                |
+| ------------------------------------------ | ------------------------------------------------------------ |
+| Google and GitHub login                    | No OAuth                                                     |
+| Forgot password                            | No password reset                                            |
+| Remember me                                | No refresh token; the session lasts as long as the token     |
+| Full name and username on registration     | Only `email` and `password`                                  |
+| Password rules: 8 chars, uppercase, number | 12 to 128 characters, no composition rules                   |
+| User name and avatar, "Hello, Erick"       | No endpoint for the current user                             |
+| Log out                                    | No endpoint; the frontend only deletes its session cookie    |
+| Notifications, messages, calendar, search  | Not available                                                |
+| Scheduled upcoming activities, reminders   | No reminders; check the care endpoints before designing this |
+| Pet photos                                 | No uploads; use a placeholder by species                     |
+| Pricing and FAQ                            | No plans; no content written                                 |
+
+For the same reason the landing says "Only the people you choose have access"
+instead of an absolute security claim, and "Activities and care history" instead
+of reminders.
