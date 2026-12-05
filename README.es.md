@@ -67,9 +67,31 @@ La aplicación corre en [http://localhost:3001](http://localhost:3001).
 | `bun run check-types`  | Construye la app y ejecuta el compilador de TypeScript. |
 | `bun run test`         | Ejecuta las pruebas una vez con Vitest.                 |
 | `bun run test:watch`   | Ejecuta las pruebas en modo observación.                |
+| `bun run test:e2e`     | Ejecuta las pruebas de navegador con Playwright.        |
 | `bun run lint`         | Ejecuta Biome sin modificar archivos.                   |
 | `bun run check`        | Ejecuta Biome y aplica correcciones seguras y formato.  |
 | `bun run env:generate` | Regenera `src/env.ts` a partir de `.env.schema`.        |
+
+## Pruebas de navegador
+
+Playwright recorre los flujos principales en el Chrome instalado en el sistema,
+contra un backend local real. Levantan su propia copia de la app en el puerto 3101.
+
+El backend limita las peticiones y las pruebas superan sus valores por defecto.
+Levanta para ellas una instancia aparte, con límites más altos:
+
+```bash
+# en el backend, después de compilarlo
+PORT=3100 THROTTLE_LIMIT=100000 AUTH_THROTTLE_LIMIT=10000 \
+    LOGIN_ACCOUNT_THROTTLE_LIMIT=10000 pnpm start:prod
+
+# aquí
+API_URL=http://localhost:3100 bun run test:e2e
+```
+
+Dejan cuentas `e2e-…@example.test` y sus datos en la base de ese backend, y se
+niegan a correr contra uno que no sea local. No forman parte del CI, que no tiene
+backend.
 
 ## Integración continua
 

@@ -36,6 +36,7 @@ bun run dev          # http://localhost:3001
 bun run check        # format and lint, applying safe fixes
 bun run check-types  # build and type check
 bun run test         # Vitest (not `bun test`)
+bun run test:e2e     # Playwright, needs a local backend (see README)
 ```
 
 Run `check`, `check-types` and `test` after changing code. GitHub Actions repeats

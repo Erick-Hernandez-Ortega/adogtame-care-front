@@ -138,6 +138,17 @@ Vitest with Testing Library, in a jsdom environment. Run `bun run test`, not
   server nor environment variables. Shared setup lives in `src/shared/testing`.
 - Do not test the shadcn primitives. Test wrappers when they add behavior.
 
+### Browser tests
+
+Playwright, in `e2e/`, run with `bun run test:e2e` as the
+[README](../README.md#browser-tests) explains.
+
+- Cover whole flows against the real backend; leave details to Vitest.
+- Prepare data through the backend (`e2e/support/backend.ts`) and drive in the
+  browser only what the test checks. Each test creates its own account.
+- Open pages with `open`, which waits for the browser to take over, and import
+  `test` from `support/fixtures`, which fails a test on any console error.
+
 ## Dependencies
 
 - Use Bun. Do not use npm, Yarn or pnpm.

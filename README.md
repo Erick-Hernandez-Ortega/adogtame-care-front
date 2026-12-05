@@ -65,9 +65,31 @@ The application runs on [http://localhost:3001](http://localhost:3001).
 | `bun run check-types`  | Builds the app and runs the TypeScript compiler.  |
 | `bun run test`         | Runs the tests once with Vitest.                  |
 | `bun run test:watch`   | Runs the tests in watch mode.                     |
+| `bun run test:e2e`     | Runs the browser tests with Playwright.           |
 | `bun run lint`         | Runs Biome without modifying files.               |
 | `bun run check`        | Runs Biome and applies safe fixes and formatting. |
 | `bun run env:generate` | Regenerates `src/env.ts` from `.env.schema`.      |
+
+## Browser tests
+
+Playwright drives the main flows in the Chrome installed in the system, against a
+real local backend. They start their own copy of the app on port 3101.
+
+The backend limits requests, and the tests exceed its defaults. Run a separate
+instance of it for them, with higher limits:
+
+```bash
+# in the backend, after building it
+PORT=3100 THROTTLE_LIMIT=100000 AUTH_THROTTLE_LIMIT=10000 \
+    LOGIN_ACCOUNT_THROTTLE_LIMIT=10000 pnpm start:prod
+
+# here
+API_URL=http://localhost:3100 bun run test:e2e
+```
+
+They leave `e2e-…@example.test` accounts and their data in the database of that
+backend, and refuse to run against one that is not local. They are not part of CI,
+which has no backend.
 
 ## Continuous integration
 

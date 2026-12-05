@@ -4,7 +4,9 @@
         "src/**/*.tsx",
         "vite.config.ts",
         "vitest.config.ts",
-        "paraglide.config.ts"
+        "paraglide.config.ts",
+        "playwright.config.ts",
+        "e2e/**/*.ts"
     ],
     "compilerOptions": {
         "target": "ES2022",
