@@ -13,6 +13,11 @@ build
 # Generated files
 src/app/route-tree.gen.ts
 src/env.ts
+src/shared/i18n/paraglide
+
+# Inlang cache
+project.inlang/*
+!project.inlang/settings.json
 
 # Environment variables
 .env

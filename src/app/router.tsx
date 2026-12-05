@@ -1,5 +1,6 @@
 import { createRouter as createTanStackRouter } from '@tanstack/react-router';
 
+import { NotFound } from '@/app/layouts/not-found';
 import { Loader } from '@/shared/ui/loader';
 
 import { routeTree } from './route-tree.gen';
@@ -12,7 +13,7 @@ export const getRouter = () => {
         defaultPreloadStaleTime: 0,
         context: {},
         defaultPendingComponent: Loader,
-        defaultNotFoundComponent: () => <div>Not Found</div>,
+        defaultNotFoundComponent: NotFound,
     });
 
     return router;

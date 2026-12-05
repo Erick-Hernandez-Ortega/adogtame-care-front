@@ -6,7 +6,7 @@
         "useIgnoreFile": true
     },
     "files": {
-        "includes": ["**", "!**/route-tree.gen.ts", "!src/env.ts"]
+        "includes": ["**", "!**/route-tree.gen.ts", "!src/env.ts", "!src/shared/i18n/paraglide"]
     },
     "formatter": {
         "enabled": true,

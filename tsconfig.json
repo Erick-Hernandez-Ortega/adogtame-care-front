@@ -9,6 +9,7 @@
         "jsx": "react-jsx",
 
         "allowImportingTsExtensions": true,
+        "allowJs": true,
         "allowSyntheticDefaultImports": true,
         "esModuleInterop": true,
         "isolatedModules": true,

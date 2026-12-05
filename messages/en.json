@@ -1,0 +1,9 @@
+{
+    "$schema": "https://inlang.com/schema/inlang-message-format",
+    "app_name": "Adogtame Care",
+    "app_tagline": "Daily care and health records for your pets, shared with the people you trust.",
+    "navigation_home": "Home",
+    "locale_switcher_label": "Language",
+    "loading": "Loading",
+    "not_found": "Page not found"
+}

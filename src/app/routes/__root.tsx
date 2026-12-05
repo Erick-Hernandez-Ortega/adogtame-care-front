@@ -3,6 +3,8 @@ import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import type { ReactElement } from 'react';
 
 import { AppHeader } from '@/app/layouts/app-header';
+import { m } from '@/shared/i18n/paraglide/messages.js';
+import { getLocale } from '@/shared/i18n/paraglide/runtime.js';
 import appStylesUrl from '@/shared/styles/globals.css?url';
 import { Toaster } from '@/shared/ui/sonner';
 
@@ -13,7 +15,7 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
         meta: [
             { charSet: 'utf-8' },
             { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-            { title: 'Adogtame Care' },
+            { title: m.app_name() },
         ],
         links: [{ rel: 'stylesheet', href: appStylesUrl }],
     }),
@@ -22,7 +24,7 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 
 function RootDocument(): ReactElement {
     return (
-        <html lang="en" className="dark">
+        <html lang={getLocale()} className="dark">
             <head>
                 <HeadContent />
             </head>

@@ -1,0 +1,9 @@
+{
+    "$schema": "https://inlang.com/schema/inlang-message-format",
+    "app_name": "Adogtame Care",
+    "app_tagline": "Cuidados diarios e historial de salud de tus mascotas, compartidos con las personas en quienes confías.",
+    "navigation_home": "Inicio",
+    "locale_switcher_label": "Idioma",
+    "loading": "Cargando",
+    "not_found": "Página no encontrada"
+}
