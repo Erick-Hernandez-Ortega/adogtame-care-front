@@ -20,8 +20,8 @@ funcionalidades.
 Desarrollo inicial. Existen la aplicación base, la internacionalización (inglés y
 español), los wrappers de UI, las pruebas, el cliente del backend con manejo de
 sesión, el sistema de diseño, la portada pública, el registro, inicio y cierre de
-sesión y un área privada para administrar mascotas, colaboradores e invitaciones.
-Faltan los registros de salud y cuidados.
+sesión y un área privada para administrar mascotas, colaboradores, invitaciones y
+registros de salud. Faltan las rutinas de cuidado.
 
 ## Funcionalidad planeada
 

@@ -13,6 +13,7 @@ a screen is built.
 | Pet detail    | `/pets/$petId`               | Implemented | `pet-management` |
 | Collaborators | `/pets/$petId/members`       | Implemented | `pet-management` |
 | Invitation    | `/invitations/$invitationId` | Implemented | `pet-management` |
+| Health        | `/pets/$petId/health/$kind`  | Implemented | `health`         |
 
 ## Landing
 

@@ -51,6 +51,7 @@ src/
     ├── testing/         # Test setup
     ├── api/             # Backend HTTP client, results and the action hook
     ├── date/            # Civil date helpers
+    ├── form/            # Reading and focusing form fields
     ├── session/         # Session cookie
     ├── seo/             # Page head, robots.txt and sitemap builders
     ├── i18n/            # Generated Paraglide runtime and messages

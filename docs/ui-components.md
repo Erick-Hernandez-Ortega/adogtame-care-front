@@ -72,6 +72,7 @@ the editor to read its documentation.
 | `Popover`         | `popover/popover`                   | Trigger, Content                                                                                                                    |
 | `Skeleton`        | `skeleton/skeleton`                 |                                                                                                                                     |
 | `Textarea`        | `textarea/textarea`                 |                                                                                                                                     |
+| `TextareaField`   | `textarea-field/textarea-field`     | Own component: label, area and error                                                                                                |
 | `TextField`       | `text-field/text-field`             | Own component: label, input and error                                                                                               |
 | `Toaster`         | `toaster/toaster`                   |                                                                                                                                     |
 | `Tooltip`         | `tooltip/tooltip`                   | Provider, Trigger, Content                                                                                                          |
