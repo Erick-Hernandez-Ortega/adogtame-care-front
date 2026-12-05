@@ -11,7 +11,6 @@ import { LoadError } from '@/shared/adogtame-care-ui/load-error/load-error';
 import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 import { loadQuery } from '@/shared/query/load-query';
-import type { LoaderCause } from '@/shared/query/types/query.types';
 
 interface PetParams {
     petId: string;
@@ -21,17 +20,23 @@ export const Route = createFileRoute('/_private/pets/$petId')({
     loader: async ({
         context,
         params,
-        cause,
+        location,
     }: {
         context: RouterAppContext;
         params: PetParams;
-        cause: LoaderCause;
+        location: { href: string };
     }): Promise<ApiResult<PetDetail>> => {
         if (!petIdSchema.safeParse(params.petId).success) {
             throw notFound();
         }
 
-        return ensureLoaded(await loadQuery(context.queryClient, petQuery(params.petId), cause));
+        return ensureLoaded(
+            await loadQuery(
+                context.queryClient,
+                petQuery(params.petId),
+                context.isReload(location.href),
+            ),
+        );
     },
     head: ({ loaderData }: { loaderData?: ApiResult<PetDetail> | undefined }) => ({
         meta: [

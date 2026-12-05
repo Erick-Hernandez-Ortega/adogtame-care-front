@@ -28,16 +28,16 @@ describe('loadQuery', (): void => {
         const client: QueryClient = new QueryClient();
         const query: ApiQuery<number> = buildQuery(SUCCESS);
 
-        await loadQuery(client, query, 'enter');
+        await loadQuery(client, query, false);
         vi.advanceTimersByTime(30_000);
-        await loadQuery(client, query, 'enter');
+        await loadQuery(client, query, false);
         expect(query.queryFn).toHaveBeenCalledTimes(1);
 
         vi.advanceTimersByTime(90_000);
-        await loadQuery(client, query, 'stay');
+        await loadQuery(client, query, true);
         expect(query.queryFn).toHaveBeenCalledTimes(1);
 
-        await loadQuery(client, query, 'enter');
+        await loadQuery(client, query, false);
         expect(query.queryFn).toHaveBeenCalledTimes(2);
     });
 
@@ -45,9 +45,9 @@ describe('loadQuery', (): void => {
         const client: QueryClient = new QueryClient();
         const query: ApiQuery<number> = buildQuery(SUCCESS);
 
-        await loadQuery(client, query, 'enter');
+        await loadQuery(client, query, false);
         await client.invalidateQueries({ queryKey: query.queryKey });
-        await loadQuery(client, query, 'stay');
+        await loadQuery(client, query, true);
 
         expect(query.queryFn).toHaveBeenCalledTimes(2);
     });
@@ -56,9 +56,9 @@ describe('loadQuery', (): void => {
         const client: QueryClient = new QueryClient();
         const query: ApiQuery<number> = buildQuery({ isSuccessful: false, errorCode: 'X' });
 
-        await loadQuery(client, query, 'enter');
+        await loadQuery(client, query, false);
         vi.advanceTimersByTime(1);
-        await loadQuery(client, query, 'stay');
+        await loadQuery(client, query, true);
 
         expect(query.queryFn).toHaveBeenCalledTimes(2);
     });

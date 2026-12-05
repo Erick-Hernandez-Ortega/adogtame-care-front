@@ -11,7 +11,7 @@ import type { HealthKindId } from '@/features/health/types/record-kind.types';
 import { isHealthKindId } from '@/features/health/utils/is-health-kind-id';
 import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { loadQuery } from '@/shared/query/load-query';
-import type { ApiQuery, LoaderCause } from '@/shared/query/types/query.types';
+import type { ApiQuery } from '@/shared/query/types/query.types';
 
 interface HealthParams {
     petId: string;
@@ -27,11 +27,11 @@ export const Route = createFileRoute('/_private/pets/$petId/health/$kind')({
     loader: async ({
         context,
         params,
-        cause,
+        location,
     }: {
         context: RouterAppContext;
         params: HealthParams;
-        cause: LoaderCause;
+        location: { href: string };
     }): Promise<HealthData> => {
         const { petId, kind }: HealthParams = params;
 
@@ -41,7 +41,12 @@ export const Route = createFileRoute('/_private/pets/$petId/health/$kind')({
 
         const query: ApiQuery<HealthRecord[]> = healthRecordsQuery({ petId, kind });
 
-        return { kind, records: ensureLoaded(await loadQuery(context.queryClient, query, cause)) };
+        return {
+            kind,
+            records: ensureLoaded(
+                await loadQuery(context.queryClient, query, context.isReload(location.href)),
+            ),
+        };
     },
     component: HealthRoute,
 });

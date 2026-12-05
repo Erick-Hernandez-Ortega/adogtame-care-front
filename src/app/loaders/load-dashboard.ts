@@ -14,15 +14,14 @@ import { petsQuery } from '@/features/pet-management/queries/pets.query';
 import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { getCurrentUtcDate } from '@/shared/date/get-current-utc-date';
 import { loadQuery } from '@/shared/query/load-query';
-import type { LoaderCause } from '@/shared/query/types/query.types';
 
 /** The pets of the account, and what is due for the active ones, pet by pet. */
 export async function loadDashboard(
     queryClient: QueryClient,
-    cause: LoaderCause,
+    isReload: boolean,
 ): Promise<DashboardData> {
     const pets: ApiResult<PetSummary[]> = ensureLoaded(
-        await loadQuery(queryClient, petsQuery(), cause),
+        await loadQuery(queryClient, petsQuery(), isReload),
     );
     const petIds: string[] = pets.isSuccessful
         ? pets.data
@@ -39,7 +38,7 @@ export async function loadDashboard(
             fetchTodayCare(
                 petIds,
                 (petId: string): Promise<ApiResult<RoutineProgress[]>> =>
-                    loadQuery(queryClient, careOverviewQuery(petId), cause),
+                    loadQuery(queryClient, careOverviewQuery(petId), isReload),
             ),
             fetchUpcomingVaccines(
                 petIds,
@@ -47,7 +46,7 @@ export async function loadDashboard(
                     loadQuery(
                         queryClient,
                         healthRecordsQuery({ petId, kind: 'vaccinations' }),
-                        cause,
+                        isReload,
                     ),
                 getCurrentUtcDate(),
             ),

@@ -9,19 +9,24 @@ import { careOverviewQuery } from '@/features/care/queries/care-overview.query';
 import type { RoutineProgress } from '@/features/care/types/care-view.types';
 import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { loadQuery } from '@/shared/query/load-query';
-import type { LoaderCause } from '@/shared/query/types/query.types';
 
 export const Route = createFileRoute('/_private/pets/$petId/care/')({
     loader: async ({
         context,
         params,
-        cause,
+        location,
     }: {
         context: RouterAppContext;
         params: { petId: string };
-        cause: LoaderCause;
+        location: { href: string };
     }): Promise<ApiResult<RoutineProgress[]>> =>
-        ensureLoaded(await loadQuery(context.queryClient, careOverviewQuery(params.petId), cause)),
+        ensureLoaded(
+            await loadQuery(
+                context.queryClient,
+                careOverviewQuery(params.petId),
+                context.isReload(location.href),
+            ),
+        ),
     component: CareRoute,
 });
 

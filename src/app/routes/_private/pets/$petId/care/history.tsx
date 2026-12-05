@@ -11,7 +11,7 @@ import { careHistoryQuery } from '@/features/care/queries/care-history.query';
 import type { CareHistory } from '@/features/care/types/care-view.types';
 import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { loadQuery } from '@/shared/query/load-query';
-import type { ApiQuery, LoaderCause } from '@/shared/query/types/query.types';
+import type { ApiQuery } from '@/shared/query/types/query.types';
 
 export const Route = createFileRoute('/_private/pets/$petId/care/history')({
     validateSearch: (search: Record<string, unknown>): CareHistoryFilters =>
@@ -21,16 +21,18 @@ export const Route = createFileRoute('/_private/pets/$petId/care/history')({
         context,
         params,
         deps,
-        cause,
+        location,
     }: {
         context: RouterAppContext;
         params: { petId: string };
         deps: CareHistoryFilters;
-        cause: LoaderCause;
+        location: { href: string };
     }): Promise<ApiResult<CareHistory>> => {
         const query: ApiQuery<CareHistory> = careHistoryQuery({ petId: params.petId, ...deps });
 
-        return ensureLoaded(await loadQuery(context.queryClient, query, cause));
+        return ensureLoaded(
+            await loadQuery(context.queryClient, query, context.isReload(location.href)),
+        );
     },
     component: CareHistoryRoute,
 });

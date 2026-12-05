@@ -9,19 +9,24 @@ import { petMembersQuery } from '@/features/pet-management/queries/pet-members.q
 import type { PetMember } from '@/features/pet-management/types/pet-member.types';
 import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { loadQuery } from '@/shared/query/load-query';
-import type { LoaderCause } from '@/shared/query/types/query.types';
 
 export const Route = createFileRoute('/_private/pets/$petId/members')({
     loader: async ({
         context,
         params,
-        cause,
+        location,
     }: {
         context: RouterAppContext;
         params: { petId: string };
-        cause: LoaderCause;
+        location: { href: string };
     }): Promise<ApiResult<PetMember[]>> =>
-        ensureLoaded(await loadQuery(context.queryClient, petMembersQuery(params.petId), cause)),
+        ensureLoaded(
+            await loadQuery(
+                context.queryClient,
+                petMembersQuery(params.petId),
+                context.isReload(location.href),
+            ),
+        ),
     component: PetMembersRoute,
 });
 

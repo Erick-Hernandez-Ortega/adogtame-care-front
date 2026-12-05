@@ -1,6 +1,6 @@
-import type { QueryClient, QueryKey } from '@tanstack/react-query';
+import type { QueryClient } from '@tanstack/react-query';
 
-const OWNER_KEY: QueryKey = ['cache-owner'];
+import { CACHE_OWNER_KEY } from '@/app/query/constants/cache.constants';
 
 /**
  * Empties the cache when the session is of another account than the one it was
@@ -9,8 +9,8 @@ const OWNER_KEY: QueryKey = ['cache-owner'];
 export function keepCacheOfAccount(queryClient: QueryClient, accountId: string | undefined): void {
     const owner: string = accountId ?? '';
 
-    if (queryClient.getQueryData(OWNER_KEY) !== owner) {
+    if (queryClient.getQueryData(CACHE_OWNER_KEY) !== owner) {
         queryClient.removeQueries();
-        queryClient.setQueryData(OWNER_KEY, owner);
+        queryClient.setQueryData(CACHE_OWNER_KEY, owner);
     }
 }
