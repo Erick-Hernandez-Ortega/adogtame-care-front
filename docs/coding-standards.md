@@ -149,6 +149,8 @@ Playwright, in `e2e/`, run with `bun run test:e2e` as the
   browser only what the test checks. Each test creates its own account.
 - Open pages with `open`, which waits for the browser to take over, and import
   `test` from `support/fixtures`, which fails a test on any console error.
+- CI runs them in a job of their own. It builds the backend with the backend's
+  tools (pnpm), the one place where Bun is not used.
 
 ## Dependencies
 

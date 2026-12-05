@@ -92,14 +92,15 @@ API_URL=http://localhost:3100 bun run test:e2e
 ```
 
 Dejan cuentas `e2e-…@example.test` y sus datos en la base de ese backend, y se
-niegan a correr contra uno que no sea local. No forman parte del CI, que no tiene
-backend.
+niegan a correr contra uno que no sea local.
 
 ## Integración continua
 
-GitHub Actions ejecuta `lint`, `check-types` y `test` en cada push a `main`
-([workflow](.github/workflows/ci.yml)). Usa una máquina estándar sin cachés ni
-artefactos, gratuita en repositorios públicos.
+GitHub Actions ejecuta dos trabajos en cada push a `main`
+([workflow](.github/workflows/ci.yml)): `lint`, `check-types` y `test`; y las
+pruebas de navegador, contra el `main` más reciente del backend con un PostgreSQL
+desechable. Ambos usan máquinas estándar sin cachés ni artefactos, gratuitas en
+repositorios públicos.
 
 ## Estructura del proyecto
 

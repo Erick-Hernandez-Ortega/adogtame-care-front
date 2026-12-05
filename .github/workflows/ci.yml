@@ -36,3 +36,70 @@ jobs:
             - run: bun run lint
             - run: bun run check-types
             - run: bun run test
+
+    browser:
+        name: Browser tests
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        services:
+            postgres:
+                image: postgres:18-alpine
+                env:
+                    POSTGRES_DB: adogtame_care
+                    POSTGRES_USER: adogtame
+                    # A throwaway database that only lives during this job.
+                    POSTGRES_PASSWORD: adogtame_ci
+                ports:
+                    - 5432:5432
+                options: >-
+                    --health-cmd "pg_isready -U adogtame -d adogtame_care"
+                    --health-interval 5s
+                    --health-timeout 5s
+                    --health-retries 10
+        env:
+            API_URL: http://localhost:3100
+            DATABASE_URL: postgres://adogtame:adogtame_ci@localhost:5432/adogtame_care
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            # The latest backend, so a change that breaks this app shows up here.
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  repository: Erick-Hernandez-Ortega/adogtame-care-backend
+                  path: backend
+                  persist-credentials: false
+            # Out of the way of the tools that scan this project.
+            - run: mv backend "$RUNNER_TEMP/backend"
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: 26
+                  package-manager-cache: false
+            - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+              with:
+                  bun-version-file: package.json
+                  no-cache: true
+            - name: Build the backend and prepare its database
+              run: |
+                  cd "$RUNNER_TEMP/backend"
+                  npm install --global pnpm@10.26.1
+                  pnpm install --frozen-lockfile
+                  pnpm build
+                  pnpm db:migrate
+            - name: Start the backend
+              env:
+                  PORT: 3100
+                  # The tests exceed the default limits.
+                  THROTTLE_LIMIT: 100000
+                  AUTH_THROTTLE_LIMIT: 10000
+                  LOGIN_ACCOUNT_THROTTLE_LIMIT: 10000
+              run: |
+                  cd "$RUNNER_TEMP/backend"
+                  export JWT_ACCESS_TOKEN_SECRET="$(openssl rand -hex 32)"
+                  nohup node dist/main > "$RUNNER_TEMP/backend.log" 2>&1 &
+                  curl --silent --fail --retry 30 --retry-delay 1 --retry-all-errors \
+                      --output /dev/null http://localhost:3100/health/live
+            - run: bun install --frozen-lockfile
+            # Uses the Chrome that comes with the runner.
+            - run: bun run test:e2e
+            - name: Show the backend log
+              if: failure()
+              run: tail --lines 100 "$RUNNER_TEMP/backend.log"

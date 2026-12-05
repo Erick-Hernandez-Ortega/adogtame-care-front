@@ -41,8 +41,8 @@ bun run test:e2e     # Playwright, needs a local backend (see README)
 ```
 
 Run `check`, `check-types` and `test` after changing code. GitHub Actions repeats
-them (with `lint`, which changes nothing) on every push to `main`. Keep CI free:
-standard runners only.
+them (with `lint`, which changes nothing) on every push to `main`, and runs the
+browser tests against the latest backend. Keep CI free: standard runners only.
 
 ## Non-negotiable rules
 
