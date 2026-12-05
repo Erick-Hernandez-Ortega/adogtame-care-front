@@ -18,9 +18,10 @@ const config: PlaywrightTestConfig = defineConfig({
         locale: 'en-US',
         trace: 'retain-on-failure',
     },
-    // Its own port, so it never touches a development server that is already running.
+    // Its own server and port. Vite refuses a second one for a project unless told to,
+    // and a development server may well be running.
     webServer: {
-        command: `bun run dev --port ${APP_PORT} --strictPort`,
+        command: `bun run dev --port ${APP_PORT} --strictPort --bypass-lock`,
         url: APP_URL,
         // biome-ignore lint/style/useNamingConvention: names of environment variables.
         env: { API_URL, SITE_URL: APP_URL },
