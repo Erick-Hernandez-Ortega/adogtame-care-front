@@ -3,12 +3,12 @@ import { type FormEvent, useState } from 'react';
 import type { ApiResult } from '@/shared/api/api-result';
 import { type ApiAction, useApiAction } from '@/shared/api/use-api-action';
 import { getCurrentUtcDate } from '@/shared/date/get-current-utc-date';
+import { focusFirstInvalidField, readFormValues } from '@/shared/form/form-elements';
 
 import { getPetErrorMessage } from '../model/get-pet-error-message';
 import { type ParsedPetForm, parsePetForm } from '../model/parse-pet-form';
 import type { PetRegistration } from '../model/pet-registration';
 import type { PetFieldErrors } from '../model/validate-pet-form';
-import { focusFirstInvalidField, readFormValues } from './pet-form-elements';
 
 export interface PetFormOptions<Saved> {
     send: (pet: PetRegistration) => Promise<ApiResult<Saved>>;
