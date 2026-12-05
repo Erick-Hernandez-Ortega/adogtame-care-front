@@ -19,9 +19,9 @@ export function AccountActions({ isAuthenticated }: AccountActionsProps): ReactE
             <Link to="/login" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
                 {m.log_in()}
             </Link>
-            <a href="/register" className={buttonVariants({ size: 'sm' })}>
+            <Link to="/register" className={buttonVariants({ size: 'sm' })}>
                 {m.sign_up()}
-            </a>
+            </Link>
         </>
     );
 }

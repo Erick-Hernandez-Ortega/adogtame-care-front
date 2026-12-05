@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
 import type { ReactElement } from 'react';
 
@@ -21,10 +22,10 @@ export function HeroSection(): ReactElement {
                     {m.hero_description()}
                 </p>
                 <div className="flex flex-col gap-3 sm:flex-row">
-                    <a href="/register" className={buttonVariants({ size: 'lg' })}>
+                    <Link to="/register" className={buttonVariants({ size: 'lg' })}>
                         {m.hero_primary_action()}
                         <ArrowRight aria-hidden="true" />
-                    </a>
+                    </Link>
                     <a
                         href="#features"
                         className={buttonVariants({ size: 'lg', variant: 'outline' })}

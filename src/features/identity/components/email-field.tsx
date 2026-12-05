@@ -5,7 +5,7 @@ import { InputGroup } from '@/shared/adogtame-care-ui/input-group/input-group';
 import { Label } from '@/shared/adogtame-care-ui/label/label';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import { EMAIL_MAXIMUM_LENGTH } from '../model/login-credentials';
+import { EMAIL_MAXIMUM_LENGTH } from '../model/credentials';
 import { FieldError } from './field-error';
 
 interface EmailFieldProps {

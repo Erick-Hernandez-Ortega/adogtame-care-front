@@ -3,25 +3,20 @@ import type { ReactElement } from 'react';
 import { Button } from '@/shared/adogtame-care-ui/button/button';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import { type LoginForm as LoginFormState, useLoginForm } from '../hooks/use-login-form';
+import type { CredentialsForm } from '../hooks/use-credentials-form';
+import { useLoginForm } from '../hooks/use-login-form';
 import { EmailField } from './email-field';
+import { FormError } from './form-error';
 import { PasswordField } from './password-field';
 
 export function LoginForm(): ReactElement {
-    const form: LoginFormState = useLoginForm();
+    const form: CredentialsForm = useLoginForm();
 
     return (
         <form method="post" noValidate onSubmit={form.handleSubmit} className="flex flex-col gap-4">
             <EmailField error={form.fieldErrors.email} />
-            <PasswordField error={form.fieldErrors.password} />
-            {form.errorMessage !== null && (
-                <p
-                    role="alert"
-                    className="bg-destructive/10 text-destructive rounded-xl px-4 py-3 text-sm"
-                >
-                    {form.errorMessage}
-                </p>
-            )}
+            <PasswordField autoComplete="current-password" error={form.fieldErrors.password} />
+            <FormError message={form.errorMessage} />
             <Button type="submit" size="lg" disabled={!form.isReady || form.isSubmitting}>
                 {form.isSubmitting ? m.identity_logging_in() : m.log_in()}
             </Button>

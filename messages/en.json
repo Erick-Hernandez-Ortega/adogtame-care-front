@@ -66,5 +66,14 @@
     "identity_email_required": "Enter your email.",
     "identity_email_invalid": "Enter a valid email.",
     "identity_password_required": "Enter your password.",
-    "identity_invalid_credentials": "Incorrect email or password."
+    "identity_invalid_credentials": "Incorrect email or password.",
+    "identity_registration_title": "Create your account",
+    "identity_registration_description": "Join our community and take better care of your pet.",
+    "identity_registration_meta_title": "Create account | Adogtame Care",
+    "identity_creating_account": "Creating account…",
+    "identity_has_account": "Already have an account?",
+    "identity_password_rule": "Between {minimum} and {maximum} characters.",
+    "identity_requirement_met": "Requirement met",
+    "identity_email_already_registered": "That email already has an account.",
+    "identity_account_created": "Your account is ready. Log in to continue."
 }

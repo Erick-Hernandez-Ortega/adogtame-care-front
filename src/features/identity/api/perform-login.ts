@@ -3,7 +3,7 @@ import { z } from 'zod';
 import type { ApiClient } from '@/shared/api/api-client';
 import { ApiError } from '@/shared/api/api-error';
 
-import type { LoginCredentials } from '../model/login-credentials';
+import type { Credentials } from '../model/credentials';
 
 export interface LoginSuccess {
     isSuccessful: true;
@@ -18,7 +18,7 @@ export type LoginResult = LoginSuccess | LoginFailure;
 
 export interface PerformLoginInput {
     client: ApiClient;
-    credentials: LoginCredentials;
+    credentials: Credentials;
     startSession: (accessToken: string) => void;
 }
 

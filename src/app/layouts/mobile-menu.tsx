@@ -44,7 +44,7 @@ export function MobileMenu({ isAuthenticated }: MobileMenuProps): ReactElement {
                         <DropdownMenu.Item render={<Link to="/login" />}>
                             {m.log_in()}
                         </DropdownMenu.Item>
-                        <DropdownMenu.Item render={<a href="/register" />}>
+                        <DropdownMenu.Item render={<Link to="/register" />}>
                             {m.sign_up()}
                         </DropdownMenu.Item>
                     </>
