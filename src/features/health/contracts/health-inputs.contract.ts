@@ -17,3 +17,7 @@ export interface RecordChange extends RecordTarget {
     action: RecordTransitionId | 'delete';
     values: RecordValues;
 }
+
+export interface UpcomingVaccinesQuery {
+    petIds: string[];
+}

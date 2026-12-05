@@ -2,6 +2,8 @@ import type { ReactElement } from 'react';
 
 import { TodayCareSection } from '@/features/care/components/today-care-section';
 import type { TodayCare } from '@/features/care/types/care-view.types';
+import { UpcomingVaccinesSection } from '@/features/health/components/upcoming-vaccines-section';
+import type { UpcomingVaccine } from '@/features/health/types/upcoming-vaccine.types';
 import { AddPetLink } from '@/features/pet-management/components/add-pet-link';
 import { PetCollection } from '@/features/pet-management/components/pet-collection';
 import type { PetSummary } from '@/features/pet-management/contracts/pet.contract';
@@ -12,9 +14,11 @@ interface DashboardPageProps {
     pets: ApiResult<PetSummary[]>;
     /** Absent when there is no active pet to ask about. */
     care: ApiResult<TodayCare> | null;
+    /** Absent when there is no active pet to ask about. */
+    vaccines: ApiResult<UpcomingVaccine[]> | null;
 }
 
-export function DashboardPage({ pets, care }: DashboardPageProps): ReactElement {
+export function DashboardPage({ pets, care, vaccines }: DashboardPageProps): ReactElement {
     const activePets: PetSummary[] = pets.isSuccessful
         ? pets.data.filter((pet: PetSummary): boolean => pet.status === 'ACTIVE')
         : [];
@@ -36,6 +40,7 @@ export function DashboardPage({ pets, care }: DashboardPageProps): ReactElement 
                 <PetCollection result={pets} />
             </section>
             {care !== null && <TodayCareSection care={care} pets={activePets} />}
+            {vaccines !== null && <UpcomingVaccinesSection vaccines={vaccines} pets={activePets} />}
         </div>
     );
 }

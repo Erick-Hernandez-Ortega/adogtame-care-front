@@ -302,5 +302,10 @@
     "care_pending_none": "Todo al día: no queda nada pendiente.",
     "care_pending_no_routines": "Todavía no hay rutinas de cuidado. Agrégalas en la sección Cuidados de cada mascota.",
     "care_pending_times": "Horas sugeridas: {times}",
-    "care_pending_mark": "Marcar hecha: {title}, {pet}"
+    "care_pending_mark": "Marcar hecha: {title}, {pet}",
+    "vaccine_upcoming_title": "Próximas vacunas",
+    "vaccine_upcoming_none": "Ninguna dosis vence en los próximos {days} días. Aquí aparecen las vacunas con fecha de próxima dosis.",
+    "vaccine_due_today": "Toca hoy",
+    "vaccine_due_on": "Toca el {date}",
+    "vaccine_overdue": "Atrasada desde el {date}"
 }

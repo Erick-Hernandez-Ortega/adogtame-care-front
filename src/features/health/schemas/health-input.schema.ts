@@ -1,6 +1,11 @@
 import { z } from 'zod';
 
-import type { RecordChange, RecordSave, RecordTarget } from '../contracts/health-inputs.contract';
+import type {
+    RecordChange,
+    RecordSave,
+    RecordTarget,
+    UpcomingVaccinesQuery,
+} from '../contracts/health-inputs.contract';
 import type { RecordValues } from '../contracts/health-record.contract';
 import type { HealthKindId } from '../types/record-kind.types';
 
@@ -42,4 +47,8 @@ export const recordChangeSchema: z.ZodType<RecordChange> = z.strictObject({
     recordId,
     action,
     values,
+});
+
+export const upcomingVaccinesSchema: z.ZodType<UpcomingVaccinesQuery> = z.strictObject({
+    petIds: z.array(z.guid()).min(1).max(100),
 });

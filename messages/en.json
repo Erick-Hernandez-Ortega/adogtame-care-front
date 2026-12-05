@@ -302,5 +302,10 @@
     "care_pending_none": "All caught up: nothing is pending.",
     "care_pending_no_routines": "There are no care routines yet. Add them in the Care section of each pet.",
     "care_pending_times": "Suggested times: {times}",
-    "care_pending_mark": "Mark done: {title}, {pet}"
+    "care_pending_mark": "Mark done: {title}, {pet}",
+    "vaccine_upcoming_title": "Upcoming vaccines",
+    "vaccine_upcoming_none": "No next dose is due in the next {days} days. Vaccines with a next dose date appear here.",
+    "vaccine_due_today": "Due today",
+    "vaccine_due_on": "Due on {date}",
+    "vaccine_overdue": "Overdue since {date}"
 }
