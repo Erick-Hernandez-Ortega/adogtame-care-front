@@ -52,5 +52,19 @@
     "back_home": "Volver al inicio",
     "landing_meta_title": "Adogtame Care | Salud, cuidados y rutinas de tu mascota",
     "landing_meta_description": "Registra la salud de tu perro o gato, organiza sus cuidados y rutinas, y comparte su bienestar con tu familia y amigos.",
-    "social_image_alt": "Adogtame Care, con un golden retriever y un gato atigrado"
+    "social_image_alt": "Adogtame Care, con un golden retriever y un gato atigrado",
+    "log_out": "Cerrar sesión",
+    "identity_login_title": "Bienvenido de nuevo",
+    "identity_login_description": "Inicia sesión para continuar",
+    "identity_login_meta_title": "Iniciar sesión | Adogtame Care",
+    "identity_email_label": "Correo electrónico",
+    "identity_password_label": "Contraseña",
+    "identity_show_password": "Mostrar contraseña",
+    "identity_hide_password": "Ocultar contraseña",
+    "identity_logging_in": "Iniciando sesión…",
+    "identity_no_account": "¿No tienes una cuenta?",
+    "identity_email_required": "Ingresa tu correo.",
+    "identity_email_invalid": "Ingresa un correo válido.",
+    "identity_password_required": "Ingresa tu contraseña.",
+    "identity_invalid_credentials": "Correo o contraseña incorrectos."
 }

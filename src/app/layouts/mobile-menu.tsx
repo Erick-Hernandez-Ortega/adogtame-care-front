@@ -1,17 +1,19 @@
+import { Link } from '@tanstack/react-router';
 import { Menu } from 'lucide-react';
 import type { ReactElement } from 'react';
 
 import { getPublicNavigationLinks, type NavigationLink } from '@/app/layouts/public-navigation';
+import { type LogOut, useLogOut } from '@/features/identity/hooks/use-log-out';
 import { buttonVariants } from '@/shared/adogtame-care-ui/button/button-variants';
 import { DropdownMenu } from '@/shared/adogtame-care-ui/dropdown-menu/dropdown-menu';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-export function MobileMenu(): ReactElement {
-    const links: NavigationLink[] = [
-        ...getPublicNavigationLinks(),
-        { href: '/login', label: m.log_in() },
-        { href: '/register', label: m.sign_up() },
-    ];
+interface MobileMenuProps {
+    isAuthenticated: boolean;
+}
+
+export function MobileMenu({ isAuthenticated }: MobileMenuProps): ReactElement {
+    const { isLoggingOut, handleLogOut }: LogOut = useLogOut();
 
     return (
         <DropdownMenu>
@@ -26,12 +28,26 @@ export function MobileMenu(): ReactElement {
                 <Menu aria-hidden="true" />
             </DropdownMenu.Trigger>
             <DropdownMenu.Content align="end">
-                {links.map(
+                {getPublicNavigationLinks().map(
                     (link: NavigationLink): ReactElement => (
                         <DropdownMenu.Item key={link.href} render={<a href={link.href} />}>
                             {link.label}
                         </DropdownMenu.Item>
                     ),
+                )}
+                {isAuthenticated ? (
+                    <DropdownMenu.Item disabled={isLoggingOut} onClick={handleLogOut}>
+                        {m.log_out()}
+                    </DropdownMenu.Item>
+                ) : (
+                    <>
+                        <DropdownMenu.Item render={<Link to="/login" />}>
+                            {m.log_in()}
+                        </DropdownMenu.Item>
+                        <DropdownMenu.Item render={<a href="/register" />}>
+                            {m.sign_up()}
+                        </DropdownMenu.Item>
+                    </>
                 )}
             </DropdownMenu.Content>
         </DropdownMenu>

@@ -52,5 +52,19 @@
     "back_home": "Back to home",
     "landing_meta_title": "Adogtame Care | Pet health, care and routines",
     "landing_meta_description": "Keep your dog or cat's health records, care routines and history in one place, and share their care with family and friends.",
-    "social_image_alt": "Adogtame Care, with a golden retriever and a tabby cat"
+    "social_image_alt": "Adogtame Care, with a golden retriever and a tabby cat",
+    "log_out": "Log out",
+    "identity_login_title": "Welcome back",
+    "identity_login_description": "Log in to continue",
+    "identity_login_meta_title": "Log in | Adogtame Care",
+    "identity_email_label": "Email",
+    "identity_password_label": "Password",
+    "identity_show_password": "Show password",
+    "identity_hide_password": "Hide password",
+    "identity_logging_in": "Logging in…",
+    "identity_no_account": "Don't have an account?",
+    "identity_email_required": "Enter your email.",
+    "identity_email_invalid": "Enter a valid email.",
+    "identity_password_required": "Enter your password.",
+    "identity_invalid_credentials": "Incorrect email or password."
 }
