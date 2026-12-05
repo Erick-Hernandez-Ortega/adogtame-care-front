@@ -16,12 +16,21 @@ export interface ChoiceGroupProps {
     options: Choice[];
     /** Value selected at first (uncontrolled). */
     defaultValue?: string;
+    /** Values selected at first, when several can be chosen. */
+    defaultValues?: string[];
+    /**
+     * Allows choosing several options, with checkboxes.
+     * @default false
+     */
+    isMultiple?: boolean;
+    /** Called with the option the user just chose. */
+    onValueChange?: (value: string) => void;
     /** Translated problem of the selection. */
     error?: string;
 }
 
 /**
- * Single selection among a few visible options, built on native radio buttons.
+ * Selection among a few visible options, built on native radio buttons or checkboxes.
  *
  * @example
  * <ChoiceGroup legend={m.pet_field_species()} name="species" options={species} />
@@ -43,10 +52,14 @@ export function ChoiceGroup(props: ChoiceGroupProps): ReactElement {
                             className="bg-card has-checked:border-primary has-checked:bg-secondary has-checked:text-secondary-foreground has-focus-visible:ring-ring flex h-11 cursor-pointer items-center rounded-xl border px-5 text-sm font-medium has-focus-visible:ring-2"
                         >
                             <input
-                                type="radio"
+                                type={props.isMultiple ? 'checkbox' : 'radio'}
                                 name={props.name}
                                 value={option.value}
-                                defaultChecked={option.value === props.defaultValue}
+                                defaultChecked={
+                                    option.value === props.defaultValue ||
+                                    props.defaultValues?.includes(option.value)
+                                }
+                                onChange={(): void => props.onValueChange?.(option.value)}
                                 className="sr-only"
                             />
                             {option.label}

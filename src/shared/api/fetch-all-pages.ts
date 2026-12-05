@@ -17,6 +17,7 @@ export async function fetchAllPages<Item>(
     client: ApiClient,
     path: string,
     itemSchema: z.ZodType<Item>,
+    filters: Record<string, string> = {},
 ): Promise<Item[]> {
     const schema: z.ZodType<Page<Item>> = z.object({
         items: z.array(itemSchema),
@@ -28,7 +29,7 @@ export async function fetchAllPages<Item>(
     for (let pageNumber: number = 0; pageNumber < MAXIMUM_PAGES; pageNumber += 1) {
         const page: Page<Item> = await client.request({
             path,
-            query: { limit: PAGE_SIZE, cursor: cursor ?? undefined },
+            query: { ...filters, limit: PAGE_SIZE, cursor: cursor ?? undefined },
             schema,
         });
 
