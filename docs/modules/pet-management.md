@@ -2,8 +2,8 @@
 
 ## Purpose
 
-Pets of an account: listing, registration, profile, editing and archiving.
-Collaborators and invitations are pending.
+Pets of an account: listing, registration, profile, editing, archiving and the
+people who care for them. Invitations are pending.
 
 ## User flows
 
@@ -19,17 +19,21 @@ Collaborators and invitations are pending.
 - Owners of an active pet edit the profile. Emptying an optional field clears it.
 - Owners archive a pet after confirming, and restore it. Archived pets are folded
   under the list on the dashboard; nothing is deleted.
+- Everyone with access sees the members. Owners of an active pet make a
+  collaborator an owner or remove another member. Anyone can leave, except the last
+  owner. Every one of these asks for confirmation.
 - When the list cannot be loaded, the reason is shown with a retry action. An
   expired session goes back to login.
 
 ## Routes
 
-| Route               | Notes                                   |
-| ------------------- | --------------------------------------- |
-| `/dashboard`        | Private. Composes this feature in `app` |
-| `/pets/new`         | Private. Registration form              |
-| `/pets/$petId`      | Private. Profile; loads the pet         |
-| `/pets/$petId/edit` | Private. Edit form                      |
+| Route                  | Notes                                   |
+| ---------------------- | --------------------------------------- |
+| `/dashboard`           | Private. Composes this feature in `app` |
+| `/pets/new`            | Private. Registration form              |
+| `/pets/$petId`         | Private. Profile; loads the pet         |
+| `/pets/$petId/edit`    | Private. Edit form                      |
+| `/pets/$petId/members` | Private. Collaborators                  |
 
 ## Backend endpoints
 
@@ -43,6 +47,9 @@ means the domain rejected the data.
 fields are kept and `null` clears optional texts.
 
 `POST /pets/:petId/archive` and `/restore` answer without content.
+
+`GET /pets/:petId/members`, `POST …/members/:membershipId/promote`,
+`DELETE …/members/:membershipId` and `POST /pets/:petId/leave` manage members.
 
 ## Structure
 
@@ -58,6 +65,9 @@ src/features/pet-management/
 
 - Every page of the list is requested, up to ten.
 - The endpoint returns archived pets too; the dashboard separates them.
+- There is no `/me` endpoint, so the BFF reads the account id of the access token to
+  mark which member is the user. Account ids never reach the browser, and the
+  backend still authorizes every change.
 - The list carries no birth information, so cards show species and breed instead of
   age. Asking each profile would spend the shared
   [rate limit](../api-integration.md#rate-limits-behind-the-bff).
