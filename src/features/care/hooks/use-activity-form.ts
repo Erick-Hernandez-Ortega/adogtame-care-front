@@ -6,6 +6,7 @@ import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { useApiAction } from '@/shared/api/use-api-action';
 import { focusFirstInvalidField, readFormValues } from '@/shared/form/form-elements';
 import { m } from '@/shared/i18n/paraglide/messages.js';
+import { buildPetKey } from '@/shared/query/build-pet-key';
 
 import { logCareActivity } from '../api/log-care-activity';
 import { parseActivityForm } from '../mappers/parse-activity-form';
@@ -18,7 +19,10 @@ import type {
 } from '../types/care-form.types';
 
 export function useActivityForm(options: ActivityFormOptions): ActivityFormState {
-    const { run, ...action }: ApiAction = useApiAction(getCareErrorMessage);
+    const { run, ...action }: ApiAction = useApiAction(
+        getCareErrorMessage,
+        buildPetKey(options.petId, 'care'),
+    );
     const [fieldErrors, setFieldErrors] = useState<ActivityErrors>({});
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {

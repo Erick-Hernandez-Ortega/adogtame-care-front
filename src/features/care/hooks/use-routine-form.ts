@@ -4,6 +4,7 @@ import type { ApiAction } from '@/shared/api/types/api-action.types';
 import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { useApiAction } from '@/shared/api/use-api-action';
 import { focusFirstInvalidField } from '@/shared/form/form-elements';
+import { buildPetKey } from '@/shared/query/build-pet-key';
 
 import { saveCareRoutine } from '../api/save-care-routine';
 import { parseRoutineForm } from '../mappers/parse-routine-form';
@@ -16,7 +17,10 @@ import type {
 } from '../types/care-form.types';
 
 export function useRoutineForm({ petId, routine, onDone }: RoutineFormOptions): RoutineFormState {
-    const { run, ...action }: ApiAction = useApiAction(getCareErrorMessage);
+    const { run, ...action }: ApiAction = useApiAction(
+        getCareErrorMessage,
+        buildPetKey(petId, 'care'),
+    );
     const [fieldErrors, setFieldErrors] = useState<RoutineErrors>({});
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
