@@ -1,5 +1,11 @@
 {
-    "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"],
+    "include": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "vite.config.ts",
+        "vitest.config.ts",
+        "paraglide.config.ts"
+    ],
     "compilerOptions": {
         "target": "ES2022",
         "module": "ESNext",

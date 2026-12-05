@@ -5,6 +5,8 @@ import { varlockVitePlugin } from '@varlock/vite-integration';
 import viteReact from '@vitejs/plugin-react';
 import { defineConfig, type UserConfig } from 'vite';
 
+import { PARAGLIDE_OPTIONS } from './paraglide.config.ts';
+
 const config: UserConfig = defineConfig({
     server: {
         port: 3001,
@@ -14,14 +16,7 @@ const config: UserConfig = defineConfig({
     },
     plugins: [
         varlockVitePlugin({ ssrInjectMode: 'auto-load' }),
-        paraglideVitePlugin({
-            project: './project.inlang',
-            outdir: './src/shared/i18n/paraglide',
-            outputStructure: 'message-modules',
-            strategy: ['cookie', 'preferredLanguage', 'baseLocale'],
-            cookieSameSite: 'lax',
-            cookieSecure: 'auto',
-        }),
+        paraglideVitePlugin(PARAGLIDE_OPTIONS),
         tailwindcss(),
         tanstackStart({
             server: {

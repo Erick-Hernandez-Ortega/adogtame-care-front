@@ -7,6 +7,8 @@
         "build": "vite build",
         "serve": "vite preview",
         "check-types": "vite build && tsc --noEmit",
+        "test": "vitest run",
+        "test:watch": "vitest",
         "check": "biome check --write .",
         "lint": "biome check .",
         "env:generate": "varlock codegen",
@@ -46,6 +48,7 @@
         "jsdom": "^31.0.0",
         "typescript": "^6.0.3",
         "vite": "^8.3.8",
+        "vitest": "^5.1.2",
         "web-vitals": "^6.2.3"
     },
     "packageManager": "bun@1.4.4"
