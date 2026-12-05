@@ -55,7 +55,7 @@ the editor to read its documentation.
 | `ConfirmButton`   | `confirm-button/confirm-button`     | Own component: asks before acting                                                                                                   |
 | `DateField`       | `date-field/date-field`             | Own component: date picker in a form                                                                                                |
 | `DetailList`      | `detail-list/detail-list`           | Own component                                                                                                                       |
-| `ChoiceGroup`     | `choice-group/choice-group`         | Own component, native radios                                                                                                        |
+| `ChoiceGroup`     | `choice-group/choice-group`         | Own component, native radios or checkboxes                                                                                          |
 | `DropdownMenu`    | `dropdown-menu/dropdown-menu`       | Trigger, Portal, Content, Group, Label, Item, CheckboxItem, RadioGroup, RadioItem, Separator, Shortcut, Sub, SubTrigger, SubContent |
 | `Empty`           | `empty/empty`                       | Header, Media, Title, Description, Content                                                                                          |
 | `FieldError`      | `field-error/field-error`           | Own component                                                                                                                       |

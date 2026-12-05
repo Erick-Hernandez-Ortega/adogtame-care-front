@@ -3,17 +3,18 @@
 Reference: [style-guide.webp](references/style-guide.webp). Update the status when
 a screen is built.
 
-| Screen        | Route                        | Status      | Feature          |
-| ------------- | ---------------------------- | ----------- | ---------------- |
-| Landing       | `/`                          | Implemented | `landing`        |
-| Login         | `/login`                     | Implemented | `identity`       |
-| Registration  | `/register`                  | Implemented | `identity`       |
-| Dashboard     | `/dashboard`                 | Partial     | `pet-management` |
-| New pet       | `/pets/new`                  | Implemented | `pet-management` |
-| Pet detail    | `/pets/$petId`               | Implemented | `pet-management` |
-| Collaborators | `/pets/$petId/members`       | Implemented | `pet-management` |
-| Invitation    | `/invitations/$invitationId` | Implemented | `pet-management` |
-| Health        | `/pets/$petId/health/$kind`  | Implemented | `health`         |
+| Screen        | Route                                   | Status      | Feature          |
+| ------------- | --------------------------------------- | ----------- | ---------------- |
+| Landing       | `/`                                     | Implemented | `landing`        |
+| Login         | `/login`                                | Implemented | `identity`       |
+| Registration  | `/register`                             | Implemented | `identity`       |
+| Dashboard     | `/dashboard`                            | Partial     | `pet-management` |
+| New pet       | `/pets/new`                             | Implemented | `pet-management` |
+| Pet detail    | `/pets/$petId`                          | Implemented | `pet-management` |
+| Collaborators | `/pets/$petId/members`                  | Implemented | `pet-management` |
+| Invitation    | `/invitations/$invitationId`            | Implemented | `pet-management` |
+| Health        | `/pets/$petId/health/$kind`             | Implemented | `health`         |
+| Care          | `/pets/$petId/care`, `.../care/history` | Implemented | `care`           |
 
 ## Landing
 
@@ -40,7 +41,7 @@ backend rule is a length from 12 to 128 characters.
 ## Dashboard
 
 Built: sidebar with the home section, greeting and the pet list. Pending: the other
-sidebar sections, each with its pages; summary tiles and upcoming activities, with
+sidebar sections, each with its pages; summary tiles and upcoming activities from
 health and care.
 
 Dark indigo sidebar (`sidebar` tokens) with the active item marked, greeting, four

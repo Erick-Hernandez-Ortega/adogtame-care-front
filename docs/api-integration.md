@@ -46,15 +46,16 @@ only; it is not a security boundary.
 
 As reviewed on 2026-12-05. Do not work around these by inventing behavior.
 
-| Limitation                          | Impact on the frontend                                  |
-| ----------------------------------- | ------------------------------------------------------- |
-| No CORS configuration               | All calls go through the BFF.                           |
-| No refresh token or logout endpoint | Sessions end with the token; logout clears the cookie.  |
-| No current account (`/me`) endpoint | There is no account profile to display.                 |
-| `GET /pets` omits birth information | Lists cannot show ages.                                 |
-| No endpoint to list invitations     | No inbox or pending list: invitations travel as a link. |
-| No invitation email delivery yet    | Invitees are not notified by the system.                |
-| Rate limits are per source IP       | See below.                                              |
+| Limitation                                | Impact on the frontend                                  |
+| ----------------------------------------- | ------------------------------------------------------- |
+| No CORS configuration                     | All calls go through the BFF.                           |
+| No refresh token or logout endpoint       | Sessions end with the token; logout clears the cookie.  |
+| No current account (`/me`) endpoint       | There is no account profile to display.                 |
+| `GET /pets` omits birth information       | Lists cannot show ages.                                 |
+| No endpoint to list invitations           | No inbox or pending list: invitations travel as a link. |
+| No invitation email delivery yet          | Invitees are not notified by the system.                |
+| Routines and activities cannot be deleted | There is no delete action; activities cannot be edited. |
+| Rate limits are per source IP             | See below.                                              |
 
 ### Rate limits behind the BFF
 
