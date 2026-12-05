@@ -49,8 +49,10 @@ the editor to read its documentation.
 | `Attachment`      | `attachment/attachment`             | Group, Media, Content, Title, Description, Actions, Action, Trigger                                                                 |
 | `Bubble`          | `bubble/bubble`                     | Group, Content, Reactions                                                                                                           |
 | `Button`          | `button/button`                     |                                                                                                                                     |
+| `Calendar`        | `calendar/calendar`                 |                                                                                                                                     |
 | `Card`            | `card/card`                         | Header, Title, Description, Action, Content, Footer                                                                                 |
 | `Checkbox`        | `checkbox/checkbox`                 |                                                                                                                                     |
+| `DateField`       | `date-field/date-field`             | Own component: date picker in a form                                                                                                |
 | `DetailList`      | `detail-list/detail-list`           | Own component                                                                                                                       |
 | `ChoiceGroup`     | `choice-group/choice-group`         | Own component, native radios                                                                                                        |
 | `DropdownMenu`    | `dropdown-menu/dropdown-menu`       | Trigger, Portal, Content, Group, Label, Item, CheckboxItem, RadioGroup, RadioItem, Separator, Shortcut, Sub, SubTrigger, SubContent |
@@ -66,6 +68,7 @@ the editor to read its documentation.
 | `Marker`          | `marker/marker`                     | Icon, Content                                                                                                                       |
 | `Message`         | `message/message`                   | Group, Avatar, Content, Header, Footer                                                                                              |
 | `MessageScroller` | `message-scroller/message-scroller` | Provider, Viewport, Content, Item, Button                                                                                           |
+| `Popover`         | `popover/popover`                   | Trigger, Content                                                                                                                    |
 | `Skeleton`        | `skeleton/skeleton`                 |                                                                                                                                     |
 | `Textarea`        | `textarea/textarea`                 |                                                                                                                                     |
 | `TextField`       | `text-field/text-field`             | Own component: label, input and error                                                                                               |

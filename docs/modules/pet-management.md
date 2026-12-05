@@ -60,6 +60,7 @@ src/features/pet-management/
 - There are no photos; the species illustrates the card.
 - A breed typed here is sent as `CUSTOM`: there is no catalog of known breeds. An
   untouched breed keeps its kind when editing.
+- Birth dates are picked from a calendar with month and year selectors.
 - The birth date is required and cannot be later than today in UTC, as the backend
   decides it. Unknown birthdays are entered as approximate.
 
