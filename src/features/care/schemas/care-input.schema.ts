@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import type {
     ActivityLog,
+    CareHistoryQuery,
     CareTarget,
     RoutineSave,
     TodayCareQuery,
@@ -9,6 +10,15 @@ import type {
 import { routineTypeSchema } from './care-routine.schema';
 
 export const careTargetSchema: z.ZodType<CareTarget> = z.strictObject({ petId: z.guid() });
+
+export const careHistoryQuerySchema: z.ZodType<CareHistoryQuery> = z
+    .strictObject({
+        petId: z.guid(),
+        routineId: z.guid().optional(),
+        from: z.iso.date().optional(),
+        to: z.iso.date().optional(),
+    })
+    .refine(({ from, to }): boolean => from === undefined || to === undefined || from <= to);
 
 const routine = z.strictObject({
     type: routineTypeSchema,

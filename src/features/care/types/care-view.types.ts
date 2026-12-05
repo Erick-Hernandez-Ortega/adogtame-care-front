@@ -16,6 +16,14 @@ export interface CareHistoryEntry extends CareActivity {
     routineTitle: string;
 }
 
+export interface CareHistory {
+    entries: CareHistoryEntry[];
+    /** Every routine of the pet, to filter by. */
+    routines: CareRoutine[];
+    /** Older records may be missing because the period holds too many. */
+    isTruncated: boolean;
+}
+
 /** The single form open on the care page, if any. */
 export type OpenCareForm =
     | { mode: 'create' }

@@ -63,6 +63,11 @@ Back link, photo, name, species and sex chips, edit action, tabs (Information,
 Health, Care, History), a list of breed, color, sex and microchip, and a "Family
 member since" banner.
 
+## Care history
+
+Not in the boards. A collapsible filter with the routine as native radio buttons and
+two date pickers, above the list of what was done.
+
 ## Not supported by the backend
 
 These appear in the boards and are **left out of the interface** until the backend

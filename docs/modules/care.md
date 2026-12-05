@@ -3,7 +3,7 @@
 ## Purpose
 
 Care routines of a pet (feeding, walks, hygiene and others), the record of each
-time one is done, and the recent history.
+time one is done, and their history.
 
 ## User flows
 
@@ -11,17 +11,18 @@ time one is done, and the recent history.
   and the latest days.
 - Owners and collaborators of an active pet add and edit routines, and mark them as
   done with a date, a time and optional notes.
-- The history shows what was done in the last 30 days.
+- The history shows what was done in the last 30 days, and can be filtered by
+  routine and period.
 - Care of an archived pet is read only.
 - The dashboard lists, under "Pending today", the routines of every active pet that
   still have something to do, and lets them be marked as done there.
 
 ## Routes
 
-| Route                       | Notes    |
-| --------------------------- | -------- |
-| `/pets/$petId/care`         | Routines |
-| `/pets/$petId/care/history` | History  |
+| Route                       | Notes                                          |
+| --------------------------- | ---------------------------------------------- |
+| `/pets/$petId/care`         | Routines                                       |
+| `/pets/$petId/care/history` | History. Optional `routineId`, `from` and `to` |
 
 `/dashboard` composes the pending block in `app`.
 
@@ -34,23 +35,23 @@ Under `/pets/:petId/care/`:
 | `GET`, `POST routines`                    | List and create               |
 | `PATCH routines/:routineId`               | Edit                          |
 | `POST routines/:routineId/activities`     | Mark as done                  |
-| `GET activities?from=`                    | History                       |
+| `GET activities?from=&to=&routineId=`     | History                       |
 | `GET summary?from=&to=` (31 days at most) | Expected and completed counts |
 
 ## Structure
 
 ```text
 src/features/care/
-├── types/       # Routine unions, progress and form shapes
+├── types/       # Routine unions, progress, history and form shapes
 ├── contracts/   # Routines, activities, summaries and inputs
-├── schemas/     # Responses and server function inputs
+├── schemas/     # Responses, server function inputs and the history address
 ├── constants/   # Weekdays and history length
-├── mappers/     # Forms to bodies, progress, history entries and pending care
-├── validations/ # Routine and activity forms
+├── mappers/     # Forms to bodies, progress, history and pending care
+├── validations/ # Routine and activity forms, history period
 ├── messages/    # Labels, progress wording and errors
 ├── utils/       # Pending check and completion date
 ├── api/         # Fetching, request builders and server functions
-├── hooks/       # useRoutineForm, useActivityForm
+├── hooks/       # useRoutineForm, useActivityForm, useHistoryFilters
 └── components/  # Routines, forms, history and the pending block
 ```
 
@@ -67,6 +68,10 @@ src/features/care/
 - The backend cannot delete routines or activities, and there is no way to correct
   an activity.
 - Suggested times are informative: there are no reminders.
+- The history filters live in the address and are applied on the server. Unusable
+  values are ignored. Without a start date it covers the 30 days up to the end date.
+- The history loads at most 1,000 records, the most recent ones, and says so when
+  it reaches that.
 - "Pending" means the backend expects more than what was recorded, today or, for
   weekly routines without fixed days, this week. Daily work comes first, then by
   the earliest suggested time.
@@ -78,5 +83,5 @@ src/features/care/
 
 ## Testing
 
-Form parsing, progress and its wording, and date arithmetic. The pages were checked
+Form parsing, progress and its wording, history filters and date arithmetic. The pages were checked
 against a running backend.

@@ -312,5 +312,17 @@
     "summary_pets": "Active pets",
     "summary_pending_care": "Pending routines",
     "summary_vaccines": "Vaccines to attend",
-    "summary_unavailable": "Not available"
+    "summary_unavailable": "Not available",
+    "care_history_title_period": "Done in the chosen period",
+    "care_history_no_matches": "Nothing recorded matches these filters.",
+    "care_history_truncated": "Only the {count} most recent records are shown. Narrow the dates to see the rest.",
+    "care_filter_title": "Filter",
+    "care_filter_routine": "Routine",
+    "care_filter_all_routines": "All",
+    "care_filter_from": "From",
+    "care_filter_to": "Until",
+    "care_filter_hint": "Without a start date, the 30 days up to the end date are shown.",
+    "care_filter_apply": "Apply filters",
+    "care_filter_clear": "Clear filters",
+    "care_filter_range_error": "The start date cannot be after the end date."
 }

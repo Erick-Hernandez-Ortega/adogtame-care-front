@@ -1,13 +1,9 @@
 import type { z } from 'zod';
 
+import { MAXIMUM_PAGES, PAGE_SIZE } from './constants/pagination.constants';
 import type { Page } from './contracts/page.contract';
 import { buildPageSchema } from './schemas/page.schema';
 import type { ApiClient } from './types/api-client.types';
-
-const PAGE_SIZE: number = 100;
-
-// Guards against a cursor that never ends.
-const MAXIMUM_PAGES: number = 10;
 
 /** Follows the cursor of a paginated backend list. */
 export async function fetchAllPages<Item>(

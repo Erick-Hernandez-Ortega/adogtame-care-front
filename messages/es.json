@@ -312,5 +312,17 @@
     "summary_pets": "Mascotas activas",
     "summary_pending_care": "Rutinas pendientes",
     "summary_vaccines": "Vacunas por atender",
-    "summary_unavailable": "No disponible"
+    "summary_unavailable": "No disponible",
+    "care_history_title_period": "Hecho en el periodo elegido",
+    "care_history_no_matches": "Ningún registro coincide con estos filtros.",
+    "care_history_truncated": "Solo se muestran los {count} registros más recientes. Acorta las fechas para ver el resto.",
+    "care_filter_title": "Filtrar",
+    "care_filter_routine": "Rutina",
+    "care_filter_all_routines": "Todas",
+    "care_filter_from": "Desde",
+    "care_filter_to": "Hasta",
+    "care_filter_hint": "Sin fecha inicial se muestran los 30 días anteriores a la final.",
+    "care_filter_apply": "Aplicar filtros",
+    "care_filter_clear": "Quitar filtros",
+    "care_filter_range_error": "La fecha inicial no puede ser posterior a la final."
 }
