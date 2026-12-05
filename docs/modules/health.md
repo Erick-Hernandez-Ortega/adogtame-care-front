@@ -13,6 +13,8 @@ conditions and veterinary visits.
 - Medications in progress can be completed or discontinued, and reopened.
 - Medical conditions can be marked resolved, and reopened.
 - Records of an archived pet are read only.
+- The dashboard lists, under "Upcoming vaccines", the next doses of every active
+  pet that are late or due within 30 days.
 
 ## Routes
 
@@ -23,6 +25,8 @@ conditions and veterinary visits.
 
 `$kind` is `weight`, `vaccinations`, `medications`, `allergies`, `conditions` or
 `visits`.
+
+`/dashboard` composes the upcoming vaccines block in `app`.
 
 ## Backend endpoints
 
@@ -38,15 +42,15 @@ src/features/health/
 ├── types/       # Record kinds, fields and form state
 ├── contracts/   # Records and server function inputs
 ├── schemas/     # Records and inputs
-├── constants/   # Text limits
+├── constants/   # Text limits and how far ahead doses are announced
 ├── definitions/ # HEALTH_KINDS and one file per kind
-├── mappers/     # Form to values
+├── mappers/     # Form to values and upcoming vaccines
 ├── validations/ # A record field
-├── messages/    # Options, status labels and errors
+├── messages/    # Options, status labels, due dates and errors
 ├── utils/       # Kind guard and date description
 ├── api/         # Request builders, fetching and server functions
 ├── hooks/       # useRecordForm
-└── components/  # A single page, list, card and form for every kind
+└── components/  # One page, list, card and form for every kind, and upcoming vaccines
 ```
 
 ## Decisions and limitations
@@ -59,8 +63,17 @@ src/features/health/
 - Weights are sent as decimal text, as the backend stores them; a decimal comma is
   accepted.
 - Only one form is open at a time.
-- There are no charts, reminders or attachments.
+- Only the latest application of each vaccine says when the next dose is due, so
+  recording a new one replaces the earlier date, even without a next date of its
+  own. Vaccine names are free text: they match ignoring case and extra spaces, so
+  a differently written name counts as another vaccine.
+- Late doses stay listed until a newer application is recorded or the date is
+  changed. "Today" is the UTC date, as for the other health dates.
+- The backend has no view across pets: the dashboard asks for the vaccinations of
+  each active pet, which counts against the
+  [rate limit](../api-integration.md#rate-limits-behind-the-bff).
+- There are no charts, notifications or attachments.
 
 ## Testing
 
-Form parsing and request building. The pages were checked against a running backend.
+Form parsing, request building and which doses are upcoming. The pages were checked against a running backend.

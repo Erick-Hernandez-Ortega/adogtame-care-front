@@ -8,7 +8,7 @@ who care for them and invitations.
 ## User flows
 
 - The dashboard shows the active pets the account owns or helps care for, followed
-  by their [pending care](care.md).
+  by their [pending care](care.md) and [upcoming vaccines](health.md).
 - Pets shared with the account as collaborator are labelled.
 - With no pets, an empty state explains what will appear there and offers to add
   one.
