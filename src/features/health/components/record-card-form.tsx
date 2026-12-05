@@ -1,0 +1,49 @@
+import type { ReactElement } from 'react';
+
+import type { ApiResult } from '@/shared/api/api-result';
+import { m } from '@/shared/i18n/paraglide/messages.js';
+
+import { changeHealthRecord } from '../api/change-health-record';
+import { saveHealthRecord } from '../api/save-health-record';
+import { HEALTH_KINDS } from '../model/health-kinds';
+import type { RecordValues } from '../model/parse-record-form';
+import type { RecordCardProps } from './record-card';
+import { RecordForm } from './record-form';
+
+/** Correction of a record, or the data a change of state asks for. */
+export function RecordCardForm(props: RecordCardProps): ReactElement | null {
+    const { target, record, activeForm, onOpen }: RecordCardProps = props;
+    const close = (): void => onOpen(null);
+
+    if (activeForm?.mode === 'transition') {
+        const { transition } = activeForm;
+
+        return (
+            <RecordForm
+                key={transition.id}
+                title={transition.getLabel()}
+                submitLabel={m.confirm()}
+                fields={transition.fields}
+                onDone={close}
+                send={(values: RecordValues): Promise<ApiResult<null>> =>
+                    changeHealthRecord({
+                        data: { ...target, recordId: record.id, action: transition.id, values },
+                    })
+                }
+            />
+        );
+    }
+
+    return (
+        <RecordForm
+            title={m.health_edit_record()}
+            submitLabel={m.save_changes()}
+            fields={HEALTH_KINDS[target.kind].fields}
+            record={record}
+            onDone={close}
+            send={(values: RecordValues): Promise<ApiResult<null>> =>
+                saveHealthRecord({ data: { ...target, recordId: record.id, values } })
+            }
+        />
+    );
+}
