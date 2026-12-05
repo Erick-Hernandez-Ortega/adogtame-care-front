@@ -11,5 +11,8 @@ Full detail: `docs/architecture.md`.
 - Inside a feature: `components -> hooks -> api -> model`; `model` is framework-free.
 - Route files stay thin.
 - The browser never calls the backend; use server functions (BFF).
-- The session token lives in an `HttpOnly` cookie.
+- The session token lives in an `HttpOnly` cookie (`shared/session`).
+- Call the backend with `createServerApiClient()` inside server functions; catch
+  `ApiError` and return its `code`. See `docs/api-integration.md`.
+- Server-only files end in `.server.ts`.
 - Create directories only when there is code for them.

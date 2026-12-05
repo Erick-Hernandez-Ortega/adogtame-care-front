@@ -18,8 +18,8 @@ funcionalidades.
 ## Estado
 
 Configuración inicial. Existen la aplicación base, la internacionalización (inglés
-y español) y la documentación del proyecto; todavía no se ha implementado ningún
-área funcional.
+y español), los wrappers de UI, las pruebas, el cliente del backend con manejo de
+sesión y la documentación; todavía no se ha implementado ningún área funcional.
 
 ## Funcionalidad planeada
 

@@ -33,6 +33,7 @@ src/
 │   ├── routes/          # TanStack Router file-based routes (thin)
 │   ├── layouts/
 │   ├── router.tsx
+│   ├── start.ts         # Request middleware (CSRF)
 │   └── server.ts        # Server entry (locale middleware)
 ├── features/            # One directory per business capability
 │   └── <feature>/
@@ -44,6 +45,8 @@ src/
     ├── adogtame-care-ui/ # UI components used by the app (wrappers)
     ├── ui/              # shadcn/ui primitives, never edited
     ├── testing/         # Test setup
+    ├── api/             # Backend HTTP client and error handling
+    ├── session/         # Session cookie
     ├── i18n/            # Generated Paraglide runtime and messages
     ├── lib/             # Utilities
     └── styles/          # Global styles and design tokens
@@ -89,12 +92,15 @@ It holds no business rules, no database and no authentication system of its own.
 
 ## Session
 
-- After login, the server stores the access token in a cookie with `HttpOnly`,
-  `Secure` (in production) and `SameSite=Lax`, expiring with the token.
-- There is no refresh token: when the token expires or the API answers `401`,
-  clear the cookie and redirect to login.
-- Logout means clearing the cookie.
-- Mutating server functions must be protected against CSRF.
+- After login, `startSession` stores the access token in the `adogtame_session`
+  cookie: `HttpOnly`, `Secure` in production, `SameSite=Lax`, expiring with the
+  token. The token is not additionally encrypted: scripts cannot read it and the
+  backend verifies its signature.
+- There is no refresh token. When the backend answers `UNAUTHENTICATED`, the
+  server client clears the cookie. Redirecting to login arrives with `identity`.
+- Logout means `endSession`.
+- Server functions are protected against CSRF by the middleware in
+  `src/app/start.ts`; cross site requests receive `403`.
 - Route guards improve the experience; the backend remains the security boundary.
 
 ## Rendering and data

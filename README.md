@@ -15,8 +15,9 @@ testing and accessibility matter as much as features.
 
 ## Status
 
-Early setup. The base application, internationalization (English and Spanish) and
-the project documentation exist; no functional area has been implemented yet.
+Early setup. The base application, internationalization (English and Spanish), UI
+wrappers, tests, the backend client with session handling and the documentation
+exist; no functional area has been implemented yet.
 
 ## Planned functionality
 

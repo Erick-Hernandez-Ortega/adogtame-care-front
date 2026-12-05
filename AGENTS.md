@@ -7,7 +7,8 @@ their collaborators. It consumes the existing NestJS REST API
 ([backend repository](https://github.com/Erick-Hernandez-Ortega/adogtame-care-backend)).
 It is also a software engineering learning project.
 
-Current state: base setup and internationalization. No feature is implemented yet.
+Current state: base setup, internationalization, UI wrappers, tests and the
+backend client with session handling. No feature is implemented yet.
 
 ## Read before working
 

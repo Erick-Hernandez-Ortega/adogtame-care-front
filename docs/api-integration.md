@@ -69,3 +69,30 @@ configuration that forwards the client address, or adjusted limits.
 - Map error codes to translated messages.
 - Follow `nextCursor` to load more; never assume a list is complete.
 - The backend URL is the server-only `API_URL` variable declared in `.env.schema`.
+
+## Calling the backend
+
+Files ending in `.server.ts` never reach the browser. Inside a server function:
+
+```ts
+const client: ApiClient = createServerApiClient();
+const pet: Pet = await client.request({
+    path: `/pets/${encodeURIComponent(petId)}`,
+    schema: petSchema,
+});
+```
+
+| Piece                                           | Responsibility                                    |
+| ----------------------------------------------- | ------------------------------------------------- |
+| `shared/api/api-client.ts`                      | Framework free client: token, timeout, parsing    |
+| `shared/api/create-server-api-client.server.ts` | Client bound to `API_URL` and the current session |
+| `shared/api/api-error.ts`                       | The only error the client throws                  |
+| `shared/api/get-error-message.ts`               | Translated message for cross cutting codes        |
+| `shared/session`                                | Session cookie                                    |
+
+- Requests time out after 10 seconds.
+- Besides backend codes, the client produces `NETWORK_ERROR`, `INVALID_RESPONSE`
+  and `UNEXPECTED_ERROR`.
+- Catch `ApiError` inside server functions and return the `code` as data, so the
+  browser does not depend on how errors are serialized.
+- Each feature translates the codes of its own endpoints.
