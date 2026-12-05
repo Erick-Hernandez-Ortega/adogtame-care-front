@@ -1,0 +1,25 @@
+import { createRouter as createTanStackRouter } from '@tanstack/react-router';
+
+import { Loader } from '@/shared/ui/loader';
+
+import { routeTree } from './route-tree.gen';
+
+// biome-ignore lint/nursery/useExplicitType: the inferred router type is too complex to spell out.
+export const getRouter = () => {
+    const router = createTanStackRouter({
+        routeTree,
+        scrollRestoration: true,
+        defaultPreloadStaleTime: 0,
+        context: {},
+        defaultPendingComponent: Loader,
+        defaultNotFoundComponent: () => <div>Not Found</div>,
+    });
+
+    return router;
+};
+
+declare module '@tanstack/react-router' {
+    interface Register {
+        router: ReturnType<typeof getRouter>;
+    }
+}

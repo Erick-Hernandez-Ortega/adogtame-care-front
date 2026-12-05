@@ -1,3 +1,32 @@
 {
-  "extends": "@adogtame-care-frontend/config/tsconfig.base.json"
+    "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"],
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "lib": ["ES2022", "DOM", "DOM.Iterable"],
+        "types": ["node", "vite/client"],
+        "jsx": "react-jsx",
+
+        "allowImportingTsExtensions": true,
+        "allowSyntheticDefaultImports": true,
+        "esModuleInterop": true,
+        "isolatedModules": true,
+        "noEmit": true,
+        "resolveJsonModule": true,
+        "verbatimModuleSyntax": true,
+
+        "strict": true,
+        "forceConsistentCasingInFileNames": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUncheckedIndexedAccess": true,
+        "noUncheckedSideEffectImports": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "skipLibCheck": true,
+
+        "paths": {
+            "@/*": ["./src/*"]
+        }
+    }
 }

@@ -1,74 +1,195 @@
 {
-  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "vcs": {
-    "enabled": false,
-    "clientKind": "git",
-    "useIgnoreFile": false
-  },
-  "files": {
-    "ignoreUnknown": false,
-    "includes": [
-      "**",
-      "!**/.next",
-      "!**/dist",
-      "!**/.turbo",
-      "!**/.nx",
-      "!**/dev-dist",
-      "!**/.zed",
-      "!**/.vscode",
-      "!**/routeTree.gen.ts",
-      "!**/src-tauri",
-      "!**/.nuxt",
-      "!bts.jsonc",
-      "!**/.expo",
-      "!**/.wrangler",
-      "!**/.alchemy",
-      "!**/.svelte-kit",
-      "!**/wrangler.jsonc",
-      "!**/.source",
-      "!**/convex/_generated"
-    ]
-  },
-  "formatter": {
-    "enabled": true,
-    "indentStyle": "tab"
-  },
-  "assist": { "actions": { "source": { "organizeImports": "on" } } },
-  "linter": {
-    "enabled": true,
-    "rules": {
-      "preset": "recommended",
-      "correctness": {
-        "useExhaustiveDependencies": "info"
-      },
-      "nursery": {
-        "useTailwindSortedClasses": {
-          "level": "warn",
-          "fix": "safe"
-        }
-      },
-      "style": {
-        "noParameterAssign": "error",
-        "useAsConstAssertion": "error",
-        "useDefaultParameterLast": "error",
-        "useEnumInitializers": "error",
-        "useSelfClosingElements": "error",
-        "useSingleVarDeclarator": "error",
-        "noUnusedTemplateLiteral": "error",
-        "useNumberNamespace": "error",
-        "noInferrableTypes": "error",
-        "noUselessElse": "error"
-      }
-    }
-  },
-  "javascript": {
+    "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "includes": ["**", "!**/route-tree.gen.ts", "!src/env.ts"]
+    },
     "formatter": {
-      "quoteStyle": "double"
-    }
-  },
-  "css": {
-    "parser": {
-      "tailwindDirectives": true
-    }
-  }
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 100
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single",
+            "jsxQuoteStyle": "double",
+            "trailingCommas": "all",
+            "semicolons": "always"
+        }
+    },
+    "css": {
+        "parser": {
+            "tailwindDirectives": true
+        }
+    },
+    "assist": {
+        "actions": {
+            "source": {
+                "organizeImports": "on"
+            }
+        }
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "preset": "recommended",
+            "complexity": {
+                "noUselessTypeConstraint": "error"
+            },
+            "performance": {
+                "noBarrelFile": "error"
+            },
+            "suspicious": {
+                "noExplicitAny": "error"
+            },
+            "style": {
+                "noEnum": "error",
+                "noInferrableTypes": "off",
+                "noNestedTernary": "error",
+                "noParameterAssign": "error",
+                "noUselessElse": "error",
+                "useAsConstAssertion": "error",
+                "useBlockStatements": "error",
+                "useConsistentTypeDefinitions": "error",
+                "useDefaultParameterLast": "error",
+                "useExplicitLengthCheck": "off",
+                "useFilenamingConvention": {
+                    "level": "error",
+                    "options": {
+                        "filenameCases": ["kebab-case"]
+                    }
+                },
+                "useNamingConvention": {
+                    "level": "error",
+                    "options": {
+                        "strictCase": false
+                    }
+                },
+                "useNumberNamespace": "error",
+                "useSelfClosingElements": "error",
+                "useSingleVarDeclarator": "error"
+            },
+            "nursery": {
+                "useExplicitType": "warn",
+                "useTailwindSortedClasses": {
+                    "level": "warn",
+                    "fix": "safe"
+                }
+            },
+            "correctness": {
+                "useExhaustiveDependencies": "warn"
+            }
+        }
+    },
+    "overrides": [
+        {
+            "includes": ["**/*.tsx"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noExcessiveLinesPerFile": {
+                            "level": "error",
+                            "options": {
+                                "maxLines": 150
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/shared/**"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": ["@/app/**", "@/features/**"],
+                                        "message": "shared must not depend on app or features."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/features/**"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": ["@/app/**"],
+                                        "message": "features must not depend on app."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/shared/ui/**", "!src/shared/ui/loader.tsx"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noExcessiveLinesPerFile": "off",
+                        "useNamingConvention": "off",
+                        "useBlockStatements": "off",
+                        "noNestedTernary": "off",
+                        "useConsistentTypeDefinitions": "off"
+                    },
+                    "nursery": {
+                        "useExplicitType": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/shared/lib/utils.ts"],
+            "linter": {
+                "rules": {
+                    "performance": {
+                        "noBarrelFile": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/shared/ui/input-group.tsx", "src/shared/ui/label.tsx"],
+            "linter": {
+                "rules": {
+                    "a11y": {
+                        "useSemanticElements": "off",
+                        "useKeyWithClickEvents": "off",
+                        "noLabelWithoutControl": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/app/routes/**"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "useFilenamingConvention": "off"
+                    }
+                }
+            }
+        }
+    ]
 }
