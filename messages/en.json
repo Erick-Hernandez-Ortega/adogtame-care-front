@@ -138,5 +138,10 @@
     "pet_edit_forbidden": "Only the owners of an active pet can edit it.",
     "pet_updated": "Changes saved.",
     "pick_date": "Pick a date",
-    "clear_date": "Clear date"
+    "clear_date": "Clear date",
+    "confirm": "Confirm",
+    "pets_archived": "Archived pets ({count})",
+    "pet_archive": "Archive pet",
+    "pet_archive_question": "Archive {name}? It leaves your list, and nothing is deleted.",
+    "pet_restore": "Restore pet"
 }

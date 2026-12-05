@@ -138,5 +138,10 @@
     "pet_edit_forbidden": "Solo quienes son dueños de una mascota activa pueden editarla.",
     "pet_updated": "Cambios guardados.",
     "pick_date": "Elige una fecha",
-    "clear_date": "Quitar fecha"
+    "clear_date": "Quitar fecha",
+    "confirm": "Confirmar",
+    "pets_archived": "Mascotas archivadas ({count})",
+    "pet_archive": "Archivar mascota",
+    "pet_archive_question": "¿Archivar a {name}? Sale de tu lista y no se borra nada.",
+    "pet_restore": "Restaurar mascota"
 }

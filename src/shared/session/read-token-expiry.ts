@@ -1,24 +1,8 @@
-import { z } from 'zod';
+import { readTokenClaims, type TokenClaims } from './read-token-claims';
 
-const payloadSchema: z.ZodType<{ exp: number }> = z.object({ exp: z.number().int().positive() });
-
-/**
- * Reads the expiry of a JWT without verifying it. Only used to size the cookie:
- * the backend verifies the token on every request.
- */
+/** Expiry of the access token, used to size the cookie. */
 export function readTokenExpiry(token: string): Date | null {
-    const payload: string | undefined = token.split('.')[1];
+    const claims: TokenClaims | null = readTokenClaims(token);
 
-    if (payload === undefined) {
-        return null;
-    }
-
-    try {
-        const json: string = atob(payload.replaceAll('-', '+').replaceAll('_', '/'));
-        const claims: { exp: number } = payloadSchema.parse(JSON.parse(json));
-
-        return new Date(claims.exp * 1000);
-    } catch {
-        return null;
-    }
+    return claims === null ? null : new Date(claims.exp * 1000);
 }

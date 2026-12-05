@@ -1,17 +1,19 @@
 import type { ReactElement } from 'react';
 
-import type { PetListResult } from '@/features/pet-management/api/fetch-active-pets';
 import { AddPetLink } from '@/features/pet-management/components/add-pet-link';
 import { PetCollection } from '@/features/pet-management/components/pet-collection';
+import type { PetSummary } from '@/features/pet-management/model/pet-summary';
+import type { ApiResult } from '@/shared/api/api-result';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 interface DashboardPageProps {
-    pets: PetListResult;
+    pets: ApiResult<PetSummary[]>;
 }
 
 export function DashboardPage({ pets }: DashboardPageProps): ReactElement {
     // Without pets, the empty state already offers to add one.
-    const hasPets: boolean = pets.isSuccessful && pets.pets.length > 0;
+    const hasPets: boolean =
+        pets.isSuccessful && pets.data.some((pet: PetSummary): boolean => pet.status === 'ACTIVE');
 
     return (
         <div className="flex flex-col gap-8">

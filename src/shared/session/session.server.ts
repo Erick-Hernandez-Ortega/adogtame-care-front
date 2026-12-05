@@ -4,6 +4,7 @@ import { ENV } from '@/env';
 import { ApiError, CLIENT_ERROR_CODES } from '@/shared/api/api-error';
 
 import { buildSessionCookieOptions, SESSION_COOKIE_NAME } from './build-session-cookie-options';
+import { readTokenClaims } from './read-token-claims';
 import { readTokenExpiry } from './read-token-expiry';
 
 /** Stores the access token in an `HttpOnly` cookie that expires with it. */
@@ -23,6 +24,13 @@ export function startSession(accessToken: string): void {
 
 export function getAccessToken(): string | undefined {
     return getCookie(SESSION_COOKIE_NAME);
+}
+
+/** Account of the session, to tell the user apart in lists. Never used to authorize. */
+export function getCurrentAccountId(): string | undefined {
+    const token: string | undefined = getAccessToken();
+
+    return token === undefined ? undefined : readTokenClaims(token)?.sub;
 }
 
 export function endSession(): void {

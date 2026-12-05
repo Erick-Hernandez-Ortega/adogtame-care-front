@@ -26,7 +26,7 @@ describe('PetCollection', (): void => {
             <PetCollection
                 result={{
                     isSuccessful: true,
-                    pets: [
+                    data: [
                         {
                             id: '1',
                             name: 'Michi',
@@ -46,8 +46,32 @@ describe('PetCollection', (): void => {
         expect(screen.getByText('Collaborator')).toBeDefined();
     });
 
+    it('folds archived pets away from the active ones', (): void => {
+        render(
+            <PetCollection
+                result={{
+                    isSuccessful: true,
+                    data: [
+                        {
+                            id: '2',
+                            name: 'Rex',
+                            species: 'DOG',
+                            breed: { name: 'Mixed', kind: 'CUSTOM' },
+                            sex: 'MALE',
+                            role: 'OWNER',
+                            status: 'ARCHIVED',
+                        },
+                    ],
+                }}
+            />,
+        );
+
+        expect(screen.getByText('You have no pets yet')).toBeDefined();
+        expect(screen.getByText('Archived pets (1)').closest('details')?.open).toBe(false);
+    });
+
     it('explains an empty account', (): void => {
-        render(<PetCollection result={{ isSuccessful: true, pets: [] }} />);
+        render(<PetCollection result={{ isSuccessful: true, data: [] }} />);
 
         expect(screen.getByText('You have no pets yet')).toBeDefined();
         expect(screen.getByRole('link', { name: 'Add pet' }).getAttribute('href')).toBe(
