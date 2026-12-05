@@ -143,5 +143,20 @@
     "pets_archived": "Mascotas archivadas ({count})",
     "pet_archive": "Archivar mascota",
     "pet_archive_question": "¿Archivar a {name}? Sale de tu lista y no se borra nada.",
-    "pet_restore": "Restaurar mascota"
+    "pet_restore": "Restaurar mascota",
+    "pet_tab_members": "Colaboradores",
+    "members_title": "Quiénes la cuidan",
+    "member_you": "(tú)",
+    "pet_role_owner": "Dueño",
+    "member_promote": "Hacer dueño",
+    "member_promote_question": "¿Hacer dueño a {email}? Podrá administrar esta mascota y sus miembros.",
+    "remove": "Quitar",
+    "member_remove_question": "¿Quitar a {email}? Perderá el acceso a esta mascota.",
+    "pet_leave": "Dejar mascota",
+    "pet_leave_question": "¿Dejar a {name}? Perderás el acceso a esta mascota.",
+    "pet_left": "Dejaste a {name}.",
+    "pet_error_not_available": "Esta mascota no está disponible para ese cambio.",
+    "member_error_not_found": "Esa persona ya no forma parte de esta mascota.",
+    "member_error_self_removal": "Para quitarte, deja la mascota.",
+    "member_error_last_owner": "Una mascota necesita un dueño. Antes haz dueño a alguien más."
 }

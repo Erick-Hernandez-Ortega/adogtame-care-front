@@ -143,5 +143,20 @@
     "pets_archived": "Archived pets ({count})",
     "pet_archive": "Archive pet",
     "pet_archive_question": "Archive {name}? It leaves your list, and nothing is deleted.",
-    "pet_restore": "Restore pet"
+    "pet_restore": "Restore pet",
+    "pet_tab_members": "Collaborators",
+    "members_title": "Who cares for this pet",
+    "member_you": "(you)",
+    "pet_role_owner": "Owner",
+    "member_promote": "Make owner",
+    "member_promote_question": "Make {email} an owner? They will be able to manage this pet and its members.",
+    "remove": "Remove",
+    "member_remove_question": "Remove {email}? They will lose access to this pet.",
+    "pet_leave": "Leave pet",
+    "pet_leave_question": "Leave {name}? You will lose access to this pet.",
+    "pet_left": "You left {name}.",
+    "pet_error_not_available": "This pet is not available for that change.",
+    "member_error_not_found": "That member is no longer part of this pet.",
+    "member_error_self_removal": "To remove yourself, leave the pet.",
+    "member_error_last_owner": "A pet needs an owner. Make someone else an owner first."
 }
