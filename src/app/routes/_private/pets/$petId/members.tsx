@@ -3,14 +3,25 @@ import type { ReactElement } from 'react';
 
 import { ensureLoaded } from '@/app/guards/ensure-loaded';
 import { useLoadedPet } from '@/app/guards/use-loaded-pet';
-import { listPetMembers } from '@/features/pet-management/api/list-pet-members';
+import type { RouterAppContext } from '@/app/types/router.types';
 import { PetMembersPage } from '@/features/pet-management/components/pet-members-page';
+import { petMembersQuery } from '@/features/pet-management/queries/pet-members.query';
 import type { PetMember } from '@/features/pet-management/types/pet-member.types';
 import type { ApiResult } from '@/shared/api/types/api-result.types';
+import { loadQuery } from '@/shared/query/load-query';
+import type { LoaderCause } from '@/shared/query/types/query.types';
 
 export const Route = createFileRoute('/_private/pets/$petId/members')({
-    loader: async ({ params }: { params: { petId: string } }): Promise<ApiResult<PetMember[]>> =>
-        ensureLoaded(await listPetMembers({ data: { petId: params.petId } })),
+    loader: async ({
+        context,
+        params,
+        cause,
+    }: {
+        context: RouterAppContext;
+        params: { petId: string };
+        cause: LoaderCause;
+    }): Promise<ApiResult<PetMember[]>> =>
+        ensureLoaded(await loadQuery(context.queryClient, petMembersQuery(params.petId), cause)),
     component: PetMembersRoute,
 });
 

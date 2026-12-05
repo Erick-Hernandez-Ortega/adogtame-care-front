@@ -3,24 +3,35 @@ import type { ReactElement } from 'react';
 
 import { ensureLoaded } from '@/app/guards/ensure-loaded';
 import { PetFrame } from '@/app/layouts/pet-frame';
-import { getPet } from '@/features/pet-management/api/get-pet';
+import type { RouterAppContext } from '@/app/types/router.types';
 import type { PetDetail } from '@/features/pet-management/contracts/pet.contract';
+import { petQuery } from '@/features/pet-management/queries/pet.query';
 import { petIdSchema } from '@/features/pet-management/schemas/pet-id.schema';
 import { LoadError } from '@/shared/adogtame-care-ui/load-error/load-error';
 import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
+import { loadQuery } from '@/shared/query/load-query';
+import type { LoaderCause } from '@/shared/query/types/query.types';
 
 interface PetParams {
     petId: string;
 }
 
 export const Route = createFileRoute('/_private/pets/$petId')({
-    loader: async ({ params }: { params: PetParams }): Promise<ApiResult<PetDetail>> => {
+    loader: async ({
+        context,
+        params,
+        cause,
+    }: {
+        context: RouterAppContext;
+        params: PetParams;
+        cause: LoaderCause;
+    }): Promise<ApiResult<PetDetail>> => {
         if (!petIdSchema.safeParse(params.petId).success) {
             throw notFound();
         }
 
-        return ensureLoaded(await getPet({ data: { petId: params.petId } }));
+        return ensureLoaded(await loadQuery(context.queryClient, petQuery(params.petId), cause));
     },
     head: ({ loaderData }: { loaderData?: ApiResult<PetDetail> | undefined }) => ({
         meta: [
