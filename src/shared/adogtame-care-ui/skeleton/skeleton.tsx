@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { Skeleton as ShadcnSkeleton } from '@/shared/ui/skeleton';
 
 type ShadcnSkeletonProps = ComponentProps<typeof ShadcnSkeleton>;
@@ -10,8 +11,8 @@ export interface SkeletonProps extends ShadcnSkeletonProps {
     className?: ShadcnSkeletonProps['className'];
 }
 
-function SkeletonRoot(props: SkeletonProps): ReactElement {
-    return <ShadcnSkeleton {...props} />;
+function SkeletonRoot({ className, ...props }: SkeletonProps): ReactElement {
+    return <ShadcnSkeleton className={cn('rounded-lg', className)} {...props} />;
 }
 
 /**

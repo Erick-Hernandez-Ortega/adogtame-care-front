@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { CardDescription as ShadcnCardDescription } from '@/shared/ui/card';
 
 type ShadcnCardDescriptionProps = ComponentProps<typeof ShadcnCardDescription>;
@@ -16,6 +17,6 @@ export interface CardDescriptionProps extends ShadcnCardDescriptionProps {
  * Supporting text under the title.
  * Use it as `Card.Description`.
  */
-export function CardDescription(props: CardDescriptionProps): ReactElement {
-    return <ShadcnCardDescription {...props} />;
+export function CardDescription({ className, ...props }: CardDescriptionProps): ReactElement {
+    return <ShadcnCardDescription className={cn('text-sm', className)} {...props} />;
 }

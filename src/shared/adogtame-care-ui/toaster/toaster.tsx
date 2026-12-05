@@ -8,6 +8,11 @@ type ShadcnToasterProps = ComponentProps<typeof ShadcnToaster>;
 /** Props of `Toaster`. Every other prop of the shadcn primitive is accepted too. */
 export interface ToasterProps extends ShadcnToasterProps {
     /**
+     * Color scheme. The design is light only.
+     * @default 'light'
+     */
+    theme?: ShadcnToasterProps['theme'];
+    /**
      * Colors toasts by type.
      * @default true
      */
@@ -27,12 +32,18 @@ export interface ToasterProps extends ShadcnToasterProps {
 }
 
 function ToasterRoot({
+    theme = 'light',
     richColors = true,
     containerAriaLabel = m.notifications(),
     ...props
 }: ToasterProps): ReactElement {
     return (
-        <ShadcnToaster richColors={richColors} containerAriaLabel={containerAriaLabel} {...props} />
+        <ShadcnToaster
+            theme={theme}
+            richColors={richColors}
+            containerAriaLabel={containerAriaLabel}
+            {...props}
+        />
     );
 }
 

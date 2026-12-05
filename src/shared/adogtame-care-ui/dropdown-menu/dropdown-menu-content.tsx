@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { DropdownMenuContent as ShadcnDropdownMenuContent } from '@/shared/ui/dropdown-menu';
 
 type ShadcnDropdownMenuContentProps = ComponentProps<typeof ShadcnDropdownMenuContent>;
@@ -27,7 +28,7 @@ export interface DropdownMenuContentProps extends ShadcnDropdownMenuContentProps
      */
     alignOffset?: ShadcnDropdownMenuContentProps['alignOffset'];
     /** Extra classes, merged after the component's own styles. */
-    className?: ShadcnDropdownMenuContentProps['className'];
+    className?: string;
     /** Content rendered inside. */
     children?: ShadcnDropdownMenuContentProps['children'];
 }
@@ -36,6 +37,14 @@ export interface DropdownMenuContentProps extends ShadcnDropdownMenuContentProps
  * Popup that holds the items. Includes its own portal.
  * Use it as `DropdownMenu.Content`.
  */
-export function DropdownMenuContent(props: DropdownMenuContentProps): ReactElement {
-    return <ShadcnDropdownMenuContent {...props} />;
+export function DropdownMenuContent({
+    className,
+    ...props
+}: DropdownMenuContentProps): ReactElement {
+    return (
+        <ShadcnDropdownMenuContent
+            className={cn('min-w-48 rounded-xl p-1', className)}
+            {...props}
+        />
+    );
 }

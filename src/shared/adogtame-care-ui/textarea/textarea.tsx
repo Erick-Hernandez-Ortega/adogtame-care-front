@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { Textarea as ShadcnTextarea } from '@/shared/ui/textarea';
 
 type ShadcnTextareaProps = ComponentProps<typeof ShadcnTextarea>;
@@ -27,8 +28,13 @@ export interface TextareaProps extends ShadcnTextareaProps {
     className?: ShadcnTextareaProps['className'];
 }
 
-function TextareaRoot(props: TextareaProps): ReactElement {
-    return <ShadcnTextarea {...props} />;
+function TextareaRoot({ className, ...props }: TextareaProps): ReactElement {
+    return (
+        <ShadcnTextarea
+            className={cn('bg-card rounded-xl px-4 py-3 text-base md:text-sm', className)}
+            {...props}
+        />
+    );
 }
 
 /**

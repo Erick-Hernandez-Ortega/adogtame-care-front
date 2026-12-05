@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { Card as ShadcnCard } from '@/shared/ui/card';
 import { CardAction } from './card-action';
 import { CardContent } from './card-content';
@@ -32,8 +33,13 @@ interface CardParts {
     Footer: typeof CardFooter;
 }
 
-function CardRoot(props: CardProps): ReactElement {
-    return <ShadcnCard {...props} />;
+function CardRoot({ className, ...props }: CardProps): ReactElement {
+    return (
+        <ShadcnCard
+            className={cn('shadow-soft ring-foreground/5 rounded-2xl text-sm', className)}
+            {...props}
+        />
+    );
 }
 
 /**

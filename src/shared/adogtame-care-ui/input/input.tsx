@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { Input as ShadcnInput } from '@/shared/ui/input';
 
 type ShadcnInputProps = ComponentProps<typeof ShadcnInput>;
@@ -27,8 +28,13 @@ export interface InputProps extends ShadcnInputProps {
     className?: ShadcnInputProps['className'];
 }
 
-function InputRoot(props: InputProps): ReactElement {
-    return <ShadcnInput {...props} />;
+function InputRoot({ className, ...props }: InputProps): ReactElement {
+    return (
+        <ShadcnInput
+            className={cn('bg-card h-11 rounded-xl px-4 text-base md:text-sm', className)}
+            {...props}
+        />
+    );
 }
 
 /**

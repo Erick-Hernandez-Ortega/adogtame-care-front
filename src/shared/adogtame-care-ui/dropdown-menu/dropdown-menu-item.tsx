@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { DropdownMenuItem as ShadcnDropdownMenuItem } from '@/shared/ui/dropdown-menu';
 
 type ShadcnDropdownMenuItemProps = ComponentProps<typeof ShadcnDropdownMenuItem>;
@@ -24,7 +25,7 @@ export interface DropdownMenuItemProps extends ShadcnDropdownMenuItemProps {
      */
     disabled?: ShadcnDropdownMenuItemProps['disabled'];
     /** Extra classes, merged after the component's own styles. */
-    className?: ShadcnDropdownMenuItemProps['className'];
+    className?: string;
     /** Content rendered inside. */
     children?: ShadcnDropdownMenuItemProps['children'];
 }
@@ -33,6 +34,11 @@ export interface DropdownMenuItemProps extends ShadcnDropdownMenuItemProps {
  * Selectable action.
  * Use it as `DropdownMenu.Item`.
  */
-export function DropdownMenuItem(props: DropdownMenuItemProps): ReactElement {
-    return <ShadcnDropdownMenuItem {...props} />;
+export function DropdownMenuItem({ className, ...props }: DropdownMenuItemProps): ReactElement {
+    return (
+        <ShadcnDropdownMenuItem
+            className={cn('rounded-lg px-3 py-2.5 text-sm', className)}
+            {...props}
+        />
+    );
 }

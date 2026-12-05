@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { CardTitle as ShadcnCardTitle } from '@/shared/ui/card';
 
 type ShadcnCardTitleProps = ComponentProps<typeof ShadcnCardTitle>;
@@ -16,6 +17,11 @@ export interface CardTitleProps extends ShadcnCardTitleProps {
  * Heading of the card. Renders a `div`: add a heading element when needed.
  * Use it as `Card.Title`.
  */
-export function CardTitle(props: CardTitleProps): ReactElement {
-    return <ShadcnCardTitle {...props} />;
+export function CardTitle({ className, ...props }: CardTitleProps): ReactElement {
+    return (
+        <ShadcnCardTitle
+            className={cn('font-heading text-base font-semibold', className)}
+            {...props}
+        />
+    );
 }

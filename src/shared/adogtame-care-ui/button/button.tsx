@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactElement } from 'react';
 
 import { Button as ShadcnButton } from '@/shared/ui/button';
+import { buttonVariants } from './button-variants';
 
 type ShadcnButtonProps = ComponentProps<typeof ShadcnButton>;
 
@@ -28,13 +29,25 @@ export interface ButtonProps extends ShadcnButtonProps {
     /** Replaces the rendered element or composes it with another component. */
     render?: ShadcnButtonProps['render'];
     /** Extra classes, merged after the component's own styles. */
-    className?: ShadcnButtonProps['className'];
+    className?: string;
     /** Content rendered inside. */
     children?: ShadcnButtonProps['children'];
 }
 
-function ButtonRoot(props: ButtonProps): ReactElement {
-    return <ShadcnButton {...props} />;
+function ButtonRoot({
+    variant = 'default',
+    size = 'default',
+    className,
+    ...props
+}: ButtonProps): ReactElement {
+    return (
+        <ShadcnButton
+            variant={variant}
+            size={size}
+            className={buttonVariants({ variant, size, className })}
+            {...props}
+        />
+    );
 }
 
 /**

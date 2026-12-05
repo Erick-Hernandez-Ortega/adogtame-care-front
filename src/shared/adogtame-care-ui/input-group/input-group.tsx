@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { InputGroup as ShadcnInputGroup } from '@/shared/ui/input-group';
 
 import { InputGroupAddon } from './input-group-addon';
@@ -26,8 +27,10 @@ interface InputGroupParts {
     Textarea: typeof InputGroupTextarea;
 }
 
-function InputGroupRoot(props: InputGroupProps): ReactElement {
-    return <ShadcnInputGroup {...props} />;
+function InputGroupRoot({ className, ...props }: InputGroupProps): ReactElement {
+    return (
+        <ShadcnInputGroup className={cn('bg-card h-11 rounded-xl px-1', className)} {...props} />
+    );
 }
 
 /**

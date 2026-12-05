@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { TooltipContent as ShadcnTooltipContent } from '@/shared/ui/tooltip';
 
 type ShadcnTooltipContentProps = ComponentProps<typeof ShadcnTooltipContent>;
@@ -27,7 +28,7 @@ export interface TooltipContentProps extends ShadcnTooltipContentProps {
      */
     alignOffset?: ShadcnTooltipContentProps['alignOffset'];
     /** Extra classes, merged after the component's own styles. */
-    className?: ShadcnTooltipContentProps['className'];
+    className?: string;
     /** Content rendered inside. */
     children?: ShadcnTooltipContentProps['children'];
 }
@@ -36,6 +37,6 @@ export interface TooltipContentProps extends ShadcnTooltipContentProps {
  * Popup with the hint. Includes its portal and arrow.
  * Use it as `Tooltip.Content`.
  */
-export function TooltipContent(props: TooltipContentProps): ReactElement {
-    return <ShadcnTooltipContent {...props} />;
+export function TooltipContent({ className, ...props }: TooltipContentProps): ReactElement {
+    return <ShadcnTooltipContent className={cn('rounded-lg', className)} {...props} />;
 }

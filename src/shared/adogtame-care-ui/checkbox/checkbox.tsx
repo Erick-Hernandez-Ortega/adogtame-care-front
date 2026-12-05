@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { Checkbox as ShadcnCheckbox } from '@/shared/ui/checkbox';
 
 type ShadcnCheckboxProps = ComponentProps<typeof ShadcnCheckbox>;
@@ -23,11 +24,11 @@ export interface CheckboxProps extends ShadcnCheckboxProps {
      */
     disabled?: ShadcnCheckboxProps['disabled'];
     /** Extra classes, merged after the component's own styles. */
-    className?: ShadcnCheckboxProps['className'];
+    className?: string;
 }
 
-function CheckboxRoot(props: CheckboxProps): ReactElement {
-    return <ShadcnCheckbox {...props} />;
+function CheckboxRoot({ className, ...props }: CheckboxProps): ReactElement {
+    return <ShadcnCheckbox className={cn('size-5 rounded-md', className)} {...props} />;
 }
 
 /**

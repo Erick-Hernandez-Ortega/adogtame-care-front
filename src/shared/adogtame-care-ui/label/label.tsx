@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { Label as ShadcnLabel } from '@/shared/ui/label';
 
 type ShadcnLabelProps = ComponentProps<typeof ShadcnLabel>;
@@ -14,8 +15,8 @@ export interface LabelProps extends ShadcnLabelProps {
     children?: ShadcnLabelProps['children'];
 }
 
-function LabelRoot(props: LabelProps): ReactElement {
-    return <ShadcnLabel {...props} />;
+function LabelRoot({ className, ...props }: LabelProps): ReactElement {
+    return <ShadcnLabel className={cn('text-sm font-medium', className)} {...props} />;
 }
 
 /**
