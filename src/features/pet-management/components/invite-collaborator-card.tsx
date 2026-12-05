@@ -21,13 +21,13 @@ export function InviteCollaboratorCard({ petId }: { petId: string }): ReactEleme
             <Card.Content className="flex flex-col gap-4">
                 {/* A new form per invitation, so earlier errors do not linger. */}
                 <InviteForm
-                    key={invitation?.id ?? 'empty'}
+                    key={`form-${invitation?.id ?? 'empty'}`}
                     petId={petId}
                     onInvited={setInvitation}
                 />
                 {invitation !== null && (
                     <InvitationLink
-                        key={invitation.id}
+                        key={`link-${invitation.id}`}
                         invitation={invitation}
                         onCancelled={(): void => setInvitation(null)}
                     />
