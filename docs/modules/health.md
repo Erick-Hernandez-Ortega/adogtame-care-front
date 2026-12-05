@@ -50,6 +50,7 @@ src/features/health/
 ├── messages/    # Options, status labels, due dates and errors
 ├── utils/       # Kind guard and date description
 ├── api/         # Request builders, fetching and server functions
+├── queries/     # The cached records of one pet and kind
 ├── hooks/       # useRecordForm
 └── components/  # One page, list, card and form for every kind, and upcoming vaccines
 ```

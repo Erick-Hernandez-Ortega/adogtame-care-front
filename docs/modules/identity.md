@@ -17,6 +17,7 @@ Access to an account: registration, login, logout and protected areas.
   announced above the submit button.
 - Opening `/login` or `/register` with a session redirects to the dashboard.
 - Private pages without a session, or with one the backend rejects, go to login.
+- Nothing [cached](../architecture.md#caching) for one account is shown to another.
 - A private page opened without a session is remembered in `?redirect=`, kept while
   switching between login and registration, and opened afterwards. Only paths under
   `/dashboard`, `/pets` and `/invitations` are accepted (`mappers/to-return-path`).

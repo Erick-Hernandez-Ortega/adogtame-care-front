@@ -35,7 +35,7 @@ muestra los cuidados pendientes de hoy y las próximas vacunas.
 
 ## Stack tecnológico
 
-- [TanStack Start](https://tanstack.com/start) (SSR) con TanStack Router y React 19
+- [TanStack Start](https://tanstack.com/start) (SSR) con TanStack Router, TanStack Query y React 19
 - TypeScript en modo estricto
 - Tailwind CSS 4 y primitivos de shadcn/ui (Base UI)
 - Zod para validación y Varlock para variables de entorno

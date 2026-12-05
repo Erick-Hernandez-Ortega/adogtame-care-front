@@ -25,7 +25,7 @@ upcoming vaccines.
 
 ## Stack
 
-TanStack Start (SSR), TanStack Router, React 19, TypeScript, Tailwind CSS 4,
+TanStack Start (SSR), TanStack Router, TanStack Query, React 19, TypeScript, Tailwind CSS 4,
 shadcn/ui, Zod, Varlock, Paraglide JS, Vitest, Biome, Bun. Single application, not a monorepo.
 
 ## Commands

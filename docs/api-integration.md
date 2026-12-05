@@ -98,3 +98,5 @@ const pet: Pet = await client.request({
 - Catch `ApiError` inside server functions and return the `code` as data, so the
   browser does not depend on how errors are serialized.
 - Each feature translates the codes of its own endpoints.
+- Pages reuse recent answers instead of asking again. See
+  [caching](architecture.md#caching).

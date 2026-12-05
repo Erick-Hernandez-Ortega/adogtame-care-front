@@ -33,7 +33,7 @@ today and the upcoming vaccines.
 
 ## Tech stack
 
-- [TanStack Start](https://tanstack.com/start) (SSR) with TanStack Router and React 19
+- [TanStack Start](https://tanstack.com/start) (SSR) with TanStack Router, TanStack Query and React 19
 - TypeScript in strict mode
 - Tailwind CSS 4 and shadcn/ui primitives (Base UI)
 - Zod for validation, Varlock for environment variables

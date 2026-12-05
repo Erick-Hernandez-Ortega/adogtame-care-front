@@ -35,6 +35,8 @@ src/
 │   ├── routes/          # TanStack Router file-based routes (thin)
 │   ├── layouts/         # Page frames and their composition
 │   ├── guards/          # Route access rules
+│   ├── loaders/         # Loaders that combine several features
+│   ├── query/           # The Query cache
 │   ├── types/           # Types of the composition layer
 │   ├── router.tsx
 │   ├── start.ts         # Request middleware (CSRF)
@@ -52,6 +54,7 @@ src/
 │       ├── utils/       # Other pure logic
 │       ├── seo/         # Page metadata of public pages
 │       ├── api/         # Backend access and server functions
+│       ├── queries/     # What can be cached: its key and how to ask for it
 │       ├── hooks/       # React hooks holding view logic
 │       └── components/  # Presentation
 └── shared/              # Genuinely reusable code
@@ -59,6 +62,7 @@ src/
     ├── ui/              # shadcn/ui primitives, never edited
     ├── testing/         # Test setup
     ├── api/             # Backend HTTP client, results and the action hook
+    ├── query/           # Loading through the cache
     ├── date/            # Civil date helpers
     ├── form/            # Reading and focusing form fields
     ├── session/         # Session cookie
@@ -87,7 +91,7 @@ app  ->  features  ->  shared
 - `features` do not import `app`. Enforced by Biome.
 - A feature does not import another feature. Compose them in `app`; move code to
   `shared` only when it is truly generic. Enforced by review.
-- Within a feature: `components -> hooks -> api -> pure code`. The other folders
+- Within a feature: `components -> hooks -> queries -> api -> pure code`. The other folders
   hold pure code: they never import `api`, `hooks` or `components`, and have no
   runtime dependency on React or TanStack.
 - Route files only wire things together: params, loaders, guards and the page
@@ -130,14 +134,32 @@ It holds no business rules, no database and no authentication system of its own.
 ## Rendering and data
 
 - SSR first. Initial data is loaded in route loaders on the server.
-- Server state is managed with TanStack Query (installed, not wired yet).
 - Prefer derived state and event handlers over effects. See
   [coding standards](coding-standards.md#react).
 - Keep server and client output identical to avoid hydration errors, especially
   with dates, time zones and locale.
 
-- Server functions return an `ApiResult`: data, or the backend error code. Changes
-  go through `useApiAction`, which also refreshes the cached pages.
+- Server functions return an `ApiResult`: data, or the backend error code.
+
+### Caching
+
+Loaders ask through TanStack Query, so the browser reuses what it already has. The
+router still decides when to load; Query decides whether the server must be asked.
+
+- Each feature describes its data in `queries/`. Keys about a pet start with
+  `buildPetKey(petId)`, so pages that show the same data share it.
+- Loaders call `loadQuery`. Opening a page accepts data up to one minute old. When
+  the page already shown loads again, as after a change, data lasts five minutes,
+  so only what the change invalidated is asked for. Failures are never reused.
+- Changes go through `useApiAction`. By default it invalidates everything; a
+  narrower key, such as the care of one pet, asks for less. Narrow it only when the
+  change cannot show anywhere else.
+- Changes made by a collaborator can take up to a minute to appear, or up to five
+  on a page that stays open while other things are changed.
+- The server creates a new cache for every request. What it loads travels to the
+  browser with the page.
+- The browser cache is emptied when logging in, registering, logging out, when the
+  session ends, and when the session turns out to be of another account.
 
 ## Technology independence
 

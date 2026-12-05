@@ -51,6 +51,7 @@ src/features/care/
 ├── messages/    # Labels, progress wording and errors
 ├── utils/       # Pending check and completion date
 ├── api/         # Fetching, request builders and server functions
+├── queries/     # The cached overview and history of one pet
 ├── hooks/       # useRoutineForm, useActivityForm, useHistoryFilters
 └── components/  # Routines, forms, history and the pending block
 ```

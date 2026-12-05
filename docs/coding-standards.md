@@ -67,6 +67,7 @@ Each file goes in the folder that names its kind. Do not create `model/` folders
 | `messages/`    | Functions returning translated text                               | by function      |
 | `utils/`       | Pure logic that fits none of the above                            | by function      |
 | `api/`         | Requests and server functions                                     | by function      |
+| `queries/`     | Cached data: its key and the server function that brings it       | `*.query.ts`     |
 
 - A schema that checks a contract is typed with it: `z.ZodType<PetSummary>`.
 - Server functions declare no schema inline; they import it from `schemas/`.

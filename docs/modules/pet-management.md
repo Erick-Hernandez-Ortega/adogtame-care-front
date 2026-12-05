@@ -72,6 +72,7 @@ src/features/pet-management/
 ├── messages/    # Age, labels and error messages
 ├── utils/       # Who may manage a pet
 ├── api/         # Framework free requests and their server functions
+├── queries/     # The cached list, profile and members
 ├── hooks/       # usePetForm
 └── components/  # List, profile, and the form shared by registration and edit
 ```
