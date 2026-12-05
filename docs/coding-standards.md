@@ -51,6 +51,29 @@ Biome enforces part of these rules; the rest are enforced by review.
 - Validate external data (API responses, forms, URL params) with Zod. Environment
   variables are validated by Varlock in `.env.schema`.
 
+## Code organization
+
+Each file goes in the folder that names its kind. Do not create `model/` folders.
+
+| Folder         | Holds                                                             | File name        |
+| -------------- | ----------------------------------------------------------------- | ---------------- |
+| `types/`       | Exported types that are not contracts: unions, view and hook ones | `*.types.ts`     |
+| `contracts/`   | Backend responses and bodies, and inputs of server functions      | `*.contract.ts`  |
+| `schemas/`     | Every Zod schema                                                  | `*.schema.ts`    |
+| `constants/`   | Exported limits and fixed values                                  | `*.constants.ts` |
+| `definitions/` | Declarative descriptions that drive generic components            | by subject       |
+| `mappers/`     | Conversions between shapes, such as form values into a body       | by function      |
+| `validations/` | Rules that give early feedback                                    | by function      |
+| `messages/`    | Functions returning translated text                               | by function      |
+| `utils/`       | Pure logic that fits none of the above                            | by function      |
+| `api/`         | Requests and server functions                                     | by function      |
+
+- A schema that checks a contract is typed with it: `z.ZodType<PetSummary>`.
+- Server functions declare no schema inline; they import it from `schemas/`.
+- Component props, and types or constants private to a single file, stay in that
+  file. Move them out once another file needs them.
+- Tests sit next to the file they test.
+
 ## Code style
 
 - Formatting is Biome's job: 4 spaces, single quotes, double quotes in JSX,

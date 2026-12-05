@@ -37,7 +37,14 @@ Under `/pets/:petId/care/`:
 
 ```text
 src/features/care/
-├── model/       # Schemas, form parsing, progress and labels
+├── types/       # Routine unions, progress and form shapes
+├── contracts/   # Routines, activities, summaries and inputs
+├── schemas/     # Responses and server function inputs
+├── constants/   # Weekdays and history length
+├── mappers/     # Forms to bodies, progress and history entries
+├── validations/ # Routine and activity forms
+├── messages/    # Labels, progress wording and errors
+├── utils/       # Pending check and completion date
 ├── api/         # Fetching, request builders and server functions
 ├── hooks/       # useRoutineForm, useActivityForm
 └── components/  # Routine list, cards, forms and history

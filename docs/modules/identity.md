@@ -19,7 +19,7 @@ Access to an account: registration, login, logout and protected areas.
 - Private pages without a session, or with one the backend rejects, go to login.
 - A private page opened without a session is remembered in `?redirect=`, kept while
   switching between login and registration, and opened afterwards. Only paths under
-  `/dashboard`, `/pets` and `/invitations` are accepted (`model/to-return-path`).
+  `/dashboard`, `/pets` and `/invitations` are accepted (`mappers/to-return-path`).
 - Logging out of a private page also goes to login.
 - With a session, the public header offers "Log out" and "Dashboard" instead of
   "Log in" and "Sign up".
@@ -58,7 +58,13 @@ address, and login also per account. See
 
 ```text
 src/features/identity/
-├── model/       # Credential bounds, password policy, validation, error messages
+├── types/       # Results, session, form and search shapes
+├── contracts/   # Credentials and auth responses
+├── schemas/     # Credentials and auth responses
+├── constants/   # Credential bounds and password policy
+├── mappers/     # Return path
+├── validations/ # Email, password and form errors
+├── messages/    # Rule and error messages
 ├── api/         # performLogin, performRegistration and the server functions
 ├── hooks/       # useCredentialsForm and the login, registration and logout hooks
 └── components/  # Pages, forms, credential fields, AuthCard, LogOutButton

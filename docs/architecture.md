@@ -35,13 +35,22 @@ src/
 │   ├── routes/          # TanStack Router file-based routes (thin)
 │   ├── layouts/         # Page frames and their composition
 │   ├── guards/          # Route access rules
+│   ├── types/           # Types of the composition layer
 │   ├── router.tsx
 │   ├── start.ts         # Request middleware (CSRF)
 │   └── server.ts        # Server entry (locale middleware)
 ├── features/            # One directory per business capability
 │   └── <feature>/
-│       ├── model/       # Types, schemas and pure logic (framework-free)
-│       ├── seo/         # Page metadata of public pages (framework-free)
+│       ├── types/       # Frontend types: unions, view state, form and hook shapes
+│       ├── contracts/   # Shapes exchanged with the backend and server functions
+│       ├── schemas/     # Zod schemas
+│       ├── constants/   # Limits and fixed values
+│       ├── definitions/ # Declarative descriptions, such as the health record kinds
+│       ├── mappers/     # Conversions from one shape into another
+│       ├── validations/ # Early feedback rules
+│       ├── messages/    # Translated labels, descriptions and error messages
+│       ├── utils/       # Other pure logic
+│       ├── seo/         # Page metadata of public pages
 │       ├── api/         # Backend access and server functions
 │       ├── hooks/       # React hooks holding view logic
 │       └── components/  # Presentation
@@ -59,11 +68,12 @@ src/
     └── styles/          # Global styles and design tokens
 ```
 
-The feature layout is a guide. Create a directory only when there is code for it;
-no empty folders or placeholder abstractions.
-
-`model/` is about the data the feature works with. It holds no database models, and
-page metadata belongs in `seo/`.
+Create a directory only when there is code for it; no empty folders or placeholder
+abstractions. Folders say what kind of code they hold: there is no catch-all
+`model/` folder. The concerns inside `shared` (`api`, `session`, `seo`) separate
+their `types`, `contracts`, `schemas` and `constants` in the same way, and so do
+the wrappers that publish a data type (`choice.types.ts`). See
+[where code goes](coding-standards.md#code-organization).
 
 ## Dependency rules
 
@@ -77,8 +87,9 @@ app  ->  features  ->  shared
 - `features` do not import `app`. Enforced by Biome.
 - A feature does not import another feature. Compose them in `app`; move code to
   `shared` only when it is truly generic. Enforced by review.
-- Within a feature: `components -> hooks -> api -> model`. `model` depends on
-  nothing from React or TanStack.
+- Within a feature: `components -> hooks -> api -> pure code`. The other folders
+  hold pure code: they never import `api`, `hooks` or `components`, and have no
+  runtime dependency on React or TanStack.
 - Route files only wire things together: params, loaders, guards and the page
   component.
 
@@ -131,8 +142,8 @@ It holds no business rules, no database and no authentication system of its own.
 ## Technology independence
 
 - Business rules belong to the backend.
-- Frontend logic that does not need rendering lives in `model`, in plain
-  TypeScript.
+- Frontend logic that does not need rendering lives in the pure folders of a
+  feature, in plain TypeScript.
 - HTTP details are encapsulated in `api`; components never build requests.
 - Server functions are thin adapters over a framework-free HTTP client.
 - Framework imports stay in `app`, `components`, `hooks` and those adapters.

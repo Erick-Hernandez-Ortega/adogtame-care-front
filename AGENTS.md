@@ -43,6 +43,9 @@ Run `check`, `check-types` and `test` after changing code.
 
 - Screaming Architecture: `app -> features -> shared`. Features do not import each
   other.
+- Inside a feature, split code by kind (`types`, `contracts`, `schemas`,
+  `mappers`, `validations`, `messages`, `constants`, `utils`...). Never create
+  `model` folders.
 - The backend is the source of truth. No second backend, database, ORM or
   authentication system, and no invented business functionality.
 - The browser never calls the API directly; go through the BFF.

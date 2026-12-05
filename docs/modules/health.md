@@ -35,8 +35,15 @@ and `medical-conditions/:id/{resolve,reopen}`.
 
 ```text
 src/features/health/
-├── model/       # RecordKind and one definition per kind, form parsing, labels
-│   └── kinds/
+├── types/       # Record kinds, fields and form state
+├── contracts/   # Records and server function inputs
+├── schemas/     # Records and inputs
+├── constants/   # Text limits
+├── definitions/ # HEALTH_KINDS and one file per kind
+├── mappers/     # Form to values
+├── validations/ # A record field
+├── messages/    # Options, status labels and errors
+├── utils/       # Kind guard and date description
 ├── api/         # Request builders, fetching and server functions
 ├── hooks/       # useRecordForm
 └── components/  # A single page, list, card and form for every kind
@@ -45,7 +52,7 @@ src/features/health/
 ## Decisions and limitations
 
 - The six kinds share one set of components. Each kind is described by data in
-  `model/kinds`: its fields, how a record reads and its changes of state. Add a
+  `definitions/`: its fields, how a record reads and its changes of state. Add a
   field there, not in a component.
 - Creating omits empty fields; correcting sends them as `null`, which clears them.
 - Past events cannot be dated after today in UTC. Planned dates can.

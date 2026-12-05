@@ -8,7 +8,10 @@ Full detail: `docs/architecture.md`.
 
 - Organize by business capability: `src/app`, `src/features/<feature>`, `src/shared`.
 - Dependencies: `app -> features -> shared`. Features do not import each other.
-- Inside a feature: `components -> hooks -> api -> model`; `model` is framework-free.
+- Inside a feature: `components -> hooks -> api -> pure code`.
+- Split code by kind: `types`, `contracts`, `schemas`, `constants`, `definitions`,
+  `mappers`, `validations`, `messages`, `utils`. Never create `model` folders. See
+  `docs/coding-standards.md`.
 - Route files stay thin.
 - The browser never calls the backend; use server functions (BFF).
 - The session token lives in an `HttpOnly` cookie (`shared/session`).

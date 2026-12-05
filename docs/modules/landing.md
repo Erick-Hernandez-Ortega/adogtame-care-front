@@ -27,6 +27,7 @@ None.
 ```text
 src/features/landing/components/   # LandingPage, its sections and FeatureTile
 src/features/landing/seo/          # Page metadata
+src/features/landing/types/        # Feature tile and metadata input shapes
 src/app/layouts/public-*.tsx       # Public layout, header, footer and navigation
 ```
 

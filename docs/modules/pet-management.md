@@ -62,7 +62,14 @@ fields are kept and `null` clears optional texts.
 
 ```text
 src/features/pet-management/
-├── model/       # Schemas, form parsing and validation, labels
+├── types/       # Pet unions, member and form shapes
+├── contracts/   # Pets, members, invitations and request inputs
+├── schemas/     # Responses, bodies and server function inputs
+├── constants/   # Text limits
+├── mappers/     # Forms to bodies and back, members
+├── validations/ # Pet form
+├── messages/    # Age, labels and error messages
+├── utils/       # Who may manage a pet
 ├── api/         # Framework free requests and their server functions
 ├── hooks/       # usePetForm
 └── components/  # List, profile, and the form shared by registration and edit
