@@ -81,11 +81,15 @@ src/
 Variables are declared in `.env.schema` and set in `.env`, which is never
 committed. Varlock validates them when the app starts or builds, and stops with a
 message naming each missing or invalid variable. It also generates `src/env.ts`.
+`SITE_URL` defaults to `http://localhost:3001`. It is used in canonical URLs,
+social previews, `robots.txt` and the sitemap, so set the real domain when
+building and running in production.
 
 | Variable   | Rule                                      |
 | ---------- | ----------------------------------------- |
 | `NODE_ENV` | `development`, `test` or `production`     |
 | `API_URL`  | Required `http` or `https` URL of the API |
+| `SITE_URL` | Public URL of this app; set it in prod    |
 
 ## Languages
 

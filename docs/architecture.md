@@ -49,6 +49,7 @@ src/
     ├── testing/         # Test setup
     ├── api/             # Backend HTTP client and error handling
     ├── session/         # Session cookie
+    ├── seo/             # Page head, robots.txt and sitemap builders
     ├── i18n/            # Generated Paraglide runtime and messages
     ├── lib/             # Utilities
     └── styles/          # Global styles and design tokens
@@ -142,6 +143,21 @@ The application is internationalized from the start with
 - Format dates and numbers with `Intl`.
 - Translate backend errors by their `code`; do not display the backend `message`.
 
+## SEO
+
+- Public pages define `head` in their route with `buildPageHead` from
+  `shared/seo`: title, description, canonical URL, Open Graph, Twitter card and,
+  when it applies, JSON-LD. Texts are messages. Structured data describes only what
+  exists: no prices or ratings.
+- Add each new public page to `PUBLIC_PATHS`, which feeds `/sitemap.xml`.
+  `/robots.txt` and the sitemap are server routes.
+- `SITE_URL` builds absolute URLs. It is public and inlined into the client at
+  build time, so production needs it both when building and running.
+- Limitation: URLs carry no locale, so crawlers and social previews, which usually
+  send no language, see the English page. Indexing Spanish separately would require
+  localized URLs; decide that before relying on search traffic in Spanish.
+- The social image is `public/images/social-cover.jpg` (1200x630, in English).
+
 ## Configuration
 
 Environment variables are declared and validated with Varlock in `.env.schema`.
@@ -169,6 +185,7 @@ they are popular.
 | BFF with `HttpOnly` cookie        | No CORS, safer token storage, authenticated SSR.             |
 | Internationalization from day one | Retrofitting translations is expensive.                      |
 | Locale in a cookie, not in URLs   | A private application does not need localized URLs for SEO.  |
+| Crawler files as server routes    | Their absolute URLs depend on the environment.               |
 | Varlock validates the environment | It already validates types and required values.              |
 | Wrappers over untouched shadcn    | Primitives can be updated without losing our changes.        |
 | Self hosted fonts                 | No requests to third parties on each visit.                  |

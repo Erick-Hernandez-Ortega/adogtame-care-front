@@ -55,6 +55,8 @@ Run `check`, `check-types` and `test` after changing code.
 - One component per file, at most 150 lines; logic in custom hooks.
 - Follow the design system: color and font tokens only, light theme, and no UI for
   capabilities the backend lacks.
+- Public pages define their metadata with `shared/seo` and are listed in
+  `PUBLIC_PATHS`.
 - No hardcoded user-facing text: English (default) and Spanish, in `messages/`.
 - Environment variables are declared in `.env.schema` (Varlock).
 - Conventional Commits in English, directly on `main`: no branches or pull
