@@ -14,5 +14,5 @@ Full detail: `docs/coding-standards.md`.
   UPPER_UNDERSCORE_CASE critical constants.
 - Booleans start with `is` or `has`; collections are plural; no abbreviations.
 - Always use braces; no nested ternaries; no barrel files.
-- Validate external data with Zod.
+- Validate external data with Zod; environment variables belong in `.env.schema`.
 - Code and comments in English; no comments above imports.

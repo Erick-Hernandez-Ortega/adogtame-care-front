@@ -8,4 +8,5 @@ Conventional Commits in English: `type(scope): description`.
 - Types: feat, fix, refactor, docs, test, chore, build, ci, perf, style, revert.
 - Lowercase imperative description, no trailing period.
 - One coherent change per commit.
+- Commit directly to `main`; no branches or pull requests.
 - Breaking changes use `!` and a `BREAKING CHANGE:` footer.

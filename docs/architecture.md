@@ -32,7 +32,8 @@ src/
 ├── app/                 # Application composition
 │   ├── routes/          # TanStack Router file-based routes (thin)
 │   ├── layouts/
-│   └── router.tsx
+│   ├── router.tsx
+│   └── server.ts        # Server entry (locale middleware)
 ├── features/            # One directory per business capability
 │   └── <feature>/
 │       ├── model/       # Types, schemas and pure logic (framework-free)
@@ -41,6 +42,7 @@ src/
 │       └── components/  # Presentation
 └── shared/              # Genuinely reusable code
     ├── ui/              # UI primitives (shadcn/ui)
+    ├── i18n/            # Generated Paraglide runtime and messages
     ├── lib/             # Utilities
     └── styles/          # Global styles and design tokens
 ```
@@ -113,19 +115,26 @@ Changing the framework may require adapting presentation, not rewriting logic.
 
 ## Internationalization
 
-The application is internationalized from the start.
+The application is internationalized from the start with
+[Paraglide JS](https://paraglidejs.com), which compiles typed message functions.
 
-- Locales: English (`en`, default) and Spanish (`es`).
+- Locales: English (`en`, base) and Spanish (`es`).
+- Resolution order: cookie, then the browser language, then English. URLs carry no
+  locale.
+- The server entry runs the Paraglide middleware, so SSR renders the right
+  language. `setLocale` stores the cookie and reloads the page.
+- Messages live in `messages/<locale>.json`; the code in
+  `src/shared/i18n/paraglide` is generated and not committed.
 - No hardcoded user-facing text in components, including labels, errors,
   `aria-label` values and page titles.
-- The locale must be resolved on the server so SSR renders the right language.
 - Format dates and numbers with `Intl`.
 - Translate backend errors by their `code`; do not display the backend `message`.
 
-The library is not installed yet. The proposed one is
-[Paraglide JS](https://inlang.com/m/gerre34r/library-inlang-paraglideJs)
-(compiled, typed messages, usable outside React). It needs approval before
-installation.
+## Configuration
+
+Environment variables are declared and validated with Varlock in `.env.schema`.
+An invalid or missing variable stops startup and build. Do not add a second
+validation layer for them.
 
 ## Principles
 
@@ -147,3 +156,5 @@ they are popular.
 | Screaming Architecture            | The structure shows what the product does.                   |
 | BFF with `HttpOnly` cookie        | No CORS, safer token storage, authenticated SSR.             |
 | Internationalization from day one | Retrofitting translations is expensive.                      |
+| Locale in a cookie, not in URLs   | A private application does not need localized URLs for SEO.  |
+| Varlock validates the environment | It already validates types and required values.              |

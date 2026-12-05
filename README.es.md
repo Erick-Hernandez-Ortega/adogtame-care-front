@@ -17,8 +17,9 @@ funcionalidades.
 
 ## Estado
 
-Configuración inicial. Existen la aplicación base y la documentación del proyecto;
-todavía no se ha implementado ningún área funcional.
+Configuración inicial. Existen la aplicación base, la internacionalización (inglés
+y español) y la documentación del proyecto; todavía no se ha implementado ningún
+área funcional.
 
 ## Funcionalidad planeada
 
@@ -35,6 +36,7 @@ todavía no se ha implementado ningún área funcional.
 - TypeScript en modo estricto
 - Tailwind CSS 4 y primitivos de shadcn/ui (Base UI)
 - Zod para validación y Varlock para variables de entorno
+- Paraglide JS para internacionalización
 - Biome para lint y formato
 - Bun como gestor de paquetes
 
@@ -45,6 +47,7 @@ su README; por defecto escucha en `http://localhost:3000`).
 
 ```bash
 bun install
+echo "API_URL=http://localhost:3000" > .env   # solo la primera vez
 bun run dev
 ```
 
@@ -73,9 +76,22 @@ src/
 
 ## Variables de entorno
 
-Las variables se declaran en `.env.schema`. Varlock las valida y genera
-`src/env.ts` durante la instalación. El esquema se versiona; los archivos `.env`
-nunca.
+Las variables se declaran en `.env.schema` y se definen en `.env`, que nunca se
+versiona. Varlock las valida al iniciar o construir la aplicación y se detiene con
+un mensaje que nombra cada variable faltante o inválida. También genera
+`src/env.ts`.
+
+| Variable   | Regla                                       |
+| ---------- | ------------------------------------------- |
+| `NODE_ENV` | `development`, `test` o `production`        |
+| `API_URL`  | URL `http` o `https` de la API, obligatoria |
+
+## Idiomas
+
+Inglés (por defecto) y español. Los mensajes viven en `messages/en.json` y
+`messages/es.json`. En la primera visita se usa el idioma del navegador y la
+elección se guarda en una cookie. El build requiere acceso a la red, porque
+Paraglide descarga su plugin de formato de mensajes.
 
 ## Primitivos de UI
 

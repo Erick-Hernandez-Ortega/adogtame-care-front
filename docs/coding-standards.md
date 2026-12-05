@@ -10,7 +10,9 @@ part of these rules; the rest are enforced by review.
 - TypeScript only. No JavaScript source files.
 - Write code, identifiers, comments, commits and documentation in English
   (`README.es.md` is the exception).
-- User-facing text goes through internationalization.
+- User-facing text goes through internationalization: add the key to every file in
+  `messages/` and call it as `m.key_name()`. Keys use snake_case, prefixed by area
+  (`navigation_home`).
 
 ## Naming
 
@@ -46,7 +48,8 @@ part of these rules; the rest are enforced by review.
   primitives, tuples, function signatures and everything else.
 - Never use `any`. Use a precise type, a generic or `unknown` with narrowing.
 - No `enum`: use `as const` objects and derived union types.
-- Validate external data (API responses, forms, URL params, environment) with Zod.
+- Validate external data (API responses, forms, URL params) with Zod. Environment
+  variables are validated by Varlock in `.env.schema`.
 
 ## Code style
 
@@ -84,7 +87,7 @@ part of these rules; the rest are enforced by review.
 
 ## Code excluded from some rules
 
-Generated files (`route-tree.gen.ts`, `env.ts`) and shadcn/ui primitives in
+Generated files (`route-tree.gen.ts`, `env.ts`, `shared/i18n/paraglide`) and shadcn/ui primitives in
 `src/shared/ui` are exempt from the size, naming and explicit typing rules.
 Keep local edits to primitives small.
 
@@ -115,4 +118,7 @@ type(scope): description
 - One coherent change per commit.
 - Mark breaking changes with `!` and add a `BREAKING CHANGE:` footer if needed.
 
-No commit hooks or commit linters are used; this is enforced by review.
+No commit hooks or commit linters are used.
+
+This is a personal project: commit directly to `main`, without feature branches or
+pull requests.

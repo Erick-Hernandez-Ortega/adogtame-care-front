@@ -13,5 +13,5 @@ Full detail: `docs/coding-standards.md`.
   `useSyncExternalStore`. If unavoidable, isolate it in a hook and justify it.
 - Handle loading, error and empty states.
 - Semantic, keyboard-accessible, labelled UI.
-- No hardcoded user-facing text: English (default) and Spanish.
+- No hardcoded user-facing text: add keys to `messages/*.json` and use `m.key()`.
 - Reuse primitives from `src/shared/ui`.

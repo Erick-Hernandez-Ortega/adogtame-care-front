@@ -68,5 +68,4 @@ configuration that forwards the client address, or adjusted limits.
 - Parse responses with Zod before using them.
 - Map error codes to translated messages.
 - Follow `nextCursor` to load more; never assume a list is complete.
-- The backend URL will be a server-only variable declared in `.env.schema` when
-  the HTTP client is implemented.
+- The backend URL is the server-only `API_URL` variable declared in `.env.schema`.

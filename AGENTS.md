@@ -7,7 +7,7 @@ their collaborators. It consumes the existing NestJS REST API
 ([backend repository](https://github.com/Erick-Hernandez-Ortega/adogtame-care-backend)).
 It is also a software engineering learning project.
 
-Current state: base setup only. No feature is implemented yet.
+Current state: base setup and internationalization. No feature is implemented yet.
 
 ## Read before working
 
@@ -19,7 +19,7 @@ Current state: base setup only. No feature is implemented yet.
 ## Stack
 
 TanStack Start (SSR), TanStack Router, React 19, TypeScript, Tailwind CSS 4,
-shadcn/ui, Zod, Varlock, Biome, Bun. Single application, not a monorepo.
+shadcn/ui, Zod, Varlock, Paraglide JS, Biome, Bun. Single application, not a monorepo.
 
 ## Commands
 
@@ -45,8 +45,10 @@ Run `check` and `check-types` after changing code.
 - kebab-case files, camelCase members, UpperCamelCase types and components,
   UPPER_UNDERSCORE_CASE critical constants.
 - One component per file, at most 150 lines; logic in custom hooks.
-- No hardcoded user-facing text: English (default) and Spanish.
-- Conventional Commits in English.
+- No hardcoded user-facing text: English (default) and Spanish, in `messages/`.
+- Environment variables are declared in `.env.schema` (Varlock).
+- Conventional Commits in English, directly on `main`: no branches or pull
+  requests.
 
 ## Agent behavior
 
