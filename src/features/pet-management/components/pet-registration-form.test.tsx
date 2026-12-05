@@ -38,7 +38,9 @@ function submitCompleteForm(): void {
     fill('Name', 'Luna');
     fireEvent.click(screen.getByRole('radio', { name: 'Dog' }));
     fill('Breed', 'Golden Retriever');
-    fill('Birth date', '2023-03-15');
+    fireEvent.click(screen.getByRole('button', { name: /^Birth date/ }));
+    // The first day of the current month is always selectable.
+    fireEvent.click(screen.getAllByRole('button', { name: / 1st, / })[0] as HTMLElement);
     submit();
 }
 

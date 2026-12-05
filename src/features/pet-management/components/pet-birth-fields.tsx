@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 
 import { ChoiceGroup } from '@/shared/adogtame-care-ui/choice-group/choice-group';
-import { TextField } from '@/shared/adogtame-care-ui/text-field/text-field';
+import { DateField } from '@/shared/adogtame-care-ui/date-field/date-field';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 import type { PetFormValues } from '../model/parse-pet-form';
 
@@ -19,11 +19,10 @@ export function PetBirthFields({
 }: PetBirthFieldsProps): ReactElement {
     return (
         <>
-            <TextField
+            <DateField
                 name="birthDate"
-                type="date"
                 label={m.pet_field_birth_date()}
-                max={maximumDate}
+                maximumDate={maximumDate}
                 defaultValue={defaults.birthDate}
                 error={error}
             />
