@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { InputGroupInput as ShadcnInputGroupInput } from '@/shared/ui/input-group';
 
 type ShadcnInputGroupInputProps = ComponentProps<typeof ShadcnInputGroupInput>;
@@ -21,6 +22,11 @@ export interface InputGroupInputProps extends ShadcnInputGroupInputProps {
  * Single line field of the group.
  * Use it as `InputGroup.Input`.
  */
-export function InputGroupInput(props: InputGroupInputProps): ReactElement {
-    return <ShadcnInputGroupInput {...props} />;
+export function InputGroupInput({ className, ...props }: InputGroupInputProps): ReactElement {
+    return (
+        <ShadcnInputGroupInput
+            className={cn('h-full text-base md:text-sm', className)}
+            {...props}
+        />
+    );
 }

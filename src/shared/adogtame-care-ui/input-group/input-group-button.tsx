@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { InputGroupButton as ShadcnInputGroupButton } from '@/shared/ui/input-group';
 
 type ShadcnInputGroupButtonProps = ComponentProps<typeof ShadcnInputGroupButton>;
@@ -22,7 +23,7 @@ export interface InputGroupButtonProps extends ShadcnInputGroupButtonProps {
      */
     variant?: ShadcnInputGroupButtonProps['variant'];
     /** Extra classes, merged after the component's own styles. */
-    className?: ShadcnInputGroupButtonProps['className'];
+    className?: string;
     /** Content rendered inside. */
     children?: ShadcnInputGroupButtonProps['children'];
 }
@@ -31,6 +32,6 @@ export interface InputGroupButtonProps extends ShadcnInputGroupButtonProps {
  * Button placed inside an addon.
  * Use it as `InputGroup.Button`.
  */
-export function InputGroupButton(props: InputGroupButtonProps): ReactElement {
-    return <ShadcnInputGroupButton {...props} />;
+export function InputGroupButton({ className, ...props }: InputGroupButtonProps): ReactElement {
+    return <ShadcnInputGroupButton className={cn('rounded-lg', className)} {...props} />;
 }
