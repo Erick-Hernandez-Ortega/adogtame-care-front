@@ -13,24 +13,34 @@ This repository contains the web frontend. It consumes the REST API of the
 It is also a software engineering learning project: architecture, maintainability,
 testing and accessibility matter as much as features.
 
-## Status
+## Features
 
-Early development. The base application, internationalization (English and
-Spanish), UI wrappers, tests, the backend client with session handling, the design
-system, the public landing page, registration, login, logout and a private
-area to manage pets, their collaborators, invitations, health records and care
-routines with their history and progress. The dashboard summarizes the pets and
-lists the care pending today and the upcoming vaccines, and the sidebar leads to all
-the pets, their health, their care and a calendar of the coming days.
+| Area            | What you can do                                                                                       |
+| --------------- | ----------------------------------------------------------------------------------------------------- |
+| Public site     | Landing page with search and social metadata                                                          |
+| Account         | Register, log in and out, with a protected private area                                               |
+| Dashboard       | Summary of your pets, the care pending today and the upcoming vaccines                                |
+| Pets            | Register, edit, archive, restore and search them                                                      |
+| Collaboration   | Invite collaborators by link, make them owners, remove them or leave a pet                            |
+| Health          | Weight (with a chart), vaccinations, medications, allergies, medical conditions and veterinary visits |
+| Care            | Routines, marking them as done, history and progress over a period                                    |
+| Across all pets | Health and care sections, and a calendar of the coming days                                           |
 
-## Planned functionality
+The interface is available in English and Spanish.
 
-| Area           | Capabilities                                                                        |
-| -------------- | ----------------------------------------------------------------------------------- |
-| Identity       | Registration, login, session management, protected areas                            |
-| Pet Management | Pets, profiles, owners and collaborators, invitations, archived pets                |
-| Health         | Weight, vaccinations, allergies, medical conditions, medications, veterinary visits |
-| Care           | Care routines, activities, completion, history, summaries                           |
+## What's next
+
+The project keeps evolving, and anything above can be improved. Some ideas, not
+commitments:
+
+- Pet photos.
+- Reminders and notifications.
+- Password recovery and a user name for the account.
+- Sending invitations by email and listing the pending ones.
+- Deleting routines and correcting what was marked as done.
+- A public demo and screenshots.
+
+Most of them need the backend to grow first.
 
 ## Tech stack
 
@@ -104,7 +114,7 @@ repositories.
 ```text
 src/
 ├── app/          # Composition: router, routes, layouts, providers
-├── features/     # Business capabilities (created as they are implemented)
+├── features/     # Business capabilities
 └── shared/       # Reusable UI primitives, utilities, styles and infrastructure
 ```
 

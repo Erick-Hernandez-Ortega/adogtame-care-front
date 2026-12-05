@@ -15,25 +15,34 @@ También es un proyecto de aprendizaje de ingeniería de software: la arquitectu
 la mantenibilidad, las pruebas y la accesibilidad importan tanto como las
 funcionalidades.
 
-## Estado
+## Funcionalidades
 
-Desarrollo inicial. Existen la aplicación base, la internacionalización (inglés y
-español), los wrappers de UI, las pruebas, el cliente del backend con manejo de
-sesión, el sistema de diseño, la portada pública, el registro, inicio y cierre de
-sesión y un área privada para administrar mascotas, colaboradores, invitaciones,
-registros de salud y rutinas de cuidado con su historial y cumplimiento. El panel
-principal resume las mascotas y muestra los cuidados pendientes de hoy y las
-próximas vacunas, y el menú lateral lleva a todas las mascotas, su salud, sus
-cuidados y un calendario de los próximos días.
+| Área               | Qué se puede hacer                                                                              |
+| ------------------ | ----------------------------------------------------------------------------------------------- |
+| Sitio público      | Portada con metadatos para buscadores y redes sociales                                          |
+| Cuenta             | Registrarse, iniciar y cerrar sesión, con un área privada protegida                             |
+| Panel principal    | Resumen de tus mascotas, los cuidados pendientes de hoy y las próximas vacunas                  |
+| Mascotas           | Registrarlas, editarlas, archivarlas, restaurarlas y buscarlas                                  |
+| Colaboración       | Invitar colaboradores con un enlace, hacerlos dueños, quitarlos o salir de una mascota          |
+| Salud              | Peso (con gráfica), vacunas, medicamentos, alergias, condiciones médicas y visitas veterinarias |
+| Cuidados           | Rutinas, marcarlas como hechas, historial y cumplimiento en un periodo                          |
+| Todas las mascotas | Secciones de salud y cuidados, y un calendario de los próximos días                             |
 
-## Funcionalidad planeada
+La interfaz está disponible en inglés y español.
 
-| Área                | Capacidades                                                                      |
-| ------------------- | -------------------------------------------------------------------------------- |
-| Identidad           | Registro, inicio de sesión, manejo de sesión, áreas protegidas                   |
-| Gestión de mascotas | Mascotas, perfiles, dueños y colaboradores, invitaciones, mascotas archivadas    |
-| Salud               | Peso, vacunas, alergias, condiciones médicas, medicamentos, visitas veterinarias |
-| Cuidados            | Rutinas, actividades, registro de cumplimiento, historial, resúmenes             |
+## Lo que sigue
+
+El proyecto sigue evolucionando y todo lo anterior se puede mejorar. Algunas
+ideas, no compromisos:
+
+- Fotos de las mascotas.
+- Recordatorios y notificaciones.
+- Recuperación de contraseña y nombre de usuario en la cuenta.
+- Enviar las invitaciones por correo y listar las pendientes.
+- Borrar rutinas y corregir lo marcado como hecho.
+- Una demo pública y capturas de pantalla.
+
+La mayoría requiere que antes crezca el backend.
 
 ## Stack tecnológico
 
@@ -107,7 +116,7 @@ repositorios públicos.
 ```text
 src/
 ├── app/          # Composición: router, rutas, layouts, providers
-├── features/     # Capacidades de negocio (se crean conforme se implementan)
+├── features/     # Capacidades de negocio
 └── shared/       # Primitivos de UI, utilidades, estilos e infraestructura reutilizables
 ```
 
