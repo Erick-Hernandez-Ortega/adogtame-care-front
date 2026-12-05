@@ -8,8 +8,8 @@ their collaborators. It consumes the existing NestJS REST API
 It is also a software engineering learning project.
 
 Current state: base setup, internationalization, UI wrappers, tests, the backend
-client with session handling, the design system, the public landing page and login
-with logout. Registration and the other functional areas are pending.
+client with session handling, the design system, the public landing page and identity
+(registration, login, logout). The other functional areas are pending.
 
 ## Read before working
 

@@ -7,7 +7,7 @@ a screen is built.
 | ------------ | ----------- | ----------- | ---------------- |
 | Landing      | `/`         | Implemented | `landing`        |
 | Login        | `/login`    | Implemented | `identity`       |
-| Registration | `/register` | Pending     | `identity`       |
+| Registration | `/register` | Implemented | `identity`       |
 | Dashboard    | to decide   | Pending     | to decide        |
 | Pet detail   | to decide   | Pending     | `pet-management` |
 
@@ -26,6 +26,8 @@ Centered column: logo, "Welcome back", "Log in to continue", email, password wit
 visibility toggle, primary button, link to registration, wave at the bottom.
 
 ## Registration
+
+See [the module document](../modules/identity.md).
 
 Same frame: "Create your account", short description, email, password with
 visibility toggle, password rule checklist, primary button, link to login. The

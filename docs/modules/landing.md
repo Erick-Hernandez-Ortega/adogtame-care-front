@@ -8,8 +8,8 @@ presentation only and not one of the backend functional areas.
 ## User flows
 
 - Read the value proposition and the capabilities.
-- "Log in" leads to [login](identity.md). "Get started" and "Sign up" lead to
-  registration, which shows the not found page until it is built.
+- "Get started" and "Sign up" lead to registration and "Log in" to login; see
+  [identity](identity.md).
 - With a session, the header offers "Log out" instead.
 - "Learn more" and "Features" scroll to the highlights.
 
@@ -34,8 +34,7 @@ src/app/layouts/public-*.tsx       # Public layout, header, footer and navigatio
 
 - Header and footer belong to `app/layouts`, which composes them with `identity`
   actions.
-- Links to routes that do not exist yet are plain anchors; the rest use the
-  router `Link`.
+- Links between routes use the router `Link`; section links are plain anchors.
 - The hero uses a free licensed photo, not the cut out image of the board. See
   [image credits](../design/README.md#image-credits).
 - Boards show pricing, FAQ and other elements without support; see
