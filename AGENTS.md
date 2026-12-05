@@ -9,8 +9,8 @@ It is also a software engineering learning project.
 
 Current state: base setup, internationalization, UI wrappers, tests, the backend
 client with session handling, the design system, the public landing page, identity (registration, login, logout,
-protected area), the pet list of the dashboard and pet registration. The rest is
-pending.
+protected area) and pet management (list, registration, profile, editing,
+archiving, collaborators and invitations). Health and care are pending.
 
 ## Read before working
 

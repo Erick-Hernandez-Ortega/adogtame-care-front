@@ -18,7 +18,8 @@ testing and accessibility matter as much as features.
 Early development. The base application, internationalization (English and
 Spanish), UI wrappers, tests, the backend client with session handling, the design
 system, the public landing page, registration, login, logout and a private
-dashboard to list and add pets exist. The rest is pending.
+area to manage pets, their collaborators and invitations exist. Health and care
+records are pending.
 
 ## Planned functionality
 

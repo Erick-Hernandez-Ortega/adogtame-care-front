@@ -2,8 +2,8 @@
 
 ## Purpose
 
-Pets of an account: listing, registration, profile, editing, archiving and the
-people who care for them. Invitations are pending.
+Pets of an account: listing, registration, profile, editing, archiving, the people
+who care for them and invitations.
 
 ## User flows
 
@@ -22,18 +22,22 @@ people who care for them. Invitations are pending.
 - Everyone with access sees the members. Owners of an active pet make a
   collaborator an owner or remove another member. Anyone can leave, except the last
   owner. Every one of these asks for confirmation.
+- Owners of an active pet invite a collaborator by email and get a link to send,
+  which they can cancel. The invited person opens it, logs in or signs up with that
+  email, and accepts or rejects.
 - When the list cannot be loaded, the reason is shown with a retry action. An
   expired session goes back to login.
 
 ## Routes
 
-| Route                  | Notes                                   |
-| ---------------------- | --------------------------------------- |
-| `/dashboard`           | Private. Composes this feature in `app` |
-| `/pets/new`            | Private. Registration form              |
-| `/pets/$petId`         | Private. Profile; loads the pet         |
-| `/pets/$petId/edit`    | Private. Edit form                      |
-| `/pets/$petId/members` | Private. Collaborators                  |
+| Route                        | Notes                                   |
+| ---------------------------- | --------------------------------------- |
+| `/dashboard`                 | Private. Composes this feature in `app` |
+| `/pets/new`                  | Private. Registration form              |
+| `/pets/$petId`               | Private. Profile; loads the pet         |
+| `/pets/$petId/edit`          | Private. Edit form                      |
+| `/pets/$petId/members`       | Private. Collaborators                  |
+| `/invitations/$invitationId` | Private. Answer an invitation           |
 
 ## Backend endpoints
 
@@ -51,6 +55,9 @@ fields are kept and `null` clears optional texts.
 `GET /pets/:petId/members`, `POST …/members/:membershipId/promote`,
 `DELETE …/members/:membershipId` and `POST /pets/:petId/leave` manage members.
 
+`POST /pets/:petId/invitations` creates an invitation;
+`POST /pet-invitations/:invitationId/{accept,reject,cancel}` answers it.
+
 ## Structure
 
 ```text
@@ -64,6 +71,9 @@ src/features/pet-management/
 ## Decisions and limitations
 
 - Every page of the list is requested, up to ten.
+- The backend neither lists nor describes invitations, nor sends them. The link is
+  shown once, can only be cancelled while shown, and the invited person does not see
+  the pet's name before accepting.
 - The endpoint returns archived pets too; the dashboard separates them.
 - There is no `/me` endpoint, so the BFF reads the account id of the access token to
   mark which member is the user. Account ids never reach the browser, and the
