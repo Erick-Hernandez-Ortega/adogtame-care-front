@@ -2,7 +2,6 @@ import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from '@tanst
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import type { ReactElement } from 'react';
 
-import { AppHeader } from '@/app/layouts/app-header';
 import { Toaster } from '@/shared/adogtame-care-ui/toaster/toaster';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 import { getLocale } from '@/shared/i18n/paraglide/runtime.js';
@@ -16,23 +15,25 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
             { charSet: 'utf-8' },
             { name: 'viewport', content: 'width=device-width, initial-scale=1' },
             { title: m.app_name() },
+            { name: 'description', content: m.app_tagline() },
+            { name: 'theme-color', content: '#7c3aed' },
         ],
-        links: [{ rel: 'stylesheet', href: appStylesUrl }],
+        links: [
+            { rel: 'stylesheet', href: appStylesUrl },
+            { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        ],
     }),
     component: RootDocument,
 });
 
 function RootDocument(): ReactElement {
     return (
-        <html lang={getLocale()} className="dark">
+        <html lang={getLocale()}>
             <head>
                 <HeadContent />
             </head>
             <body>
-                <div className="grid h-svh grid-rows-[auto_1fr]">
-                    <AppHeader />
-                    <Outlet />
-                </div>
+                <Outlet />
                 <Toaster />
                 <TanStackRouterDevtools position="bottom-left" />
                 <Scripts />
