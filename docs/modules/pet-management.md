@@ -2,8 +2,8 @@
 
 ## Purpose
 
-Pets of an account. Listing and registration exist; profiles, collaborators,
-invitations and archived pets are pending.
+Pets of an account. Listing, registration, profile and editing exist;
+collaborators, invitations and archived pets are pending.
 
 ## User flows
 
@@ -14,15 +14,20 @@ invitations and archived pets are pending.
 - Add a pet: name, species, breed, sex, birth date (exact or approximate) and
   optionally color, distinctive marks and microchip. Then back to the dashboard
   with a confirmation.
+- A card opens the profile: every stored detail and the age. An unknown or
+  inaccessible pet shows the not found page.
+- Owners of an active pet edit the profile. Emptying an optional field clears it.
 - When the list cannot be loaded, the reason is shown with a retry action. An
   expired session goes back to login.
 
 ## Routes
 
-| Route        | Notes                                   |
-| ------------ | --------------------------------------- |
-| `/dashboard` | Private. Composes this feature in `app` |
-| `/pets/new`  | Private. Registration form              |
+| Route               | Notes                                   |
+| ------------------- | --------------------------------------- |
+| `/dashboard`        | Private. Composes this feature in `app` |
+| `/pets/new`         | Private. Registration form              |
+| `/pets/$petId`      | Private. Profile; loads the pet         |
+| `/pets/$petId/edit` | Private. Edit form                      |
 
 ## Backend endpoints
 
@@ -32,14 +37,17 @@ invitations and archived pets are pending.
 `POST /pets` registers a pet and makes the account its owner. `INVALID_PET` (422)
 means the domain rejected the data.
 
+`GET /pets/:petId` returns the profile. `PATCH /pets/:petId` corrects it: omitted
+fields are kept and `null` clears optional texts.
+
 ## Structure
 
 ```text
 src/features/pet-management/
 ├── model/       # Schemas, form parsing and validation, labels
-├── api/         # fetchActivePets, createPet and their server functions
-├── hooks/       # usePetRegistrationForm
-└── components/  # Pet list and its states, registration page and form
+├── api/         # Framework free requests and their server functions
+├── hooks/       # usePetForm
+└── components/  # List, profile, and the form shared by registration and edit
 ```
 
 ## Decisions and limitations
@@ -50,12 +58,12 @@ src/features/pet-management/
   age. Asking each profile would spend the shared
   [rate limit](../api-integration.md#rate-limits-behind-the-bff).
 - There are no photos; the species illustrates the card.
-- Cards are not links until the pet profile exists.
-- Every breed is sent as `CUSTOM`: there is no catalog of known breeds.
+- A breed typed here is sent as `CUSTOM`: there is no catalog of known breeds. An
+  untouched breed keeps its kind when editing.
 - The birth date is required and cannot be later than today in UTC, as the backend
   decides it. Unknown birthdays are entered as approximate.
 
 ## Testing
 
-Form parsing and validation, `fetchActivePets` and `createPet` with a fake backend,
-the list with its states, and the form with the server function mocked.
+Form parsing, validation and age, `fetchActivePets` and `createPet` with a fake
+backend, the list with its states, and the form with the server function mocked.

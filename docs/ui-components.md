@@ -51,6 +51,7 @@ the editor to read its documentation.
 | `Button`          | `button/button`                     |                                                                                                                                     |
 | `Card`            | `card/card`                         | Header, Title, Description, Action, Content, Footer                                                                                 |
 | `Checkbox`        | `checkbox/checkbox`                 |                                                                                                                                     |
+| `DetailList`      | `detail-list/detail-list`           | Own component                                                                                                                       |
 | `ChoiceGroup`     | `choice-group/choice-group`         | Own component, native radios                                                                                                        |
 | `DropdownMenu`    | `dropdown-menu/dropdown-menu`       | Trigger, Portal, Content, Group, Label, Item, CheckboxItem, RadioGroup, RadioItem, Separator, Shortcut, Sub, SubTrigger, SubContent |
 | `Empty`           | `empty/empty`                       | Header, Media, Title, Description, Content                                                                                          |
@@ -59,6 +60,7 @@ the editor to read its documentation.
 | `Input`           | `input/input`                       |                                                                                                                                     |
 | `InputGroup`      | `input-group/input-group`           | Addon, Button, Text, Input, Textarea                                                                                                |
 | `Label`           | `label/label`                       |                                                                                                                                     |
+| `LoadError`       | `load-error/load-error`             | Own component                                                                                                                       |
 | `Loader`          | `loader/loader`                     | Own component, not based on shadcn                                                                                                  |
 | `Logo`            | `logo/logo`                         | Own component; `logo/paw-mark` alone                                                                                                |
 | `Marker`          | `marker/marker`                     | Icon, Content                                                                                                                       |
@@ -66,6 +68,7 @@ the editor to read its documentation.
 | `MessageScroller` | `message-scroller/message-scroller` | Provider, Viewport, Content, Item, Button                                                                                           |
 | `Skeleton`        | `skeleton/skeleton`                 |                                                                                                                                     |
 | `Textarea`        | `textarea/textarea`                 |                                                                                                                                     |
+| `TextField`       | `text-field/text-field`             | Own component: label, input and error                                                                                               |
 | `Toaster`         | `toaster/toaster`                   |                                                                                                                                     |
 | `Tooltip`         | `tooltip/tooltip`                   | Provider, Trigger, Content                                                                                                          |
 | `Wave`            | `wave/wave`                         | Own component, decorative                                                                                                           |

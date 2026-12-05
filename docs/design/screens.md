@@ -3,14 +3,14 @@
 Reference: [style-guide.webp](references/style-guide.webp). Update the status when
 a screen is built.
 
-| Screen       | Route        | Status      | Feature          |
-| ------------ | ------------ | ----------- | ---------------- |
-| Landing      | `/`          | Implemented | `landing`        |
-| Login        | `/login`     | Implemented | `identity`       |
-| Registration | `/register`  | Implemented | `identity`       |
-| Dashboard    | `/dashboard` | Partial     | `pet-management` |
-| New pet      | `/pets/new`  | Implemented | `pet-management` |
-| Pet detail   | to decide    | Pending     | `pet-management` |
+| Screen       | Route          | Status      | Feature          |
+| ------------ | -------------- | ----------- | ---------------- |
+| Landing      | `/`            | Implemented | `landing`        |
+| Login        | `/login`       | Implemented | `identity`       |
+| Registration | `/register`    | Implemented | `identity`       |
+| Dashboard    | `/dashboard`   | Partial     | `pet-management` |
+| New pet      | `/pets/new`    | Implemented | `pet-management` |
+| Pet detail   | `/pets/$petId` | Implemented | `pet-management` |
 
 ## Landing
 

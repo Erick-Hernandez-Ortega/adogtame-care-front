@@ -49,7 +49,8 @@ src/
     ├── adogtame-care-ui/ # UI components used by the app (wrappers)
     ├── ui/              # shadcn/ui primitives, never edited
     ├── testing/         # Test setup
-    ├── api/             # Backend HTTP client and error handling
+    ├── api/             # Backend HTTP client, results and the action hook
+    ├── date/            # Civil date helpers
     ├── session/         # Session cookie
     ├── seo/             # Page head, robots.txt and sitemap builders
     ├── i18n/            # Generated Paraglide runtime and messages
@@ -107,8 +108,8 @@ It holds no business rules, no database and no authentication system of its own.
 - There is no refresh token. When the backend answers `UNAUTHENTICATED`, the
   server client clears the cookie and the loader redirects to login.
 - Private pages are children of the `_private` layout route, which requires a
-  session and sets `noindex`. A loader that calls the backend must handle
-  `UNAUTHENTICATED`.
+  session and sets `noindex`. Loaders pass their result to
+  `app/guards/ensure-loaded`, which handles an ended session and unknown pets.
 - Logout means `endSession`.
 - Server functions are protected against CSRF by the middleware in
   `src/app/start.ts`; cross site requests receive `403`.
@@ -122,6 +123,9 @@ It holds no business rules, no database and no authentication system of its own.
   [coding standards](coding-standards.md#react).
 - Keep server and client output identical to avoid hydration errors, especially
   with dates, time zones and locale.
+
+- Server functions return an `ApiResult`: data, or the backend error code. Changes
+  go through `useApiAction`, which also refreshes the cached pages.
 
 ## Technology independence
 
