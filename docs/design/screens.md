@@ -9,6 +9,7 @@ a screen is built.
 | Login         | `/login`                                | Implemented | `identity`       |
 | Registration  | `/register`                             | Implemented | `identity`       |
 | Dashboard     | `/dashboard`                            | Partial     | `pet-management` |
+| My pets       | `/pets`                                 | Implemented | `pet-management` |
 | New pet       | `/pets/new`                             | Implemented | `pet-management` |
 | Pet detail    | `/pets/$petId`                          | Implemented | `pet-management` |
 | Collaborators | `/pets/$petId/members`                  | Implemented | `pet-management` |

@@ -324,5 +324,12 @@
     "care_filter_hint": "Without a start date, the 30 days up to the end date are shown.",
     "care_filter_apply": "Apply filters",
     "care_filter_clear": "Clear filters",
-    "care_filter_range_error": "The start date cannot be after the end date."
+    "care_filter_range_error": "The start date cannot be after the end date.",
+    "navigation_pets": "My pets",
+    "pets_page_description": "Every pet you care for.",
+    "pets_active_title": "Active",
+    "pets_archived_title": "Archived",
+    "pets_archived_description": "Read only until restored.",
+    "pets_see_all": "See all",
+    "pets_meta_title": "My pets | Adogtame Care"
 }

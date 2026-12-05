@@ -10,6 +10,7 @@ who care for them and invitations.
 - The dashboard shows the active pets the account owns or helps care for, followed
   by their [pending care](care.md) and [upcoming vaccines](health.md).
 - Pets shared with the account as collaborator are labelled.
+- "My pets", in the sidebar, lists every pet, with the archived ones apart.
 - With no pets, an empty state explains what will appear there and offers to add
   one.
 - Add a pet: name, species, breed, sex, birth date (exact or approximate) and
@@ -34,6 +35,7 @@ who care for them and invitations.
 | Route                        | Notes                                   |
 | ---------------------------- | --------------------------------------- |
 | `/dashboard`                 | Private. Composes this feature in `app` |
+| `/pets`                      | Private. Every pet                      |
 | `/pets/new`                  | Private. Registration form              |
 | `/pets/$petId`               | Private. Profile; loads the pet         |
 | `/pets/$petId/edit`          | Private. Edit form                      |

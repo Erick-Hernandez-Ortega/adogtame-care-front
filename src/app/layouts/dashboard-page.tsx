@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
 import { DashboardSummary } from '@/app/layouts/dashboard-summary';
@@ -39,7 +40,14 @@ export function DashboardPage({ pets, care, vaccines }: DashboardPageProps): Rea
                         {m.pets_title()}
                     </h2>
                     {/* Without pets, the empty state already offers to add one. */}
-                    {activePets.length > 0 && <AddPetLink />}
+                    {activePets.length > 0 && (
+                        <div className="flex items-center gap-4">
+                            <Link to="/pets" className="text-primary text-sm font-medium">
+                                {m.pets_see_all()}
+                            </Link>
+                            <AddPetLink />
+                        </div>
+                    )}
                 </div>
                 <PetCollection result={pets} />
             </section>

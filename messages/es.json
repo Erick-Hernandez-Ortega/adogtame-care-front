@@ -324,5 +324,12 @@
     "care_filter_hint": "Sin fecha inicial se muestran los 30 días anteriores a la final.",
     "care_filter_apply": "Aplicar filtros",
     "care_filter_clear": "Quitar filtros",
-    "care_filter_range_error": "La fecha inicial no puede ser posterior a la final."
+    "care_filter_range_error": "La fecha inicial no puede ser posterior a la final.",
+    "navigation_pets": "Mis mascotas",
+    "pets_page_description": "Todas las mascotas que cuidas.",
+    "pets_active_title": "Activas",
+    "pets_archived_title": "Archivadas",
+    "pets_archived_description": "De solo lectura hasta que se restauren.",
+    "pets_see_all": "Ver todas",
+    "pets_meta_title": "Mis mascotas | Adogtame Care"
 }

@@ -25,7 +25,10 @@ test('changes show up on pages visited before', async ({ page, account }): Promi
 
     await expect(pending).toContainText('There are no care routines yet');
     await page.getByRole('link', { name: 'Toby' }).click();
-    await page.getByRole('link', { name: 'Care', exact: true }).click();
+    await page
+        .getByRole('navigation', { name: 'Pet sections' })
+        .getByRole('link', { name: 'Care', exact: true })
+        .click();
     await page.getByRole('button', { name: 'Add routine' }).click();
     await page.locator('#title').fill('Breakfast');
     await page.getByRole('button', { name: 'Save routine' }).click();
@@ -34,7 +37,10 @@ test('changes show up on pages visited before', async ({ page, account }): Promi
     await expect(pending.getByRole('heading', { name: 'Breakfast' })).toBeVisible();
 
     await page.getByRole('link', { name: 'Toby' }).first().click();
-    await page.getByRole('link', { name: 'Health', exact: true }).click();
+    await page
+        .getByRole('navigation', { name: 'Pet sections' })
+        .getByRole('link', { name: 'Health', exact: true })
+        .click();
     await page.getByRole('link', { name: 'Vaccines', exact: true }).click();
     await page.getByRole('button', { name: 'Add record' }).click();
     await page.locator('#vaccineName').fill('Rabies');
