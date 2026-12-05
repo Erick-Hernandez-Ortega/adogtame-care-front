@@ -70,6 +70,10 @@ src/features/health/
 - Properties that depend on the state are `correctionFields` of a kind. They are
   sent only when the form offered them, as the backend rejects them otherwise.
 - Past events cannot be dated after today in UTC. Planned dates can.
+- The forms explain the orders the backend requires between dates (`dateRules` of a
+  kind or a change of state): a next dose after the application, a planned end not
+  before the start, and a completed medication not ending before it started. A
+  discontinued one may.
 - Weights are sent as decimal text, as the backend stores them; a decimal comma is
   accepted.
 - Only one form is open at a time.

@@ -369,5 +369,8 @@
     "calendar_later": "Más adelante, dentro de 30 días",
     "calendar_vaccine": "Dosis de vacuna, {date}",
     "calendar_medication": "Fin previsto del medicamento, {date}",
-    "calendar_expected": "Veces esperadas: {expected}"
+    "calendar_expected": "Veces esperadas: {expected}",
+    "health_error_next_due": "La próxima dosis debe ser posterior a la fecha de aplicación.",
+    "health_error_planned_end": "El fin previsto no puede ser anterior al inicio.",
+    "health_error_ended": "Un medicamento completado no puede terminar antes de empezar."
 }

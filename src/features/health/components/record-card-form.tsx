@@ -26,6 +26,8 @@ export function RecordCardForm(props: RecordCardProps): ReactElement | null {
                 title={transition.getLabel()}
                 submitLabel={m.confirm()}
                 fields={transition.fields}
+                rules={transition.dateRules}
+                stored={record}
                 onDone={close}
                 send={(values: RecordValues): Promise<ApiResult<null>> =>
                     changeHealthRecord({
@@ -42,6 +44,8 @@ export function RecordCardForm(props: RecordCardProps): ReactElement | null {
             title={m.health_edit_record()}
             submitLabel={m.save_changes()}
             fields={getCorrectionFields(HEALTH_KINDS[target.kind], record)}
+            rules={HEALTH_KINDS[target.kind].dateRules}
+            stored={record}
             record={record}
             onDone={close}
             send={(values: RecordValues): Promise<ApiResult<null>> =>

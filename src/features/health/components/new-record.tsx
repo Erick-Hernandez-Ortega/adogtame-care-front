@@ -37,6 +37,7 @@ export function NewRecord({ target, isOpen, onOpen }: NewRecordProps): ReactElem
                     title={m.health_new_record()}
                     submitLabel={m.health_save_record()}
                     fields={HEALTH_KINDS[target.kind].fields}
+                    rules={HEALTH_KINDS[target.kind].dateRules}
                     onDone={(): void => onOpen(null)}
                     send={(values: RecordValues): Promise<ApiResult<null>> =>
                         saveHealthRecord({ data: { ...target, values } })

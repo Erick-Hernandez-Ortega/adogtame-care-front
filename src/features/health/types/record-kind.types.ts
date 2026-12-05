@@ -33,6 +33,18 @@ export type HealthKindId =
 
 export type RecordTransitionId = 'complete' | 'discontinue' | 'resolve' | 'reopen';
 
+/** An order the backend requires between two dates of a record. */
+export interface DateRule {
+    /** Date that must come later. The problem is shown on it. */
+    field: string;
+    /** Date it follows. */
+    follows: string;
+    allowsSameDay: boolean;
+    getMessage: () => string;
+    /** For rules that depend on the state of the stored record. */
+    isApplicable?: (record: HealthRecord | undefined) => boolean;
+}
+
 /** A property that can only be corrected while the record is in some states. */
 export interface CorrectionField extends RecordField {
     isAvailable: (record: HealthRecord) => boolean;
@@ -43,6 +55,7 @@ export interface RecordTransition {
     id: RecordTransitionId;
     getLabel: () => string;
     fields: RecordField[];
+    dateRules?: DateRule[];
     isAvailable: (record: HealthRecord) => boolean;
 }
 
@@ -61,6 +74,8 @@ export interface RecordKind {
     fields: RecordField[];
     /** Properties listed by the backend besides `fields`. */
     readOnlyFields: string[];
+    /** Checked when creating and correcting. Changes of state have their own. */
+    dateRules?: DateRule[];
     /** Offered when correcting a record they apply to, never when creating one. */
     correctionFields?: CorrectionField[];
     summarize: (record: HealthRecord, locale: string) => RecordSummary;

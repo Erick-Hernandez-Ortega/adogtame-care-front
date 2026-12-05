@@ -45,3 +45,18 @@ test('the reason a medication was stopped can be corrected', async ({
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(page.getByText('Made them sleepy')).toBeVisible();
 });
+
+test('dates in the wrong order are explained before saving', async ({
+    page,
+    account,
+}): Promise<void> => {
+    const pet: Pet = await createPet(account, 'Toby');
+
+    await open(page, `/pets/${pet.id}/health/vaccinations`);
+    await page.getByRole('button', { name: 'Add record' }).click();
+    await page.locator('#vaccineName').fill('Rabies');
+    await pickFirstOfMonth(page, 'Applied on');
+    await pickFirstOfMonth(page, 'Next dose', 1);
+    await page.getByRole('button', { name: 'Save record' }).click();
+    await expect(page.getByText('The next dose must be after the application date.')).toBeVisible();
+});

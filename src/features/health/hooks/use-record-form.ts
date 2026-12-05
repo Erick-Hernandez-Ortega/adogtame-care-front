@@ -17,7 +17,7 @@ import type {
 } from '../types/record-form.types';
 
 export function useRecordForm(options: RecordFormOptions): RecordFormState {
-    const { target, fields, send, onDone }: RecordFormOptions = options;
+    const { target, fields, rules, stored, send, onDone }: RecordFormOptions = options;
     const { run, ...action }: ApiAction = useApiAction(
         getHealthErrorMessage,
         healthRecordsQuery(target).queryKey,
@@ -32,6 +32,7 @@ export function useRecordForm(options: RecordFormOptions): RecordFormState {
             fields,
             readFormValues(form),
             getCurrentUtcDate(),
+            { rules, stored },
         );
 
         setFieldErrors(parsed.isValid ? {} : parsed.errors);

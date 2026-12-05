@@ -4,8 +4,8 @@ import type { ApiAction } from '@/shared/api/types/api-action.types';
 import type { ApiResult } from '@/shared/api/types/api-result.types';
 
 import type { RecordTarget } from '../contracts/health-inputs.contract';
-import type { RecordValues } from '../contracts/health-record.contract';
-import type { RecordField, RecordTransition } from './record-kind.types';
+import type { HealthRecord, RecordValues } from '../contracts/health-record.contract';
+import type { DateRule, RecordField, RecordTransition } from './record-kind.types';
 
 export type RecordErrors = Record<string, string>;
 
@@ -20,7 +20,14 @@ export type ActiveForm =
     | { mode: 'transition'; recordId: string; transition: RecordTransition }
     | null;
 
-export interface RecordFormOptions {
+/** What the values of a form are checked against besides each field. */
+export interface RecordChecks {
+    rules?: DateRule[] | undefined;
+    /** The record being changed. Absent when creating one. */
+    stored?: HealthRecord | undefined;
+}
+
+export interface RecordFormOptions extends RecordChecks {
     /** Whose records the form changes. */
     target: RecordTarget;
     fields: RecordField[];

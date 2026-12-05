@@ -15,6 +15,14 @@ export const VACCINATION_KIND: RecordKind = {
         optionalDateField('nextDueDate', (): string => m.health_field_next_due(), false),
     ],
     readOnlyFields: [],
+    dateRules: [
+        {
+            field: 'nextDueDate',
+            follows: 'appliedDate',
+            allowsSameDay: false,
+            getMessage: (): string => m.health_error_next_due(),
+        },
+    ],
     transitions: [],
     summarize: (record: HealthRecord, locale: string): RecordSummary => ({
         title: record.vaccineName ?? '',

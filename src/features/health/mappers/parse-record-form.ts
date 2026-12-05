@@ -1,6 +1,7 @@
 import type { RecordValues } from '../contracts/health-record.contract';
-import type { ParsedRecordForm, RecordErrors } from '../types/record-form.types';
+import type { ParsedRecordForm, RecordChecks, RecordErrors } from '../types/record-form.types';
 import type { RecordField } from '../types/record-kind.types';
+import { validateDateRules } from '../validations/validate-date-rules';
 import { validateRecordField } from '../validations/validate-record-field';
 
 function readText(field: RecordField, raw: Record<string, string>): string {
@@ -15,6 +16,7 @@ export function parseRecordForm(
     fields: RecordField[],
     raw: Record<string, string>,
     today: string,
+    { rules = [], stored }: RecordChecks = {},
 ): ParsedRecordForm {
     const values: RecordValues = {};
     const errors: RecordErrors = {};
@@ -30,5 +32,10 @@ export function parseRecordForm(
         values[field.name] = text === '' ? null : text;
     }
 
-    return Object.keys(errors).length > 0 ? { isValid: false, errors } : { isValid: true, values };
+    // A problem of a field on its own is the one worth showing.
+    const problems: RecordErrors = { ...validateDateRules(rules, values, stored), ...errors };
+
+    return Object.keys(problems).length > 0
+        ? { isValid: false, errors: problems }
+        : { isValid: true, values };
 }
