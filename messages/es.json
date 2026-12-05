@@ -136,5 +136,7 @@
     "pet_status_archived": "Archivada",
     "pet_edit": "Editar perfil",
     "pet_edit_forbidden": "Solo quienes son dueños de una mascota activa pueden editarla.",
-    "pet_updated": "Cambios guardados."
+    "pet_updated": "Cambios guardados.",
+    "pick_date": "Elige una fecha",
+    "clear_date": "Quitar fecha"
 }

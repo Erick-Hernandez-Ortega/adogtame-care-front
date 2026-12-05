@@ -136,5 +136,7 @@
     "pet_status_archived": "Archived",
     "pet_edit": "Edit profile",
     "pet_edit_forbidden": "Only the owners of an active pet can edit it.",
-    "pet_updated": "Changes saved."
+    "pet_updated": "Changes saved.",
+    "pick_date": "Pick a date",
+    "clear_date": "Clear date"
 }
