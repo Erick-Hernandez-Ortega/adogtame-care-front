@@ -21,6 +21,8 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
         links: [
             { rel: 'stylesheet', href: appStylesUrl },
             { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+            { rel: 'apple-touch-icon', href: '/images/apple-touch-icon.png' },
+            { rel: 'manifest', href: '/site.webmanifest' },
         ],
     }),
     component: RootDocument,
