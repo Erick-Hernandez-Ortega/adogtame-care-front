@@ -5,8 +5,10 @@ import { LoadError } from '@/shared/adogtame-care-ui/load-error/load-error';
 import type { ApiResult } from '@/shared/api/api-result';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
+import { canManagePet } from '../model/pet-detail';
 import type { PetMember } from '../model/pet-member';
 import type { PetSummary } from '../model/pet-summary';
+import { InviteCollaboratorCard } from './invite-collaborator-card';
 import { MemberRow } from './member-row';
 
 interface PetMembersPageProps {
@@ -39,6 +41,7 @@ export function PetMembersPage({ pet, members }: PetMembersPageProps): ReactElem
             ) : (
                 <LoadError errorCode={members.errorCode} />
             )}
+            {canManagePet(pet) && <InviteCollaboratorCard petId={pet.id} />}
         </section>
     );
 }
