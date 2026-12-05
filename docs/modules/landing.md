@@ -10,7 +10,7 @@ presentation only and not one of the backend functional areas.
 - Read the value proposition and the capabilities.
 - "Get started" and "Sign up" lead to registration and "Log in" to login; see
   [identity](identity.md).
-- With a session, the header offers "Log out" instead.
+- With a session, the header offers "Log out" and "Dashboard" instead.
 - "Learn more" and "Features" scroll to the highlights.
 
 ## Routes

@@ -33,7 +33,8 @@ The code is organized around business capabilities, not technical layers.
 src/
 ├── app/                 # Application composition
 │   ├── routes/          # TanStack Router file-based routes (thin)
-│   ├── layouts/
+│   ├── layouts/         # Page frames and their composition
+│   ├── guards/          # Route access rules
 │   ├── router.tsx
 │   ├── start.ts         # Request middleware (CSRF)
 │   └── server.ts        # Server entry (locale middleware)
@@ -100,8 +101,10 @@ It holds no business rules, no database and no authentication system of its own.
   token. The token is not additionally encrypted: scripts cannot read it and the
   backend verifies its signature.
 - There is no refresh token. When the backend answers `UNAUTHENTICATED`, the
-  server client clears the cookie. Redirecting to login arrives with the first
-  protected page.
+  server client clears the cookie and the loader redirects to login.
+- Private pages are children of the `_private` layout route, which requires a
+  session and sets `noindex`. A loader that calls the backend must handle
+  `UNAUTHENTICATED`.
 - Logout means `endSession`.
 - Server functions are protected against CSRF by the middleware in
   `src/app/start.ts`; cross site requests receive `403`.

@@ -2,23 +2,24 @@
 
 ## Purpose
 
-Access to an account. Registration, login and logout exist; protected areas arrive
-with the first private page.
+Access to an account: registration, login, logout and protected areas.
 
 ## User flows
 
 - Register with email and password. The app then logs in, because the backend does
-  not, and lands on the home page. If that login fails, the account exists and the
+  not, and lands on the dashboard. If that login fails, the account exists and the
   user is asked to log in.
 - The password rule is checked live while typing.
-- Log in with email and password, then land on the home page.
+- Log in with email and password, then land on the dashboard.
 - Empty or malformed fields are explained before calling the server; the first
   invalid one gets the focus.
 - Wrong credentials, a repeated email, rate limiting and connection failures are
   announced above the submit button.
-- Opening `/login` or `/register` with a session redirects home.
-- With a session, the public header offers "Log out" instead of "Log in" and
-  "Sign up".
+- Opening `/login` or `/register` with a session redirects to the dashboard.
+- Private pages without a session, or with one the backend rejects, go to login.
+- Logging out of a private page also goes to login.
+- With a session, the public header offers "Log out" and "Dashboard" instead of
+  "Log in" and "Sign up".
 
 ## Routes
 
@@ -60,8 +61,9 @@ src/features/identity/
 └── components/  # Pages, forms, fields, AuthCard, LogOutButton
 ```
 
-`app/routes` renders the pages behind `app/guards/redirect-when-authenticated`;
-`app/layouts` composes the header actions.
+`app/guards` holds `requireSession`, used by the `_private` layout route, and
+`redirectWhenAuthenticated`, used by the access pages. `app/layouts` composes the
+header and sidebar actions.
 
 ## Decisions and limitations
 
@@ -74,7 +76,8 @@ src/features/identity/
 - No "remember me", password recovery or social login; see
   [screens](../design/screens.md#not-supported-by-the-backend).
 - Registration asks only for email and password: the backend stores nothing else.
-- Login and registration go to the home page until there is a dashboard.
+- The router cache is cleared on login, registration and logout, so one account
+  never sees data cached for another.
 
 ## Testing
 

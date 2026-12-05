@@ -51,6 +51,7 @@ As reviewed on 2026-12-05. Do not work around these by inventing behavior.
 | No CORS configuration               | All calls go through the BFF.                          |
 | No refresh token or logout endpoint | Sessions end with the token; logout clears the cookie. |
 | No current account (`/me`) endpoint | There is no account profile to display.                |
+| `GET /pets` omits birth information | Lists cannot show ages.                                |
 | No endpoint to list invitations     | No invitation inbox or pending list can be built.      |
 | No invitation email delivery yet    | Invitees are not notified by the system.               |
 | Rate limits are per source IP       | See below.                                             |

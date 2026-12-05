@@ -3,13 +3,13 @@
 Reference: [style-guide.webp](references/style-guide.webp). Update the status when
 a screen is built.
 
-| Screen       | Route       | Status      | Feature          |
-| ------------ | ----------- | ----------- | ---------------- |
-| Landing      | `/`         | Implemented | `landing`        |
-| Login        | `/login`    | Implemented | `identity`       |
-| Registration | `/register` | Implemented | `identity`       |
-| Dashboard    | to decide   | Pending     | to decide        |
-| Pet detail   | to decide   | Pending     | `pet-management` |
+| Screen       | Route        | Status      | Feature          |
+| ------------ | ------------ | ----------- | ---------------- |
+| Landing      | `/`          | Implemented | `landing`        |
+| Login        | `/login`     | Implemented | `identity`       |
+| Registration | `/register`  | Implemented | `identity`       |
+| Dashboard    | `/dashboard` | Partial     | `pet-management` |
+| Pet detail   | to decide    | Pending     | `pet-management` |
 
 ## Landing
 
@@ -34,6 +34,10 @@ visibility toggle, password rule checklist, primary button, link to login. The
 backend rule is a length from 12 to 128 characters.
 
 ## Dashboard
+
+Built: sidebar with the home section, greeting and the pet list. Pending: the other
+sidebar sections, each with its pages; summary tiles and upcoming activities, with
+health and care.
 
 Dark indigo sidebar (`sidebar` tokens) with the active item marked, greeting, four
 summary tiles (pets, health records, pending activities, collaborators), pet cards
