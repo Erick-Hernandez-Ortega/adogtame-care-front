@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 
 import type { PetListResult } from '@/features/pet-management/api/fetch-active-pets';
+import { AddPetLink } from '@/features/pet-management/components/add-pet-link';
 import { PetCollection } from '@/features/pet-management/components/pet-collection';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
@@ -9,6 +10,9 @@ interface DashboardPageProps {
 }
 
 export function DashboardPage({ pets }: DashboardPageProps): ReactElement {
+    // Without pets, the empty state already offers to add one.
+    const hasPets: boolean = pets.isSuccessful && pets.pets.length > 0;
+
     return (
         <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-1">
@@ -16,9 +20,12 @@ export function DashboardPage({ pets }: DashboardPageProps): ReactElement {
                 <p className="text-muted-foreground text-base">{m.dashboard_description()}</p>
             </div>
             <section aria-labelledby="pets-title" className="flex flex-col gap-4">
-                <h2 id="pets-title" className="text-xl font-semibold">
-                    {m.pets_title()}
-                </h2>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 id="pets-title" className="text-xl font-semibold">
+                        {m.pets_title()}
+                    </h2>
+                    {hasPets && <AddPetLink />}
+                </div>
                 <PetCollection result={pets} />
             </section>
         </div>

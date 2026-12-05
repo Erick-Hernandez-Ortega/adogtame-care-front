@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import type { ReactElement, ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type Locale, overwriteGetLocale } from '@/shared/i18n/paraglide/runtime.js';
@@ -8,6 +9,10 @@ import { PetCollection } from './pet-collection';
 const mocks = vi.hoisted(() => ({ invalidate: vi.fn() }));
 
 vi.mock('@tanstack/react-router', () => ({
+    // biome-ignore lint/style/useNamingConvention: mirrors the mocked export.
+    Link: ({ to, children }: { to: string; children: ReactNode }): ReactElement => (
+        <a href={to}>{children}</a>
+    ),
     useRouter: (): { invalidate: typeof mocks.invalidate } => ({ invalidate: mocks.invalidate }),
 }));
 
@@ -45,6 +50,9 @@ describe('PetCollection', (): void => {
         render(<PetCollection result={{ isSuccessful: true, pets: [] }} />);
 
         expect(screen.getByText('You have no pets yet')).toBeDefined();
+        expect(screen.getByRole('link', { name: 'Add pet' }).getAttribute('href')).toBe(
+            '/pets/new',
+        );
     });
 
     it('offers to retry after a failure', (): void => {
