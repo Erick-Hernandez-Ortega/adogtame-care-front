@@ -16,6 +16,8 @@ time one is done, and their history.
 - Care of an archived pet is read only.
 - The dashboard lists, under "Pending today", the routines of every active pet that
   still have something to do, and lets them be marked as done there.
+- "Care", in the sidebar, shows every routine of every active pet, grouped by pet,
+  to mark them as done. Its history gathers the last 30 days of all of them.
 
 ## Routes
 
@@ -23,8 +25,11 @@ time one is done, and their history.
 | --------------------------- | ---------------------------------------------- |
 | `/pets/$petId/care`         | Routines                                       |
 | `/pets/$petId/care/history` | History. Optional `routineId`, `from` and `to` |
+| `/care`                     | Routines of every active pet                   |
+| `/care/history`             | Last 30 days of every active pet               |
 
-`/dashboard` composes the pending block in `app`.
+`/dashboard` composes the pending block in `app`. The views across pets are composed
+by `app/loaders`.
 
 ## Backend endpoints
 
@@ -53,7 +58,7 @@ src/features/care/
 ├── api/         # Fetching, request builders and server functions
 ├── queries/     # The cached overview and history of one pet
 ├── hooks/       # useRoutineForm, useActivityForm, useHistoryFilters
-└── components/  # Routines, forms, history and the pending block
+└── components/  # Routines, forms, history, the pending block and the views across pets
 ```
 
 ## Decisions and limitations
@@ -73,6 +78,8 @@ src/features/care/
   values are ignored. Without a start date it covers the 30 days up to the end date.
 - The history loads at most 1,000 records, the most recent ones, and says so when
   it reaches that.
+- Filters work on the history of one pet: the backend filters by pet, so the view
+  across pets links to each one.
 - "Pending" means the backend expects more than what was recorded, today or, for
   weekly routines without fixed days, this week. Daily work comes first, then by
   the earliest suggested time.

@@ -3,11 +3,11 @@ import type { ReactElement } from 'react';
 import { MAXIMUM_LISTED_ITEMS } from '@/shared/api/constants/pagination.constants';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import type { CareHistory } from '../types/care-view.types';
+import type { SharedHistory } from '../types/care-view.types';
 import { CareHistoryList } from './care-history-list';
 
 interface CareHistoryResultsProps {
-    history: CareHistory;
+    history: SharedHistory;
     isFiltered: boolean;
 }
 

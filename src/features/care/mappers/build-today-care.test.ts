@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { PendingRoutine, RoutineProgress, TodayCare } from '../types/care-view.types';
+import type { PetRoutine, RoutineProgress, TodayCare } from '../types/care-view.types';
 import { buildTodayCare } from './build-today-care';
 
 function progress(
@@ -44,9 +44,12 @@ describe('buildTodayCare', (): void => {
             },
         ]);
 
-        expect(
-            today.pending.map((item: PendingRoutine): string => item.progress.routine.id),
-        ).toEqual(['Breakfast', 'Evening walk', 'Whenever', 'Weekly bath']);
+        expect(today.pending.map((item: PetRoutine): string => item.progress.routine.id)).toEqual([
+            'Breakfast',
+            'Evening walk',
+            'Whenever',
+            'Weekly bath',
+        ]);
         expect(today.pending[0]?.petId).toBe('b');
     });
 

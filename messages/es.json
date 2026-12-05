@@ -331,5 +331,14 @@
     "pets_archived_title": "Archivadas",
     "pets_archived_description": "De solo lectura hasta que se restauren.",
     "pets_see_all": "Ver todas",
-    "pets_meta_title": "Mis mascotas | Adogtame Care"
+    "pets_meta_title": "Mis mascotas | Adogtame Care",
+    "navigation_care": "Cuidados",
+    "care_all_description": "Las rutinas de todas tus mascotas activas.",
+    "care_all_manage": "Gestionar rutinas de {pet}",
+    "care_all_no_routines": "Aún no tiene rutinas.",
+    "care_all_history_hint": "Para otros periodos o filtros, abre el historial de una mascota:",
+    "care_see_all": "Ver todos los cuidados",
+    "care_meta_title": "Cuidados | Adogtame Care",
+    "no_active_pets_title": "No hay mascotas activas",
+    "no_active_pets_description": "Agrega una mascota para empezar a darle seguimiento."
 }

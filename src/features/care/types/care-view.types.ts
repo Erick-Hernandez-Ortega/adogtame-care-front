@@ -14,14 +14,19 @@ export interface RoutineProgress {
 
 export interface CareHistoryEntry extends CareActivity {
     routineTitle: string;
+    /** Present when a list mixes the records of several pets. */
+    petName?: string | undefined;
 }
 
-export interface CareHistory {
+export interface SharedHistory {
     entries: CareHistoryEntry[];
-    /** Every routine of the pet, to filter by. */
-    routines: CareRoutine[];
     /** Older records may be missing because the period holds too many. */
     isTruncated: boolean;
+}
+
+export interface CareHistory extends SharedHistory {
+    /** Every routine of the pet, to filter by. */
+    routines: CareRoutine[];
 }
 
 /** The single form open on the care page, if any. */
@@ -41,7 +46,8 @@ export interface PetRoutines {
     routines: RoutineProgress[];
 }
 
-export interface PendingRoutine {
+/** A routine in a list that mixes pets. */
+export interface PetRoutine {
     petId: string;
     progress: RoutineProgress;
 }
@@ -49,5 +55,5 @@ export interface PendingRoutine {
 /** Care still to do across several pets. */
 export interface TodayCare {
     hasRoutines: boolean;
-    pending: PendingRoutine[];
+    pending: PetRoutine[];
 }

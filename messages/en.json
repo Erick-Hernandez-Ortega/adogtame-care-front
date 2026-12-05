@@ -331,5 +331,14 @@
     "pets_archived_title": "Archived",
     "pets_archived_description": "Read only until restored.",
     "pets_see_all": "See all",
-    "pets_meta_title": "My pets | Adogtame Care"
+    "pets_meta_title": "My pets | Adogtame Care",
+    "navigation_care": "Care",
+    "care_all_description": "The routines of all your active pets.",
+    "care_all_manage": "Manage routines of {pet}",
+    "care_all_no_routines": "No routines yet.",
+    "care_all_history_hint": "For other periods or filters, open the history of a pet:",
+    "care_see_all": "See all care",
+    "care_meta_title": "Care | Adogtame Care",
+    "no_active_pets_title": "No active pets",
+    "no_active_pets_description": "Add a pet to start keeping track of it."
 }

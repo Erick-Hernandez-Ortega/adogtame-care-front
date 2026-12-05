@@ -22,3 +22,32 @@ test('my pets keeps the archived ones apart', async ({ page, account }): Promise
     await expect(archived.getByRole('link', { name: 'Rex' })).toBeVisible();
     await expect(active.getByRole('link', { name: 'Rex' })).toHaveCount(0);
 });
+
+test('care across pets marks routines and gathers the history', async ({
+    page,
+    account,
+}): Promise<void> => {
+    for (const name of ['Toby', 'Luna']) {
+        const pet: Pet = await createPet(account, name);
+
+        await post(`/pets/${pet.id}/care/routines`, account.token, {
+            type: 'WALK',
+            title: `Walk ${name}`,
+            frequency: { period: 'DAILY', timesPerPeriod: 1 },
+            timezone: 'America/Mexico_City',
+        });
+    }
+
+    await open(page, '/dashboard');
+    await goToSection(page, 'Care');
+
+    const toby: Locator = page.getByRole('region', { name: 'Toby' });
+
+    await expect(toby).toContainText('0 of 1 today');
+    await toby.getByRole('button', { name: 'Mark done: Walk Toby, Toby' }).click();
+    await toby.getByRole('button', { name: 'Save' }).click();
+    await expect(toby).toContainText('1 of 1 today');
+    await expect(page.getByRole('region', { name: 'Luna' })).toContainText('0 of 1 today');
+    await page.getByRole('link', { name: 'History', exact: true }).click();
+    await expect(page.getByText('Walk Toby · Toby')).toBeVisible();
+});
