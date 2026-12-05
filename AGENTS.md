@@ -38,7 +38,9 @@ bun run check-types  # build and type check
 bun run test         # Vitest (not `bun test`)
 ```
 
-Run `check`, `check-types` and `test` after changing code.
+Run `check`, `check-types` and `test` after changing code. GitHub Actions repeats
+them (with `lint`, which changes nothing) on every push to `main`. Keep CI free:
+standard runners only.
 
 ## Non-negotiable rules
 

@@ -69,6 +69,12 @@ The application runs on [http://localhost:3001](http://localhost:3001).
 | `bun run check`        | Runs Biome and applies safe fixes and formatting. |
 | `bun run env:generate` | Regenerates `src/env.ts` from `.env.schema`.      |
 
+## Continuous integration
+
+GitHub Actions runs `lint`, `check-types` and `test` on every push to `main`
+([workflow](.github/workflows/ci.yml)). It uses a standard runner without caches or
+artifacts, which is free for public repositories.
+
 ## Project structure
 
 ```text

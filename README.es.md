@@ -71,6 +71,12 @@ La aplicación corre en [http://localhost:3001](http://localhost:3001).
 | `bun run check`        | Ejecuta Biome y aplica correcciones seguras y formato.  |
 | `bun run env:generate` | Regenera `src/env.ts` a partir de `.env.schema`.        |
 
+## Integración continua
+
+GitHub Actions ejecuta `lint`, `check-types` y `test` en cada push a `main`
+([workflow](.github/workflows/ci.yml)). Usa una máquina estándar sin cachés ni
+artefactos, gratuita en repositorios públicos.
+
 ## Estructura del proyecto
 
 ```text
