@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from 'react';
 
+import { cn } from '@/shared/lib/utils';
 import { EmptyMedia as ShadcnEmptyMedia } from '@/shared/ui/empty';
 
 type ShadcnEmptyMediaProps = ComponentProps<typeof ShadcnEmptyMedia>;
@@ -12,7 +13,7 @@ export interface EmptyMediaProps extends ShadcnEmptyMediaProps {
      */
     variant?: ShadcnEmptyMediaProps['variant'];
     /** Extra classes, merged after the component's own styles. */
-    className?: ShadcnEmptyMediaProps['className'];
+    className?: string;
     /** Content rendered inside. */
     children?: ShadcnEmptyMediaProps['children'];
 }
@@ -21,6 +22,6 @@ export interface EmptyMediaProps extends ShadcnEmptyMediaProps {
  * Illustration or icon.
  * Use it as `Empty.Media`.
  */
-export function EmptyMedia(props: EmptyMediaProps): ReactElement {
-    return <ShadcnEmptyMedia {...props} />;
+export function EmptyMedia({ className, ...props }: EmptyMediaProps): ReactElement {
+    return <ShadcnEmptyMedia className={cn('rounded-xl', className)} {...props} />;
 }

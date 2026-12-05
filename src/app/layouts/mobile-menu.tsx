@@ -36,9 +36,14 @@ export function MobileMenu({ isAuthenticated }: MobileMenuProps): ReactElement {
                     ),
                 )}
                 {isAuthenticated ? (
-                    <DropdownMenu.Item disabled={isLoggingOut} onClick={handleLogOut}>
-                        {m.log_out()}
-                    </DropdownMenu.Item>
+                    <>
+                        <DropdownMenu.Item render={<Link to="/dashboard" />}>
+                            {m.navigation_dashboard()}
+                        </DropdownMenu.Item>
+                        <DropdownMenu.Item disabled={isLoggingOut} onClick={handleLogOut}>
+                            {m.log_out()}
+                        </DropdownMenu.Item>
+                    </>
                 ) : (
                     <>
                         <DropdownMenu.Item render={<Link to="/login" />}>

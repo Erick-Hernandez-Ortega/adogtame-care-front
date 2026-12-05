@@ -7,7 +7,11 @@ import { type Locale, overwriteGetLocale } from '@/shared/i18n/paraglide/runtime
 import type { RegistrationResult } from '../api/perform-registration';
 import { RegistrationForm } from './registration-form';
 
-const mocks = vi.hoisted(() => ({ registerAccount: vi.fn(), navigate: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+    registerAccount: vi.fn(),
+    navigate: vi.fn(),
+    clearCache: vi.fn(),
+}));
 
 vi.mock('../api/register-account', () => ({ registerAccount: mocks.registerAccount }));
 
@@ -17,7 +21,7 @@ vi.mock('@tanstack/react-router', () => ({
         <a href={to}>{children}</a>
     ),
     useHydrated: (): boolean => true,
-    useRouter: (): { navigate: typeof mocks.navigate } => ({ navigate: mocks.navigate }),
+    useRouter: (): Pick<typeof mocks, 'navigate' | 'clearCache'> => mocks,
 }));
 
 function fill(label: string, value: string): void {
@@ -70,7 +74,7 @@ describe('RegistrationForm', (): void => {
         submitValidForm();
 
         await waitFor((): void => {
-            expect(mocks.navigate).toHaveBeenCalledWith({ to: '/', replace: true });
+            expect(mocks.navigate).toHaveBeenCalledWith({ to: '/dashboard', replace: true });
         });
     });
 

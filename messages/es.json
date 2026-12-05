@@ -75,5 +75,16 @@
     "identity_password_rule": "Entre {minimum} y {maximum} caracteres.",
     "identity_requirement_met": "Requisito cumplido",
     "identity_email_already_registered": "Ese correo ya tiene una cuenta.",
-    "identity_account_created": "Tu cuenta está lista. Inicia sesión para continuar."
+    "identity_account_created": "Tu cuenta está lista. Inicia sesión para continuar.",
+    "navigation_dashboard": "Mi panel",
+    "retry": "Reintentar",
+    "dashboard_meta_title": "Inicio | Adogtame Care",
+    "dashboard_greeting": "¡Hola!",
+    "dashboard_description": "Estas son las mascotas que cuidas.",
+    "pets_title": "Tus mascotas",
+    "pets_empty_title": "Todavía no tienes mascotas",
+    "pets_empty_description": "Aquí aparecerán las mascotas que son tuyas o que ayudas a cuidar.",
+    "pet_species_dog": "Perro",
+    "pet_species_cat": "Gato",
+    "pet_role_collaborator": "Colaborador"
 }

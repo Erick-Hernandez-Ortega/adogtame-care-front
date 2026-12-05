@@ -7,6 +7,6 @@ export async function redirectWhenAuthenticated(): Promise<void> {
     const session: Session = await getSession();
 
     if (session.isAuthenticated) {
-        throw redirect({ to: '/' });
+        throw redirect({ to: '/dashboard' });
     }
 }

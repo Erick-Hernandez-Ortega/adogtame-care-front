@@ -6,13 +6,13 @@ import { type Locale, overwriteGetLocale } from '@/shared/i18n/paraglide/runtime
 import type { LoginResult } from '../api/perform-login';
 import { LoginForm } from './login-form';
 
-const mocks = vi.hoisted(() => ({ logIn: vi.fn(), navigate: vi.fn() }));
+const mocks = vi.hoisted(() => ({ logIn: vi.fn(), navigate: vi.fn(), clearCache: vi.fn() }));
 
 vi.mock('../api/log-in', () => ({ logIn: mocks.logIn }));
 
 vi.mock('@tanstack/react-router', () => ({
     useHydrated: (): boolean => true,
-    useRouter: (): { navigate: typeof mocks.navigate } => ({ navigate: mocks.navigate }),
+    useRouter: (): Pick<typeof mocks, 'navigate' | 'clearCache'> => mocks,
 }));
 
 function fill(label: string, value: string): void {
@@ -49,7 +49,7 @@ describe('LoginForm', (): void => {
         submit();
 
         await waitFor((): void => {
-            expect(mocks.navigate).toHaveBeenCalledWith({ to: '/', replace: true });
+            expect(mocks.navigate).toHaveBeenCalledWith({ to: '/dashboard', replace: true });
         });
         expect(mocks.logIn).toHaveBeenCalledWith({
             data: { email: 'ana@example.test', password: 'a long password' },

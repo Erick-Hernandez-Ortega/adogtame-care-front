@@ -20,7 +20,9 @@ export function useLoginForm(): CredentialsForm {
                 return result.errorCode;
             }
 
-            await router.navigate({ to: '/', replace: true });
+            // Nothing cached for a previous session may be shown to this one.
+            router.clearCache();
+            await router.navigate({ to: '/dashboard', replace: true });
 
             return null;
         },

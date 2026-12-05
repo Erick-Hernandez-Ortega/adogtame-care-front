@@ -8,6 +8,10 @@ import { PawMark } from './paw-mark';
 export interface LogoProps {
     /** Extra classes for the container, for example to change the text color. */
     className?: string;
+    /**
+     * Extra classes for the paw, for example to change its color on dark surfaces.
+     */
+    markClassName?: string;
 }
 
 /**
@@ -16,10 +20,10 @@ export interface LogoProps {
  * @example
  * <Logo />
  */
-export function Logo({ className }: LogoProps): ReactElement {
+export function Logo({ className, markClassName }: LogoProps): ReactElement {
     return (
         <span className={cn('font-heading flex items-center gap-2', className)}>
-            <PawMark className="text-primary size-9" />
+            <PawMark className={cn('text-primary size-9', markClassName)} />
             <span className="max-w-24 text-base leading-tight font-bold">{m.app_name()}</span>
         </span>
     );

@@ -75,5 +75,16 @@
     "identity_password_rule": "Between {minimum} and {maximum} characters.",
     "identity_requirement_met": "Requirement met",
     "identity_email_already_registered": "That email already has an account.",
-    "identity_account_created": "Your account is ready. Log in to continue."
+    "identity_account_created": "Your account is ready. Log in to continue.",
+    "navigation_dashboard": "Dashboard",
+    "retry": "Try again",
+    "dashboard_meta_title": "Home | Adogtame Care",
+    "dashboard_greeting": "Hello!",
+    "dashboard_description": "Here are the pets you care for.",
+    "pets_title": "Your pets",
+    "pets_empty_title": "You have no pets yet",
+    "pets_empty_description": "Pets you own or help care for will appear here.",
+    "pet_species_dog": "Dog",
+    "pet_species_cat": "Cat",
+    "pet_role_collaborator": "Collaborator"
 }

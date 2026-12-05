@@ -17,6 +17,7 @@ export function useLogOut(): LogOut {
 
         try {
             await logOut();
+            router.clearCache();
             await router.invalidate();
         } finally {
             setIsLoggingOut(false);

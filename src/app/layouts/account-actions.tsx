@@ -11,7 +11,14 @@ interface AccountActionsProps {
 
 export function AccountActions({ isAuthenticated }: AccountActionsProps): ReactElement {
     if (isAuthenticated) {
-        return <LogOutButton />;
+        return (
+            <>
+                <LogOutButton />
+                <Link to="/dashboard" className={buttonVariants({ size: 'sm' })}>
+                    {m.navigation_dashboard()}
+                </Link>
+            </>
+        );
     }
 
     return (

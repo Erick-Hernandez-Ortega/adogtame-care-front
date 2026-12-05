@@ -27,7 +27,8 @@ export function useRegistrationForm(): RegistrationForm {
             }
 
             if (result.hasSession) {
-                await router.navigate({ to: '/', replace: true });
+                router.clearCache();
+                await router.navigate({ to: '/dashboard', replace: true });
             } else {
                 setIsAwaitingLogin(true);
             }
