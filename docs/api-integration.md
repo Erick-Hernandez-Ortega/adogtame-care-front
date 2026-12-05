@@ -55,6 +55,7 @@ As reviewed on 2026-12-05. Do not work around these by inventing behavior.
 | No endpoint to list invitations           | No inbox or pending list: invitations travel as a link. |
 | No invitation email delivery yet          | Invitees are not notified by the system.                |
 | Routines and activities cannot be deleted | There is no delete action; activities cannot be edited. |
+| No views across pets                      | Sections across pets ask once or more per active pet.   |
 | Rate limits are per source IP             | See below.                                              |
 
 ### Rate limits behind the BFF

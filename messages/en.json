@@ -358,5 +358,16 @@
     "care_report_today": "Today counts too, even if there is still time.",
     "care_report_note": "Calculated with the current frequency of each routine, even for earlier days.",
     "care_report_hint": "Up to 31 days. Without dates, the last 30 days.",
-    "care_report_range_error": "Choose at most 31 days."
+    "care_report_range_error": "Choose at most 31 days.",
+    "navigation_calendar": "Calendar",
+    "calendar_meta_title": "Calendar | Adogtame Care",
+    "calendar_description": "The next 7 days: routines, vaccine doses and planned ends of medications.",
+    "calendar_today": "Today, {date}",
+    "calendar_nothing": "Nothing planned.",
+    "calendar_overdue": "Past their date",
+    "calendar_weekly": "Goals of this week",
+    "calendar_later": "Later, within 30 days",
+    "calendar_vaccine": "Vaccine dose, {date}",
+    "calendar_medication": "Planned end of medication, {date}",
+    "calendar_expected": "Times expected: {expected}"
 }

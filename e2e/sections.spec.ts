@@ -111,3 +111,31 @@ test('the progress of a pet adds up what was expected and done', async ({
     await expect(report).toContainText('Done 1 of 2');
     await expect(report).toContainText('Missed: 1');
 });
+
+test('the calendar lays out what is coming', async ({ page, account }): Promise<void> => {
+    const pet: Pet = await createPet(account, 'Toby');
+
+    await post(`/pets/${pet.id}/care/routines`, account.token, {
+        type: 'WALK',
+        title: 'Walk',
+        frequency: { period: 'DAILY', timesPerPeriod: 1 },
+        timezone: 'America/Mexico_City',
+    });
+    await post(`/pets/${pet.id}/care/routines`, account.token, {
+        type: 'HYGIENE',
+        title: 'Bath',
+        frequency: { period: 'WEEKLY', timesPerPeriod: 1 },
+        timezone: 'America/Mexico_City',
+    });
+    await post(`/pets/${pet.id}/health/vaccination-records`, account.token, {
+        vaccineName: 'Rabies',
+        appliedDate: '2025-01-01',
+        nextDueDate: '2025-12-31',
+    });
+    await open(page, '/dashboard');
+    await goToSection(page, 'Calendar');
+    await expect(page.getByRole('region', { name: 'Past their date' })).toContainText('Rabies');
+    await expect(page.getByRole('region', { name: /^Today, / })).toContainText('0 of 1 today');
+    await expect(page.getByRole('heading', { name: 'Walk', exact: true })).toHaveCount(0);
+    await expect(page.getByText('Walk', { exact: true })).toHaveCount(7);
+});

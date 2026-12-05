@@ -1,7 +1,7 @@
 # Module documentation
 
 One document per feature, added when the feature is implemented:
-`identity.md`, `pet-management.md`, `health.md`, `care.md`.
+`identity.md`, `pet-management.md`, `health.md`, `care.md`, `calendar.md`.
 
 ## Template
 

@@ -21,8 +21,10 @@ Desarrollo inicial. Existen la aplicación base, la internacionalización (ingl�
 español), los wrappers de UI, las pruebas, el cliente del backend con manejo de
 sesión, el sistema de diseño, la portada pública, el registro, inicio y cierre de
 sesión y un área privada para administrar mascotas, colaboradores, invitaciones,
-registros de salud y rutinas de cuidado, y el panel principal resume las mascotas y
-muestra los cuidados pendientes de hoy y las próximas vacunas.
+registros de salud y rutinas de cuidado con su historial y cumplimiento. El panel
+principal resume las mascotas y muestra los cuidados pendientes de hoy y las
+próximas vacunas, y el menú lateral lleva a todas las mascotas, su salud, sus
+cuidados y un calendario de los próximos días.
 
 ## Funcionalidad planeada
 

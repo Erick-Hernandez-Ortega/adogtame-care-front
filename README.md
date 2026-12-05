@@ -19,8 +19,9 @@ Early development. The base application, internationalization (English and
 Spanish), UI wrappers, tests, the backend client with session handling, the design
 system, the public landing page, registration, login, logout and a private
 area to manage pets, their collaborators, invitations, health records and care
-routines exist, and the dashboard summarizes the pets and lists the care pending
-today and the upcoming vaccines.
+routines with their history and progress. The dashboard summarizes the pets and
+lists the care pending today and the upcoming vaccines, and the sidebar leads to all
+the pets, their health, their care and a calendar of the coming days.
 
 ## Planned functionality
 

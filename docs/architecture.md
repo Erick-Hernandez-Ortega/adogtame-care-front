@@ -36,6 +36,8 @@ src/
 │   ├── layouts/         # Page frames and their composition
 │   ├── guards/          # Route access rules
 │   ├── loaders/         # Loaders that combine several features
+│   ├── mappers/         # Data composed from several features
+│   ├── constants/       # Fixed values of the composition layer
 │   ├── query/           # The Query cache
 │   ├── types/           # Types of the composition layer
 │   ├── router.tsx

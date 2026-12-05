@@ -358,5 +358,16 @@
     "care_report_today": "Hoy también cuenta, aunque todavía haya tiempo.",
     "care_report_note": "Se calcula con la frecuencia actual de cada rutina, también para días anteriores.",
     "care_report_hint": "Hasta 31 días. Sin fechas, los últimos 30.",
-    "care_report_range_error": "Elige como máximo 31 días."
+    "care_report_range_error": "Elige como máximo 31 días.",
+    "navigation_calendar": "Calendario",
+    "calendar_meta_title": "Calendario | Adogtame Care",
+    "calendar_description": "Los próximos 7 días: rutinas, dosis de vacunas y fin previsto de medicamentos.",
+    "calendar_today": "Hoy, {date}",
+    "calendar_nothing": "Nada previsto.",
+    "calendar_overdue": "Con la fecha vencida",
+    "calendar_weekly": "Metas de esta semana",
+    "calendar_later": "Más adelante, dentro de 30 días",
+    "calendar_vaccine": "Dosis de vacuna, {date}",
+    "calendar_medication": "Fin previsto del medicamento, {date}",
+    "calendar_expected": "Veces esperadas: {expected}"
 }

@@ -17,6 +17,7 @@ a screen is built.
 | Health        | `/pets/$petId/health/$kind`             | Implemented | `health`         |
 | Health (all)  | `/health/$kind`                         | Implemented | `health`         |
 | Progress      | `/pets/$petId/care/report`              | Implemented | `care`           |
+| Calendar      | `/calendar`                             | Implemented | `app`            |
 | Care (all)    | `/care`, `/care/history`                | Implemented | `care`           |
 | Care          | `/pets/$petId/care`, `.../care/history` | Implemented | `care`           |
 
@@ -44,10 +45,10 @@ backend rule is a length from 12 to 128 characters.
 
 ## Dashboard
 
-Built: sidebar with the home section, greeting, three summary tiles (active pets,
-pending routines and vaccines to attend), the pet list and, in the place of upcoming
-activities, the care pending today and the upcoming vaccines. Pending: the other
-sidebar sections, each with its pages.
+Built: sidebar with home, my pets, health, care and calendar, greeting, three
+summary tiles (active pets, pending routines and vaccines to attend), the pet list
+and, in the place of upcoming activities, the care pending today and the upcoming
+vaccines. Messages and settings are left out: the backend has nothing for them.
 
 The tiles for health records and collaborators are left out: counting them takes
 several requests per pet.
@@ -86,7 +87,8 @@ supports them. Do not fake them.
 | Password rules: 8 chars, uppercase, number | 12 to 128 characters, no composition rules                   |
 | User name and avatar, "Hello, Erick"       | No endpoint for the current user                             |
 | Log out                                    | No endpoint; the frontend only deletes its session cookie    |
-| Notifications, messages, calendar, search  | Not available                                                |
+| Notifications, messages, search            | Not available                                                |
+| Calendar events                            | No events: the calendar only places dates that exist         |
 | Scheduled upcoming activities, reminders   | No reminders; check the care endpoints before designing this |
 | Pet photos                                 | No uploads; use a placeholder by species                     |
 | Pricing and FAQ                            | No plans; no content written                                 |
