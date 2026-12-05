@@ -52,6 +52,7 @@ the editor to read its documentation.
 | `Calendar`        | `calendar/calendar`                 |                                                                                                                                     |
 | `Card`            | `card/card`                         | Header, Title, Description, Action, Content, Footer                                                                                 |
 | `Checkbox`        | `checkbox/checkbox`                 |                                                                                                                                     |
+| `ConfirmButton`   | `confirm-button/confirm-button`     | Own component: asks before acting                                                                                                   |
 | `DateField`       | `date-field/date-field`             | Own component: date picker in a form                                                                                                |
 | `DetailList`      | `detail-list/detail-list`           | Own component                                                                                                                       |
 | `ChoiceGroup`     | `choice-group/choice-group`         | Own component, native radios                                                                                                        |

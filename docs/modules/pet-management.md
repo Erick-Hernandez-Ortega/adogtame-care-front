@@ -2,8 +2,8 @@
 
 ## Purpose
 
-Pets of an account. Listing, registration, profile and editing exist;
-collaborators, invitations and archived pets are pending.
+Pets of an account: listing, registration, profile, editing and archiving.
+Collaborators and invitations are pending.
 
 ## User flows
 
@@ -17,6 +17,8 @@ collaborators, invitations and archived pets are pending.
 - A card opens the profile: every stored detail and the age. An unknown or
   inaccessible pet shows the not found page.
 - Owners of an active pet edit the profile. Emptying an optional field clears it.
+- Owners archive a pet after confirming, and restore it. Archived pets are folded
+  under the list on the dashboard; nothing is deleted.
 - When the list cannot be loaded, the reason is shown with a retry action. An
   expired session goes back to login.
 
@@ -40,6 +42,8 @@ means the domain rejected the data.
 `GET /pets/:petId` returns the profile. `PATCH /pets/:petId` corrects it: omitted
 fields are kept and `null` clears optional texts.
 
+`POST /pets/:petId/archive` and `/restore` answer without content.
+
 ## Structure
 
 ```text
@@ -53,7 +57,7 @@ src/features/pet-management/
 ## Decisions and limitations
 
 - Every page of the list is requested, up to ten.
-- Archived pets are filtered out here: the endpoint returns them too.
+- The endpoint returns archived pets too; the dashboard separates them.
 - The list carries no birth information, so cards show species and breed instead of
   age. Asking each profile would spend the shared
   [rate limit](../api-integration.md#rate-limits-behind-the-bff).
@@ -66,5 +70,5 @@ src/features/pet-management/
 
 ## Testing
 
-Form parsing, validation and age, `fetchActivePets` and `createPet` with a fake
+Form parsing, validation and age, `fetchPets` and `createPet` with a fake
 backend, the list with its states, and the form with the server function mocked.
