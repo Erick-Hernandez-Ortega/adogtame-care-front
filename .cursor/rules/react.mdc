@@ -14,4 +14,4 @@ Full detail: `docs/coding-standards.md`.
 - Handle loading, error and empty states.
 - Semantic, keyboard-accessible, labelled UI.
 - No hardcoded user-facing text: add keys to `messages/*.json` and use `m.key()`.
-- Reuse primitives from `src/shared/ui`.
+- Reuse the components in `src/shared/adogtame-care-ui`.

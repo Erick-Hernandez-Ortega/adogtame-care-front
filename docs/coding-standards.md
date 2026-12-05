@@ -85,11 +85,20 @@ part of these rules; the rest are enforced by review.
 - Accessibility is required: semantic HTML, labelled controls, keyboard support
   and visible focus.
 
-## Code excluded from some rules
+## UI components
 
-Generated files (`route-tree.gen.ts`, `env.ts`, `shared/i18n/paraglide`) and shadcn/ui primitives in
-`src/shared/ui` are exempt from the size, naming and explicit typing rules.
-Keep local edits to primitives small.
+- Use the wrappers in `src/shared/adogtame-care-ui`, never shadcn directly.
+- Never edit `src/shared/ui` or `src/shared/lib/utils.ts`.
+- Components with parts are compound (`Card.Header`).
+- Document wrapper components and their props with JSDoc.
+
+Full detail in [UI components](ui-components.md).
+
+## Code excluded from the rules
+
+Generated code is not linted or formatted: `route-tree.gen.ts`, `env.ts`,
+`shared/i18n/paraglide`, the shadcn/ui primitives in `shared/ui` and
+`shared/lib/utils.ts`.
 
 ## Testing
 

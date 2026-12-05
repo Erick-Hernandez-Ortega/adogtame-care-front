@@ -1,0 +1,15 @@
+---
+description: UI components - shadcn primitives are read only, use the wrappers
+globs: src/**/*.tsx,src/shared/ui/**,src/shared/adogtame-care-ui/**
+alwaysApply: false
+---
+
+Full detail: `docs/ui-components.md`.
+
+- Never edit `src/shared/ui` or `src/shared/lib/utils.ts`. Only the shadcn CLI
+  changes them.
+- Import UI from `src/shared/adogtame-care-ui`, never from `@/shared/ui`.
+- Style changes, defaults and translations go in the wrappers.
+- One directory per component, one file per part, compound API (`Card.Header`).
+- Document wrapper props with JSDoc and keep the catalog up to date.
+- A new primitive needs a wrapper before use.

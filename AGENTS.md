@@ -14,6 +14,7 @@ Current state: base setup and internationalization. No feature is implemented ye
 - [docs/architecture.md](docs/architecture.md)
 - [docs/coding-standards.md](docs/coding-standards.md), the canonical rules
 - [docs/api-integration.md](docs/api-integration.md)
+- [docs/ui-components.md](docs/ui-components.md) before writing UI
 - `docs/modules/<feature>.md` for the feature being changed, if it exists
 
 ## Stack
@@ -40,6 +41,9 @@ Run `check` and `check-types` after changing code.
   authentication system, and no invented business functionality.
 - The browser never calls the API directly; go through the BFF.
 - SSR first. Avoid `useEffect`.
+- Never edit shadcn code (`src/shared/ui`, `src/shared/lib/utils.ts`). Use and
+  customize the wrappers in `src/shared/adogtame-care-ui`; they are compound
+  components with JSDoc on their props.
 - Explicit types everywhere reasonable, never `any`, no `enum`.
 - `interface` for object shapes, `type` for everything else.
 - kebab-case files, camelCase members, UpperCamelCase types and components,

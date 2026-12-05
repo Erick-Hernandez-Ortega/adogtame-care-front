@@ -41,7 +41,8 @@ src/
 │       ├── hooks/       # React hooks holding view logic
 │       └── components/  # Presentation
 └── shared/              # Genuinely reusable code
-    ├── ui/              # UI primitives (shadcn/ui)
+    ├── adogtame-care-ui/ # UI components used by the app (wrappers)
+    ├── ui/              # shadcn/ui primitives, never edited
     ├── i18n/            # Generated Paraglide runtime and messages
     ├── lib/             # Utilities
     └── styles/          # Global styles and design tokens
@@ -57,6 +58,8 @@ app  ->  features  ->  shared
 ```
 
 - `shared` imports neither `features` nor `app`. Enforced by Biome.
+- Only `shared/adogtame-care-ui` imports shadcn primitives. Enforced by Biome. See
+  [UI components](ui-components.md).
 - `features` do not import `app`. Enforced by Biome.
 - A feature does not import another feature. Compose them in `app`; move code to
   `shared` only when it is truly generic. Enforced by review.
@@ -158,3 +161,4 @@ they are popular.
 | Internationalization from day one | Retrofitting translations is expensive.                      |
 | Locale in a cookie, not in URLs   | A private application does not need localized URLs for SEO.  |
 | Varlock validates the environment | It already validates types and required values.              |
+| Wrappers over untouched shadcn    | Primitives can be updated without losing our changes.        |

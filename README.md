@@ -89,17 +89,16 @@ English (default) and Spanish. Messages live in `messages/en.json` and
 choice is stored in a cookie. Building requires network access, because Paraglide
 downloads its message format plugin.
 
-## UI primitives
+## UI components
 
-shadcn/ui components live in `src/shared/ui`. Add more with:
-
-```bash
-bunx shadcn@latest add dialog table
-```
+shadcn/ui primitives live untouched in `src/shared/ui`. The application uses the
+wrappers in `src/shared/adogtame-care-ui`, where all customization goes. See
+[UI components](docs/ui-components.md).
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [UI components](docs/ui-components.md)
 - [Coding standards and commits](docs/coding-standards.md)
 - [Backend integration](docs/api-integration.md)
 - [Module documentation](docs/modules/README.md)

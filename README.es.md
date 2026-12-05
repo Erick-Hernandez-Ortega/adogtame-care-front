@@ -93,19 +93,18 @@ Inglés (por defecto) y español. Los mensajes viven en `messages/en.json` y
 elección se guarda en una cookie. El build requiere acceso a la red, porque
 Paraglide descarga su plugin de formato de mensajes.
 
-## Primitivos de UI
+## Componentes de UI
 
-Los componentes de shadcn/ui viven en `src/shared/ui`. Para agregar más:
-
-```bash
-bunx shadcn@latest add dialog table
-```
+Los primitivos de shadcn/ui viven sin modificaciones en `src/shared/ui`. La
+aplicación usa los wrappers de `src/shared/adogtame-care-ui`, donde va toda la
+personalización. Consulta [Componentes de UI](docs/ui-components.md).
 
 ## Documentación
 
 La documentación técnica está en inglés.
 
 - [Arquitectura](docs/architecture.md)
+- [Componentes de UI](docs/ui-components.md)
 - [Estándares de código y commits](docs/coding-standards.md)
 - [Integración con el backend](docs/api-integration.md)
 - [Documentación por módulo](docs/modules/README.md)
