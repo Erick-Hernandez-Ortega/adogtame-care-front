@@ -1,12 +1,11 @@
 import type { ReactElement } from 'react';
 
 import { Button } from '@/shared/adogtame-care-ui/button/button';
+import { FormError } from '@/shared/adogtame-care-ui/form-error/form-error';
 import { m } from '@/shared/i18n/paraglide/messages.js';
-
 import type { CredentialsForm } from '../hooks/use-credentials-form';
 import { useLoginForm } from '../hooks/use-login-form';
 import { EmailField } from './email-field';
-import { FormError } from './form-error';
 import { PasswordField } from './password-field';
 
 export function LoginForm(): ReactElement {
