@@ -8,5 +8,11 @@
     "not_found": "Page not found",
     "notifications": "Notifications",
     "scroll_to_start": "Scroll to start",
-    "scroll_to_end": "Scroll to end"
+    "scroll_to_end": "Scroll to end",
+    "error_unauthenticated": "Your session has expired. Log in again.",
+    "error_invalid_request": "Check the information you entered.",
+    "error_rate_limit": "Too many attempts. Wait a moment and try again.",
+    "error_unavailable": "The service is temporarily unavailable.",
+    "error_network": "Could not reach the server.",
+    "error_unexpected": "Something went wrong. Try again."
 }

@@ -1,0 +1,30 @@
+import { deleteCookie, getCookie, setCookie } from '@tanstack/react-start/server';
+
+import { ENV } from '@/env';
+import { ApiError, CLIENT_ERROR_CODES } from '@/shared/api/api-error';
+
+import { buildSessionCookieOptions, SESSION_COOKIE_NAME } from './build-session-cookie-options';
+import { readTokenExpiry } from './read-token-expiry';
+
+/** Stores the access token in an `HttpOnly` cookie that expires with it. */
+export function startSession(accessToken: string): void {
+    const expiresAt: Date | null = readTokenExpiry(accessToken);
+
+    if (expiresAt === null || expiresAt.getTime() <= Date.now()) {
+        throw new ApiError({ code: CLIENT_ERROR_CODES.invalidResponse, status: null });
+    }
+
+    setCookie(
+        SESSION_COOKIE_NAME,
+        accessToken,
+        buildSessionCookieOptions(expiresAt, ENV.NODE_ENV === 'production'),
+    );
+}
+
+export function getAccessToken(): string | undefined {
+    return getCookie(SESSION_COOKIE_NAME);
+}
+
+export function endSession(): void {
+    deleteCookie(SESSION_COOKIE_NAME, { path: '/' });
+}

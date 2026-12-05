@@ -8,5 +8,11 @@
     "not_found": "Página no encontrada",
     "notifications": "Notificaciones",
     "scroll_to_start": "Ir al inicio",
-    "scroll_to_end": "Ir al final"
+    "scroll_to_end": "Ir al final",
+    "error_unauthenticated": "Tu sesión expiró. Inicia sesión de nuevo.",
+    "error_invalid_request": "Revisa la información que ingresaste.",
+    "error_rate_limit": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+    "error_unavailable": "El servicio no está disponible por el momento.",
+    "error_network": "No se pudo conectar con el servidor.",
+    "error_unexpected": "Algo salió mal. Inténtalo de nuevo."
 }

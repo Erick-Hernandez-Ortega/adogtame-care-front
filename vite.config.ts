@@ -19,6 +19,9 @@ const config: UserConfig = defineConfig({
         paraglideVitePlugin(PARAGLIDE_OPTIONS),
         tailwindcss(),
         tanstackStart({
+            start: {
+                entry: 'app/start',
+            },
             server: {
                 entry: 'app/server',
             },
