@@ -41,6 +41,7 @@ src/
 ├── features/            # One directory per business capability
 │   └── <feature>/
 │       ├── model/       # Types, schemas and pure logic (framework-free)
+│       ├── seo/         # Page metadata of public pages (framework-free)
 │       ├── api/         # Backend access and server functions
 │       ├── hooks/       # React hooks holding view logic
 │       └── components/  # Presentation
@@ -58,6 +59,9 @@ src/
 
 The feature layout is a guide. Create a directory only when there is code for it;
 no empty folders or placeholder abstractions.
+
+`model/` is about the data the feature works with. It holds no database models, and
+page metadata belongs in `seo/`.
 
 ## Dependency rules
 

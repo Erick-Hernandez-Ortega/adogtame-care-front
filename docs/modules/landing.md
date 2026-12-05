@@ -16,7 +16,7 @@ presentation only and not one of the backend functional areas.
 ## Routes
 
 `/`, server rendered. Its metadata and structured data come from
-`model/build-landing-head.ts`; see [SEO](../architecture.md#seo).
+`seo/build-landing-head.ts`; see [SEO](../architecture.md#seo).
 
 ## Backend endpoints
 
@@ -26,7 +26,7 @@ None.
 
 ```text
 src/features/landing/components/   # LandingPage, its sections and FeatureTile
-src/features/landing/model/        # Page metadata
+src/features/landing/seo/          # Page metadata
 src/app/layouts/public-*.tsx       # Public layout, header, footer and navigation
 ```
 

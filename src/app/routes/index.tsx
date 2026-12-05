@@ -5,7 +5,7 @@ import { PublicLayout } from '@/app/layouts/public-layout';
 import { ENV } from '@/env';
 import { getSession, type Session } from '@/features/identity/api/get-session';
 import { LandingPage } from '@/features/landing/components/landing-page';
-import { buildLandingHead } from '@/features/landing/model/build-landing-head';
+import { buildLandingHead } from '@/features/landing/seo/build-landing-head';
 import { getLocale } from '@/shared/i18n/paraglide/runtime.js';
 import type { PageHead } from '@/shared/seo/build-page-head';
 
