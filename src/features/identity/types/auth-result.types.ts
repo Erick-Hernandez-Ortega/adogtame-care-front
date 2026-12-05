@@ -34,4 +34,6 @@ export type RegistrationResult = RegistrationSuccess | RegistrationFailure;
 
 export interface Session {
     isAuthenticated: boolean;
+    /** To keep what was cached for one account from another. */
+    accountId?: string | undefined;
 }

@@ -1,3 +1,4 @@
+import { type QueryClient, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
 import { useState } from 'react';
 
@@ -11,6 +12,7 @@ import { useCredentialsForm } from './use-credentials-form';
 
 export function useRegistrationForm(returnPath?: string): RegistrationFormState {
     const router: ReturnType<typeof useRouter> = useRouter();
+    const queryClient: QueryClient = useQueryClient();
     const [isAwaitingLogin, setIsAwaitingLogin] = useState<boolean>(false);
     const form: CredentialsFormState = useCredentialsForm({
         validate: validateRegistration,
@@ -23,6 +25,7 @@ export function useRegistrationForm(returnPath?: string): RegistrationFormState 
             }
 
             if (result.hasSession) {
+                queryClient.clear();
                 router.clearCache();
                 await router.navigate({ to: returnPath ?? '/dashboard', replace: true });
             } else {

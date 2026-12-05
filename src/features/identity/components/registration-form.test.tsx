@@ -15,6 +15,10 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('../api/register-account', () => ({ registerAccount: mocks.registerAccount }));
 
+vi.mock('@tanstack/react-query', () => ({
+    useQueryClient: (): { clear: () => void } => ({ clear: vi.fn() }),
+}));
+
 vi.mock('@tanstack/react-router', () => ({
     // biome-ignore lint/style/useNamingConvention: mirrors the mocked export.
     Link: ({ to, children }: { to: string; children: ReactNode }): ReactElement => (

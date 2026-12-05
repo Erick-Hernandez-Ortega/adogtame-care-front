@@ -1,3 +1,4 @@
+import { type QueryClient, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from '@tanstack/react-router';
 import { useState } from 'react';
 
@@ -6,6 +7,7 @@ import type { LogOut } from '../types/log-out.types';
 
 export function useLogOut(): LogOut {
     const router: ReturnType<typeof useRouter> = useRouter();
+    const queryClient: QueryClient = useQueryClient();
     const [isLoggingOut, setIsLoggingOut] = useState<boolean>(false);
 
     async function handleLogOut(): Promise<void> {
@@ -13,6 +15,7 @@ export function useLogOut(): LogOut {
 
         try {
             await logOut();
+            queryClient.clear();
             router.clearCache();
             await router.invalidate();
         } finally {

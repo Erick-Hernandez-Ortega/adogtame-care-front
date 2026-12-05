@@ -29,7 +29,3 @@ export interface ActivityLog extends ActivityDraft {
     petId: string;
     routineId: string;
 }
-
-export interface TodayCareQuery {
-    petIds: string[];
-}

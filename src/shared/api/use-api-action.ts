@@ -1,3 +1,4 @@
+import { type QueryClient, type QueryKey, useQueryClient } from '@tanstack/react-query';
 import { useHydrated, useRouter } from '@tanstack/react-router';
 import { useState } from 'react';
 
@@ -6,9 +7,18 @@ import { getErrorMessage } from './get-error-message';
 import type { ApiAction } from './types/api-action.types';
 import type { ApiResult } from './types/api-result.types';
 
-/** State of a change sent to the backend through a server function. */
-export function useApiAction(translate: (code: string) => string = getErrorMessage): ApiAction {
+/**
+ * State of a change sent to the backend through a server function.
+ *
+ * `changes` is the start of the keys of the cached queries the change affects.
+ * Without it, all of them.
+ */
+export function useApiAction(
+    translate: (code: string) => string = getErrorMessage,
+    changes: QueryKey = [],
+): ApiAction {
     const router: ReturnType<typeof useRouter> = useRouter();
+    const queryClient: QueryClient = useQueryClient();
     const isReady: boolean = useHydrated();
     const [isPending, setIsPending] = useState<boolean>(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -24,6 +34,9 @@ export function useApiAction(translate: (code: string) => string = getErrorMessa
             (): ApiResult<Data> => ({ isSuccessful: false, errorCode: CLIENT_ERROR_CODES.network }),
         );
 
+        // Even a failure can mean the cached data is outdated.
+        await queryClient.invalidateQueries({ queryKey: changes });
+
         if (!result.isSuccessful && result.errorCode !== 'UNAUTHENTICATED') {
             setErrorMessage(translate(result.errorCode));
             setIsPending(false);
@@ -35,6 +48,7 @@ export function useApiAction(translate: (code: string) => string = getErrorMessa
         router.clearCache();
 
         if (!result.isSuccessful) {
+            queryClient.clear();
             await router.navigate({ to: '/login' });
 
             return;

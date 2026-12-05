@@ -10,6 +10,10 @@ const mocks = vi.hoisted(() => ({ logIn: vi.fn(), navigate: vi.fn(), clearCache:
 
 vi.mock('../api/log-in', () => ({ logIn: mocks.logIn }));
 
+vi.mock('@tanstack/react-query', () => ({
+    useQueryClient: (): { clear: () => void } => ({ clear: vi.fn() }),
+}));
+
 vi.mock('@tanstack/react-router', () => ({
     useHydrated: (): boolean => true,
     useRouter: (): Pick<typeof mocks, 'navigate' | 'clearCache'> => mocks,
