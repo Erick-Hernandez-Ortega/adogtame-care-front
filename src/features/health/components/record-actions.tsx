@@ -13,6 +13,7 @@ import type { RecordTarget } from '../contracts/health-inputs.contract';
 import type { HealthRecord } from '../contracts/health-record.contract';
 import { HEALTH_KINDS } from '../definitions/health-kinds';
 import { getHealthErrorMessage } from '../messages/get-health-error-message';
+import { healthRecordsQuery } from '../queries/health-records.query';
 import type { ActiveForm } from '../types/record-form.types';
 import type { RecordTransition } from '../types/record-kind.types';
 
@@ -23,7 +24,10 @@ interface RecordActionsProps {
 }
 
 export function RecordActions({ target, record, onOpen }: RecordActionsProps): ReactElement {
-    const action: ApiAction = useApiAction(getHealthErrorMessage);
+    const action: ApiAction = useApiAction(
+        getHealthErrorMessage,
+        healthRecordsQuery(target).queryKey,
+    );
     const isBlocked: boolean = !action.isReady || action.isPending;
 
     function change(operation: 'delete' | 'reopen'): void {

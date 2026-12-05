@@ -22,6 +22,7 @@ export function RecordCardForm(props: RecordCardProps): ReactElement | null {
         return (
             <RecordForm
                 key={transition.id}
+                target={target}
                 title={transition.getLabel()}
                 submitLabel={m.confirm()}
                 fields={transition.fields}
@@ -37,6 +38,7 @@ export function RecordCardForm(props: RecordCardProps): ReactElement | null {
 
     return (
         <RecordForm
+            target={target}
             title={m.health_edit_record()}
             submitLabel={m.save_changes()}
             fields={getCorrectionFields(HEALTH_KINDS[target.kind], record)}

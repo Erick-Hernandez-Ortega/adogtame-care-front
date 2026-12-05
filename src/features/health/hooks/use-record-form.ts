@@ -8,6 +8,7 @@ import { focusFirstInvalidField, readFormValues } from '@/shared/form/form-eleme
 
 import { parseRecordForm } from '../mappers/parse-record-form';
 import { getHealthErrorMessage } from '../messages/get-health-error-message';
+import { healthRecordsQuery } from '../queries/health-records.query';
 import type {
     ParsedRecordForm,
     RecordErrors,
@@ -15,8 +16,12 @@ import type {
     RecordFormState,
 } from '../types/record-form.types';
 
-export function useRecordForm({ fields, send, onDone }: RecordFormOptions): RecordFormState {
-    const { run, ...action }: ApiAction = useApiAction(getHealthErrorMessage);
+export function useRecordForm(options: RecordFormOptions): RecordFormState {
+    const { target, fields, send, onDone }: RecordFormOptions = options;
+    const { run, ...action }: ApiAction = useApiAction(
+        getHealthErrorMessage,
+        healthRecordsQuery(target).queryKey,
+    );
     const [fieldErrors, setFieldErrors] = useState<RecordErrors>({});
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {

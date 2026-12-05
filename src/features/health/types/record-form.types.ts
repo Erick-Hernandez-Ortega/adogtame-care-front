@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import type { ApiAction } from '@/shared/api/types/api-action.types';
 import type { ApiResult } from '@/shared/api/types/api-result.types';
 
+import type { RecordTarget } from '../contracts/health-inputs.contract';
 import type { RecordValues } from '../contracts/health-record.contract';
 import type { RecordField, RecordTransition } from './record-kind.types';
 
@@ -20,6 +21,8 @@ export type ActiveForm =
     | null;
 
 export interface RecordFormOptions {
+    /** Whose records the form changes. */
+    target: RecordTarget;
     fields: RecordField[];
     send: (values: RecordValues) => Promise<ApiResult<null>>;
     onDone: () => void;

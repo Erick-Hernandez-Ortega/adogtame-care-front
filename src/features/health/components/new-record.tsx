@@ -33,6 +33,7 @@ export function NewRecord({ target, isOpen, onOpen }: NewRecordProps): ReactElem
         <Card>
             <Card.Content>
                 <RecordForm
+                    target={target}
                     title={m.health_new_record()}
                     submitLabel={m.health_save_record()}
                     fields={HEALTH_KINDS[target.kind].fields}
