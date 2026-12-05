@@ -3,9 +3,11 @@ import { z } from 'zod';
 import type {
     ActivityLog,
     CareHistoryQuery,
+    CareReportQuery,
     CareTarget,
     RoutineSave,
 } from '../contracts/care-inputs.contract';
+import { isReportPeriod } from '../utils/is-report-period';
 import { routineTypeSchema } from './care-routine.schema';
 
 export const careTargetSchema: z.ZodType<CareTarget> = z.strictObject({ petId: z.guid() });
@@ -18,6 +20,10 @@ export const careHistoryQuerySchema: z.ZodType<CareHistoryQuery> = z
         to: z.iso.date().optional(),
     })
     .refine(({ from, to }): boolean => from === undefined || to === undefined || from <= to);
+
+export const careReportQuerySchema: z.ZodType<CareReportQuery> = z
+    .strictObject({ petId: z.guid(), from: z.iso.date(), to: z.iso.date() })
+    .refine(({ from, to }): boolean => isReportPeriod(from, to));
 
 const routine = z.strictObject({
     type: routineTypeSchema,

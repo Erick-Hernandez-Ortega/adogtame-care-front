@@ -23,10 +23,16 @@ function getTone(day: CareDay): string {
     return day.completed >= day.expected ? 'bg-success-soft' : 'bg-highlight-soft';
 }
 
-/** The latest days of a routine: completed over expected. */
-export function RecentDays({ days }: { days: CareDay[] }): ReactElement {
+interface RecentDaysProps {
+    days: CareDay[];
+    /** Name of the list, when the days are not the latest ones. */
+    label?: string;
+}
+
+/** Days of a routine: completed over expected. */
+export function RecentDays({ days, label }: RecentDaysProps): ReactElement {
     return (
-        <ul aria-label={m.care_recent_days()} className="flex flex-wrap gap-1.5">
+        <ul aria-label={label ?? m.care_recent_days()} className="flex flex-wrap gap-1.5">
             {days.map(
                 (day: CareDay): ReactElement => (
                     <li

@@ -1,7 +1,7 @@
 import type { Locator } from '@playwright/test';
 
 import { createPet, post } from './support/backend';
-import type { Pet } from './support/backend.types';
+import type { CreatedRecord, Pet } from './support/backend.types';
 import { expect, test } from './support/fixtures';
 import { open } from './support/session';
 import { goToSection } from './support/sidebar';
@@ -85,4 +85,29 @@ test('health across pets shows what matters of each one', async ({
     await expect(toby.getByRole('heading', { name: '104 kg' })).toBeVisible();
     await expect(toby.getByRole('heading', { name: '101 kg' })).toHaveCount(0);
     await expect(toby).toContainText('Records not shown here: 1');
+});
+
+test('the progress of a pet adds up what was expected and done', async ({
+    page,
+    account,
+}): Promise<void> => {
+    const pet: Pet = await createPet(account, 'Toby');
+    const routine: CreatedRecord = await post(`/pets/${pet.id}/care/routines`, account.token, {
+        type: 'WALK',
+        title: 'Walk',
+        frequency: { period: 'DAILY', timesPerPeriod: 2 },
+        timezone: 'UTC',
+    });
+
+    await post(`/pets/${pet.id}/care/routines/${routine.id}/activities`, account.token, {
+        completedAt: new Date().toISOString(),
+        timezone: 'UTC',
+    });
+    await open(page, `/pets/${pet.id}/care`);
+    await page.getByRole('link', { name: 'Progress', exact: true }).click();
+
+    const report: Locator = page.getByRole('region', { name: 'Expected and done' });
+
+    await expect(report).toContainText('Done 1 of 2');
+    await expect(report).toContainText('Missed: 1');
 });

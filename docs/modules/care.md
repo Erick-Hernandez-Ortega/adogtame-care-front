@@ -13,6 +13,8 @@ time one is done, and their history.
   done with a date, a time and optional notes.
 - The history shows what was done in the last 30 days, and can be filtered by
   routine and period.
+- "Progress" adds up, for each routine, what was expected, done and missed over a
+  period of up to 31 days, the last 30 by default.
 - Care of an archived pet is read only.
 - The dashboard lists, under "Pending today", the routines of every active pet that
   still have something to do, and lets them be marked as done there.
@@ -25,6 +27,7 @@ time one is done, and their history.
 | --------------------------- | ---------------------------------------------- |
 | `/pets/$petId/care`         | Routines                                       |
 | `/pets/$petId/care/history` | History. Optional `routineId`, `from` and `to` |
+| `/pets/$petId/care/report`  | Progress. Optional `from` and `to`             |
 | `/care`                     | Routines of every active pet                   |
 | `/care/history`             | Last 30 days of every active pet               |
 
@@ -58,7 +61,7 @@ src/features/care/
 ├── api/         # Fetching, request builders and server functions
 ├── queries/     # The cached overview and history of one pet
 ├── hooks/       # useRoutineForm, useActivityForm, useHistoryFilters
-└── components/  # Routines, forms, history, the pending block and the views across pets
+└── components/  # Routines, forms, history, progress, the pending block and the views across pets
 ```
 
 ## Decisions and limitations
@@ -78,6 +81,9 @@ src/features/care/
   values are ignored. Without a start date it covers the 30 days up to the end date.
 - The history loads at most 1,000 records, the most recent ones, and says so when
   it reaches that.
+- Progress shows the counts of the backend. What was missed is added day by day, so
+  doing more one day does not make up for another. The backend applies the current
+  frequency to earlier days and counts today, and the page says so.
 - Filters work on the history of one pet: the backend filters by pet, so the view
   across pets links to each one.
 - "Pending" means the backend expects more than what was recorded, today or, for

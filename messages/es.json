@@ -347,5 +347,16 @@
     "health_all_more": "Registros que no se muestran aquí: {count}",
     "health_all_nothing_current": "Nada vigente.",
     "health_see_all": "Ver toda la salud",
-    "health_meta_title": "Salud | Adogtame Care"
+    "health_meta_title": "Salud | Adogtame Care",
+    "care_report": "Cumplimiento",
+    "care_report_title": "Esperado y realizado",
+    "care_report_totals": "{completed} de {expected} realizados",
+    "care_report_missed": "Sin hacer: {missed}",
+    "care_report_nothing": "No se esperaba ni se registró nada en este periodo.",
+    "care_report_days": "Días",
+    "care_report_week": "Semana del {date}: {completed} de {expected}",
+    "care_report_today": "Hoy también cuenta, aunque todavía haya tiempo.",
+    "care_report_note": "Se calcula con la frecuencia actual de cada rutina, también para días anteriores.",
+    "care_report_hint": "Hasta 31 días. Sin fechas, los últimos 30.",
+    "care_report_range_error": "Elige como máximo 31 días."
 }

@@ -27,6 +27,14 @@ export function CareSectionNav({ petId }: { petId: string }): ReactElement {
             >
                 {m.care_history()}
             </Link>
+            <Link
+                to="/pets/$petId/care/report"
+                params={{ petId }}
+                className={SECTION_LINK_CLASSES}
+                activeProps={{ className: ACTIVE_SECTION_LINK_CLASSES }}
+            >
+                {m.care_report()}
+            </Link>
         </nav>
     );
 }

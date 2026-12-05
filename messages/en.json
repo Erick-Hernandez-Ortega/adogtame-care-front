@@ -347,5 +347,16 @@
     "health_all_more": "Records not shown here: {count}",
     "health_all_nothing_current": "Nothing current.",
     "health_see_all": "See all health",
-    "health_meta_title": "Health | Adogtame Care"
+    "health_meta_title": "Health | Adogtame Care",
+    "care_report": "Progress",
+    "care_report_title": "Expected and done",
+    "care_report_totals": "Done {completed} of {expected}",
+    "care_report_missed": "Missed: {missed}",
+    "care_report_nothing": "Nothing was expected or recorded in this period.",
+    "care_report_days": "Days",
+    "care_report_week": "Week of {date}: {completed} of {expected}",
+    "care_report_today": "Today counts too, even if there is still time.",
+    "care_report_note": "Calculated with the current frequency of each routine, even for earlier days.",
+    "care_report_hint": "Up to 31 days. Without dates, the last 30 days.",
+    "care_report_range_error": "Choose at most 31 days."
 }
