@@ -1,0 +1,11 @@
+---
+description: Commit message conventions, apply when writing commits
+alwaysApply: false
+---
+
+Conventional Commits in English: `type(scope): description`.
+
+- Types: feat, fix, refactor, docs, test, chore, build, ci, perf, style, revert.
+- Lowercase imperative description, no trailing period.
+- One coherent change per commit.
+- Breaking changes use `!` and a `BREAKING CHANGE:` footer.

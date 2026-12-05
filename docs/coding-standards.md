@@ -1,0 +1,118 @@
+# Coding standards
+
+This is the canonical list of rules. `AGENTS.md` and `.cursor/rules` summarize it.
+
+Run `bun run check` and `bun run check-types` before committing. Biome enforces
+part of these rules; the rest are enforced by review.
+
+## Language
+
+- TypeScript only. No JavaScript source files.
+- Write code, identifiers, comments, commits and documentation in English
+  (`README.es.md` is the exception).
+- User-facing text goes through internationalization.
+
+## Naming
+
+| Element                                   | Convention            | Example                |
+| ----------------------------------------- | --------------------- | ---------------------- |
+| Files and directories                     | kebab-case            | `pet-profile-card.tsx` |
+| Variables, functions, methods, properties | camelCase             | `selectedPet`          |
+| Classes, interfaces, types, components    | UpperCamelCase        | `PetProfileCard`       |
+| Compile-time or critical constants        | UPPER_UNDERSCORE_CASE | `MAX_PAGE_SIZE`        |
+| Hooks                                     | `use` prefix          | `usePetList`           |
+
+- Route files follow TanStack Router naming (`__root.tsx`, `$petId.tsx`).
+- Booleans use an `is` or `has` prefix: `isArchived`, `hasSaved`.
+- Collections use plural nouns.
+- Use descriptive names; no abbreviations, including callback parameters.
+
+## Types
+
+- Always annotate variables, parameters and return types explicitly:
+
+    ```ts
+    let hasSaved: boolean = false;
+
+    function formatPetName(name: string): string {
+        return name.trim();
+    }
+    ```
+
+- Exception: rely on inference when spelling out the type would be
+  disproportionately complex (for example TanStack route or router objects).
+  Never use `any` as a shortcut.
+- Use `interface` for object shapes. Use `type` for unions, intersections,
+  primitives, tuples, function signatures and everything else.
+- Never use `any`. Use a precise type, a generic or `unknown` with narrowing.
+- No `enum`: use `as const` objects and derived union types.
+- Validate external data (API responses, forms, URL params, environment) with Zod.
+
+## Code style
+
+- Formatting is Biome's job: 4 spaces, single quotes, double quotes in JSX,
+  trailing commas, 100 columns. This matches the backend.
+- Always use braces for control flow.
+- No nested or chained ternaries.
+- Prefer self-explanatory code. Comment only non-obvious decisions or
+  constraints, and never above imports.
+- No barrel files (`index.ts` re-exports).
+
+## React
+
+- One component per file whenever it makes sense.
+- Component files (`.tsx`) must not exceed 150 lines.
+- Put logic in custom hooks; components focus on rendering.
+- Use named exports. Default exports only where a tool requires them.
+- SSR first: load data on the server unless there is a reason not to.
+- Avoid `useEffect`. Consider first:
+
+    | Need                                | Use instead                      |
+    | ----------------------------------- | -------------------------------- |
+    | Derived data                        | Compute during render            |
+    | Fetching data                       | Route loaders and TanStack Query |
+    | Reacting to a user action           | Event handlers                   |
+    | Resetting state when a prop changes | A `key`                          |
+    | Subscribing to an external store    | `useSyncExternalStore`           |
+
+    When an effect is unavoidable (synchronizing with an external system), wrap it
+    in a custom hook, clean it up and explain why it is needed.
+
+- Every data view handles loading, error and empty states.
+- Accessibility is required: semantic HTML, labelled controls, keyboard support
+  and visible focus.
+
+## Code excluded from some rules
+
+Generated files (`route-tree.gen.ts`, `env.ts`) and shadcn/ui primitives in
+`src/shared/ui` are exempt from the size, naming and explicit typing rules.
+Keep local edits to primitives small.
+
+## Testing
+
+- Colocate tests with the source as `*.test.ts` or `*.test.tsx`.
+- Prioritize pure logic, then hooks and user-visible component behavior.
+- Test behavior, not implementation details.
+- Vitest is the intended runner. It is not installed yet.
+
+## Dependencies
+
+- Use Bun. Do not use npm, Yarn or pnpm.
+- Do not add a dependency without discussing the need first.
+
+## Commits
+
+[Conventional Commits](https://www.conventionalcommits.org), in English.
+
+```text
+type(scope): description
+```
+
+- Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `build`, `ci`,
+  `perf`, `style`, `revert`.
+- The scope is optional; use the feature or area (`identity`, `health`, `shared`).
+- Description in lowercase imperative form, without a trailing period.
+- One coherent change per commit.
+- Mark breaking changes with `!` and add a `BREAKING CHANGE:` footer if needed.
+
+No commit hooks or commit linters are used; this is enforced by review.

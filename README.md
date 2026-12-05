@@ -1,85 +1,91 @@
-# adogtame-care-frontend
+# Adogtame Care Frontend
 
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines React, TanStack Start, and more.
+**English** | [Español](README.es.md)
 
-## Features
+Adogtame Care is a pet care management application that helps pet owners and their
+trusted collaborators manage the daily care, health information and routines of
+their pets.
 
-- **TypeScript** - For type safety and improved developer experience
-- **TanStack Start** - SSR framework with TanStack Router
-- **TailwindCSS** - Utility-first CSS for rapid UI development
-- **Shared UI package** - shadcn/ui primitives live in `packages/ui`
-- **Biome** - Linting and formatting
+This repository contains the web frontend. It consumes the REST API of the
+[Adogtame Care Backend](https://github.com/Erick-Hernandez-Ortega/adogtame-care-backend)
+(NestJS), which owns business rules, persistence, authentication and authorization.
 
-## Getting Started
+It is also a software engineering learning project: architecture, maintainability,
+testing and accessibility matter as much as features.
 
-First, install the dependencies:
+## Status
+
+Early setup. The base application and the project documentation exist; no
+functional area has been implemented yet.
+
+## Planned functionality
+
+| Area           | Capabilities                                                                        |
+| -------------- | ----------------------------------------------------------------------------------- |
+| Identity       | Registration, login, session management, protected areas                            |
+| Pet Management | Pets, profiles, owners and collaborators, invitations, archived pets                |
+| Health         | Weight, vaccinations, allergies, medical conditions, medications, veterinary visits |
+| Care           | Care routines, activities, completion, history, summaries                           |
+
+## Tech stack
+
+- [TanStack Start](https://tanstack.com/start) (SSR) with TanStack Router and React 19
+- TypeScript in strict mode
+- Tailwind CSS 4 and shadcn/ui primitives (Base UI)
+- Zod for validation, Varlock for environment variables
+- Biome for linting and formatting
+- Bun as package manager
+
+## Getting started
+
+Requirements: Bun 1.4 or later, and a running instance of the backend (see its
+README; it listens on `http://localhost:3000` by default).
 
 ```bash
 bun install
-```
-
-Then, run the development server:
-
-```bash
 bun run dev
 ```
 
-Open [http://localhost:3001](http://localhost:3001) in your browser to see the web application.
+The application runs on [http://localhost:3001](http://localhost:3001).
 
-## UI Customization
+## Scripts
 
-React web apps in this stack share shadcn/ui primitives through `packages/ui`.
+| Command                | Description                                       |
+| ---------------------- | ------------------------------------------------- |
+| `bun run dev`          | Starts the development server.                    |
+| `bun run build`        | Creates the production build.                     |
+| `bun run serve`        | Previews the production build.                    |
+| `bun run check-types`  | Builds the app and runs the TypeScript compiler.  |
+| `bun run lint`         | Runs Biome without modifying files.               |
+| `bun run check`        | Runs Biome and applies safe fixes and formatting. |
+| `bun run env:generate` | Regenerates `src/env.ts` from `.env.schema`.      |
 
-- Change design tokens and global styles in `packages/ui/src/styles/globals.css`
-- Update shared primitives in `packages/ui/src/components/*`
-- Adjust shadcn aliases or style config in `packages/ui/components.json` and `apps/web/components.json`
+## Project structure
 
-### Add more shared components
+```text
+src/
+├── app/          # Composition: router, routes, layouts, providers
+├── features/     # Business capabilities (created as they are implemented)
+└── shared/       # Reusable UI primitives, utilities, styles and infrastructure
+```
 
-Run this from the project root to add more primitives to the shared UI package:
+## Environment variables
+
+Variables are declared in `.env.schema`. Varlock validates them and generates
+`src/env.ts` during installation. Commit the schema; never commit `.env` files.
+
+## UI primitives
+
+shadcn/ui components live in `src/shared/ui`. Add more with:
 
 ```bash
-npx shadcn@latest add accordion dialog popover sheet table -c packages/ui
+bunx shadcn@latest add dialog table
 ```
 
-Import shared components like this:
+## Documentation
 
-```tsx
-import { Button } from "@adogtame-care-frontend/ui/components/button";
-```
-
-### Add app-specific blocks
-
-If you want to add app-specific blocks instead of shared primitives, run the shadcn CLI from `apps/web`.
-
-## Environment Configuration
-
-Each app owns its environment schema in `.env.schema`. Varlock generates `src/env.ts` during installation; run `bun run env:generate` after changing a schema. Commit schemas, and keep secrets in ignored env files or your deployment platform.
-
-Import the generated `ENV` accessor in application code. Shared database and auth packages receive configuration or initialized clients from the application. See [Varlock's monorepo guide](https://varlock.dev/guides/monorepos/).
-
-Bun's automatic env loading is disabled in `bunfig.toml`; the framework integration or server bootstrap loads Varlock. Node deployments must include Varlock and its dependencies alongside the app schema.
-
-Run standalone Node/Bun tools that use Varlock from the owning app directory so they load that app's schema and env files. `env:generate` only generates TypeScript files; it does not initialize environment values in a subsequent command.
-
-## Git Hooks and Formatting
-
-- Run checks: `bun run check`
-
-## Project Structure
-
-```
-adogtame-care-frontend/
-├── apps/
-│   ├── web/         # Frontend application (React + TanStack Start)
-├── packages/
-│   ├── ui/          # Shared shadcn/ui components and styles
-```
-
-## Available Scripts
-
-- `bun run dev`: Start all applications in development mode
-- `bun run build`: Build all applications
-- `bun run dev:web`: Start only the web application
-- `bun run check-types`: Check TypeScript types across all apps
-- `bun run check`: Run Biome formatting and linting
+- [Architecture](docs/architecture.md)
+- [Coding standards and commits](docs/coding-standards.md)
+- [Backend integration](docs/api-integration.md)
+- [Module documentation](docs/modules/README.md)
+- [Instructions for AI agents](AGENTS.md)

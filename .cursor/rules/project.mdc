@@ -1,0 +1,12 @@
+---
+description: Project context and agent behavior
+alwaysApply: true
+---
+
+Adogtame Care frontend: TanStack Start app consuming an existing NestJS REST API.
+Follow `AGENTS.md`.
+
+- Implement only the requested scope.
+- Do not install dependencies without approval. Use Bun.
+- Do not invent business functionality; see `docs/api-integration.md`.
+- Discuss significant structural changes first.

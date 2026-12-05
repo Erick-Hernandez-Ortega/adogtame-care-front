@@ -1,0 +1,17 @@
+---
+description: React, SSR, accessibility and internationalization
+globs: **/*.tsx,**/use-*.ts
+alwaysApply: false
+---
+
+Full detail: `docs/coding-standards.md`.
+
+- One component per file, at most 150 lines; logic in custom hooks.
+- Named exports.
+- SSR first: load data in route loaders; server state with TanStack Query.
+- Avoid `useEffect`: derive during render, use event handlers, loaders, `key` or
+  `useSyncExternalStore`. If unavoidable, isolate it in a hook and justify it.
+- Handle loading, error and empty states.
+- Semantic, keyboard-accessible, labelled UI.
+- No hardcoded user-facing text: English (default) and Spanish.
+- Reuse primitives from `src/shared/ui`.

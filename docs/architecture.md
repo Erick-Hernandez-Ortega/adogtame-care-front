@@ -1,0 +1,149 @@
+# Architecture
+
+## Project overview
+
+Adogtame Care is a pet care management application for pet owners and their
+trusted collaborators. This frontend is a standalone application that consumes
+the existing [Adogtame Care Backend](https://github.com/Erick-Hernandez-Ortega/adogtame-care-backend)
+REST API.
+
+Users should be able to manage their pets, track health records, manage daily
+care routines, collaborate with other caregivers and review history. The
+experience must be intuitive, accessible, responsive and maintainable.
+
+## Functional areas
+
+| Feature          | Scope                                                                               |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| `identity`       | Registration, login, session, access to authenticated areas                         |
+| `pet-management` | Pets, profiles, ownership and collaborators, invitations, archived pets             |
+| `health`         | Weight, vaccinations, allergies, medical conditions, medications, veterinary visits |
+| `care`           | Routines, activities, completion, history, summaries                                |
+
+These areas mirror the backend capabilities. Do not invent business functionality
+and do not duplicate backend responsibilities.
+
+## Screaming Architecture
+
+The code is organized around business capabilities, not technical layers.
+
+```text
+src/
+├── app/                 # Application composition
+│   ├── routes/          # TanStack Router file-based routes (thin)
+│   ├── layouts/
+│   └── router.tsx
+├── features/            # One directory per business capability
+│   └── <feature>/
+│       ├── model/       # Types, schemas and pure logic (framework-free)
+│       ├── api/         # Backend access and server functions
+│       ├── hooks/       # React hooks holding view logic
+│       └── components/  # Presentation
+└── shared/              # Genuinely reusable code
+    ├── ui/              # UI primitives (shadcn/ui)
+    ├── lib/             # Utilities
+    └── styles/          # Global styles and design tokens
+```
+
+The feature layout is a guide. Create a directory only when there is code for it;
+no empty folders or placeholder abstractions.
+
+## Dependency rules
+
+```text
+app  ->  features  ->  shared
+```
+
+- `shared` imports neither `features` nor `app`. Enforced by Biome.
+- `features` do not import `app`. Enforced by Biome.
+- A feature does not import another feature. Compose them in `app`; move code to
+  `shared` only when it is truly generic. Enforced by review.
+- Within a feature: `components -> hooks -> api -> model`. `model` depends on
+  nothing from React or TanStack.
+- Route files only wire things together: params, loaders, guards and the page
+  component.
+
+## Backend for Frontend
+
+The browser never calls the backend directly. TanStack Start server functions act
+as a Backend for Frontend (BFF).
+
+```mermaid
+flowchart LR
+    Browser -->|server functions, session cookie| Start[TanStack Start server]
+    Start -->|REST, Bearer token| API[Adogtame Care Backend]
+    API --> DB[(PostgreSQL)]
+```
+
+Reasons: the backend does not enable CORS, the access token stays out of reach of
+client JavaScript, and SSR can load authenticated data.
+
+The BFF only forwards requests, manages the session cookie and adapts responses.
+It holds no business rules, no database and no authentication system of its own.
+
+## Session
+
+- After login, the server stores the access token in a cookie with `HttpOnly`,
+  `Secure` (in production) and `SameSite=Lax`, expiring with the token.
+- There is no refresh token: when the token expires or the API answers `401`,
+  clear the cookie and redirect to login.
+- Logout means clearing the cookie.
+- Mutating server functions must be protected against CSRF.
+- Route guards improve the experience; the backend remains the security boundary.
+
+## Rendering and data
+
+- SSR first. Initial data is loaded in route loaders on the server.
+- Server state is managed with TanStack Query (installed, not wired yet).
+- Prefer derived state and event handlers over effects. See
+  [coding standards](coding-standards.md#react).
+- Keep server and client output identical to avoid hydration errors, especially
+  with dates, time zones and locale.
+
+## Technology independence
+
+- Business rules belong to the backend.
+- Frontend logic that does not need rendering lives in `model`, in plain
+  TypeScript.
+- HTTP details are encapsulated in `api`; components never build requests.
+- Server functions are thin adapters over a framework-free HTTP client.
+- Framework imports stay in `app`, `components`, `hooks` and those adapters.
+
+Changing the framework may require adapting presentation, not rewriting logic.
+
+## Internationalization
+
+The application is internationalized from the start.
+
+- Locales: English (`en`, default) and Spanish (`es`).
+- No hardcoded user-facing text in components, including labels, errors,
+  `aria-label` values and page titles.
+- The locale must be resolved on the server so SSR renders the right language.
+- Format dates and numbers with `Intl`.
+- Translate backend errors by their `code`; do not display the backend `message`.
+
+The library is not installed yet. The proposed one is
+[Paraglide JS](https://inlang.com/m/gerre34r/library-inlang-paraglideJs)
+(compiled, typed messages, usable outside React). It needs approval before
+installation.
+
+## Principles
+
+SOLID, Clean Code, separation of concerns, high cohesion, low coupling and
+testability, applied where they add practical value. Every abstraction must solve
+an identifiable problem.
+
+## Development approach
+
+Implement incrementally. Discuss and justify architectural decisions before
+significant structural changes, and do not add libraries or patterns just because
+they are popular.
+
+## Decisions
+
+| Decision                          | Reason                                                       |
+| --------------------------------- | ------------------------------------------------------------ |
+| Single application, no monorepo   | There is one app here; a split would happen in another repo. |
+| Screaming Architecture            | The structure shows what the product does.                   |
+| BFF with `HttpOnly` cookie        | No CORS, safer token storage, authenticated SSR.             |
+| Internationalization from day one | Retrofitting translations is expensive.                      |

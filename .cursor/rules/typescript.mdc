@@ -1,0 +1,18 @@
+---
+description: TypeScript and naming conventions
+globs: **/*.ts,**/*.tsx
+alwaysApply: false
+---
+
+Full detail: `docs/coding-standards.md`.
+
+- Annotate variables, parameters and return types: `let hasSaved: boolean = false;`.
+  Infer only when the type would be disproportionately complex.
+- `interface` for object shapes; `type` for unions and everything else.
+- Never `any`. No `enum`; use `as const`.
+- Files in kebab-case; camelCase members; UpperCamelCase types;
+  UPPER_UNDERSCORE_CASE critical constants.
+- Booleans start with `is` or `has`; collections are plural; no abbreviations.
+- Always use braces; no nested ternaries; no barrel files.
+- Validate external data with Zod.
+- Code and comments in English; no comments above imports.

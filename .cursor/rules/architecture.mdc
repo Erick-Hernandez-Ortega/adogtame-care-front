@@ -1,0 +1,15 @@
+---
+description: Screaming Architecture, dependency rules and backend access
+globs: src/**
+alwaysApply: false
+---
+
+Full detail: `docs/architecture.md`.
+
+- Organize by business capability: `src/app`, `src/features/<feature>`, `src/shared`.
+- Dependencies: `app -> features -> shared`. Features do not import each other.
+- Inside a feature: `components -> hooks -> api -> model`; `model` is framework-free.
+- Route files stay thin.
+- The browser never calls the backend; use server functions (BFF).
+- The session token lives in an `HttpOnly` cookie.
+- Create directories only when there is code for them.
