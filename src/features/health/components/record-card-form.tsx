@@ -8,6 +8,7 @@ import { saveHealthRecord } from '../api/save-health-record';
 import type { RecordValues } from '../contracts/health-record.contract';
 import { HEALTH_KINDS } from '../definitions/health-kinds';
 import type { RecordCardProps } from '../types/record-card.types';
+import { getCorrectionFields } from '../utils/get-correction-fields';
 import { RecordForm } from './record-form';
 
 /** Correction of a record, or the data a change of state asks for. */
@@ -38,7 +39,7 @@ export function RecordCardForm(props: RecordCardProps): ReactElement | null {
         <RecordForm
             title={m.health_edit_record()}
             submitLabel={m.save_changes()}
-            fields={HEALTH_KINDS[target.kind].fields}
+            fields={getCorrectionFields(HEALTH_KINDS[target.kind], record)}
             record={record}
             onDone={close}
             send={(values: RecordValues): Promise<ApiResult<null>> =>

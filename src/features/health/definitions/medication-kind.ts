@@ -5,6 +5,7 @@ import { getMedicationStatusLabel } from '../messages/get-status-label';
 import type { RecordKind, RecordSummary } from '../types/record-kind.types';
 import { describeDate } from '../utils/describe-date';
 import { detailField, NOTES_FIELD, nameField, optionalDateField } from './common-fields';
+import { MEDICATION_CORRECTIONS } from './medication-corrections';
 import { MEDICATION_TRANSITIONS } from './medication-transitions';
 
 function summarize(record: HealthRecord, locale: string): RecordSummary {
@@ -39,6 +40,7 @@ export const MEDICATION_KIND: RecordKind = {
         NOTES_FIELD,
     ],
     readOnlyFields: ['status', 'endedDate', 'discontinuationReason'],
+    correctionFields: MEDICATION_CORRECTIONS,
     transitions: MEDICATION_TRANSITIONS,
     summarize,
 };

@@ -36,6 +36,20 @@ describe('health requests', (): void => {
         });
     });
 
+    it('corrects how a medication ended only when the form offered it', (): void => {
+        const medication = { petId: PET, kind: 'medications' as const };
+        const values = { name: 'Drops', endedDate: '2026-01-02' };
+
+        expect(buildSaveRequest({ ...medication, recordId: 'r1', values }).body).toHaveProperty(
+            'endedDate',
+            '2026-01-02',
+        );
+        expect(
+            buildSaveRequest({ ...medication, recordId: 'r1', values: { name: 'Drops' } }).body,
+        ).not.toHaveProperty('endedDate');
+        expect(buildSaveRequest({ ...medication, values }).body).not.toHaveProperty('endedDate');
+    });
+
     it('sends only what each change of state takes', (): void => {
         const target = { petId: PET, kind: 'medications' as const, recordId: 'r1' };
 

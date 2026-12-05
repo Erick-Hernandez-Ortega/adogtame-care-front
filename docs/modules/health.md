@@ -10,7 +10,8 @@ conditions and veterinary visits.
 - The "Health" tab of a pet shows one kind of record at a time.
 - Owners and collaborators add, correct and delete records of an active pet.
   Deleting asks for confirmation; it is meant for mistakes.
-- Medications in progress can be completed or discontinued, and reopened.
+- Medications in progress can be completed or discontinued, and reopened. Correcting
+  an ended one includes its end date and, if discontinued, the reason.
 - Medical conditions can be marked resolved, and reopened.
 - Records of an archived pet are read only.
 - The dashboard lists, under "Upcoming vaccines", the next doses of every active
@@ -59,6 +60,8 @@ src/features/health/
   `definitions/`: its fields, how a record reads and its changes of state. Add a
   field there, not in a component.
 - Creating omits empty fields; correcting sends them as `null`, which clears them.
+- Properties that depend on the state are `correctionFields` of a kind. They are
+  sent only when the form offered them, as the backend rejects them otherwise.
 - Past events cannot be dated after today in UTC. Planned dates can.
 - Weights are sent as decimal text, as the backend stores them; a decimal comma is
   accepted.

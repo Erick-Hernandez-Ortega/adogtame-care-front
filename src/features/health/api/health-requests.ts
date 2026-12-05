@@ -5,7 +5,7 @@ import type { ApiRequest } from '@/shared/api/types/api-client.types';
 import type { RecordChange, RecordSave, RecordTarget } from '../contracts/health-inputs.contract';
 import type { RecordValues } from '../contracts/health-record.contract';
 import { HEALTH_KINDS } from '../definitions/health-kinds';
-import type { RecordField, RecordTransition } from '../types/record-kind.types';
+import type { RecordField, RecordKind, RecordTransition } from '../types/record-kind.types';
 
 export function buildCollectionPath({ petId, kind }: RecordTarget): string {
     return `/pets/${encodeURIComponent(petId)}/health/${HEALTH_KINDS[kind].resource}`;
@@ -20,9 +20,24 @@ function pickValues(fields: RecordField[], values: RecordValues): RecordValues {
     );
 }
 
+/** The fields of the kind, plus those of a correction that the form offered. */
+function getSentFields(save: RecordSave): RecordField[] {
+    const { fields, correctionFields }: RecordKind = HEALTH_KINDS[save.kind];
+
+    if (save.recordId === undefined) {
+        return fields;
+    }
+
+    const offered: RecordField[] = (correctionFields ?? []).filter(
+        (field: RecordField): boolean => field.name in save.values,
+    );
+
+    return [...fields, ...offered];
+}
+
 /** Creation omits empty values. Correction sends them as `null`, which clears them. */
 export function buildSaveRequest(save: RecordSave): ApiRequest<unknown> {
-    const values: RecordValues = pickValues(HEALTH_KINDS[save.kind].fields, save.values);
+    const values: RecordValues = pickValues(getSentFields(save), save.values);
     const schema: z.ZodType<unknown> = z.unknown();
 
     if (save.recordId === undefined) {

@@ -1,14 +1,8 @@
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 import type { HealthRecord } from '../contracts/health-record.contract';
-import type { RecordField, RecordTransition } from '../types/record-kind.types';
-import { notesField, optionalDateField } from './common-fields';
-
-const ENDED_DATE_FIELD: RecordField = optionalDateField(
-    'endedDate',
-    (): string => m.health_field_ended_date(),
-    true,
-);
+import type { RecordTransition } from '../types/record-kind.types';
+import { DISCONTINUATION_REASON_FIELD, ENDED_DATE_FIELD } from './medication-closure-fields';
 
 function isOpen(record: HealthRecord): boolean {
     return record.status === 'OPEN';
@@ -24,10 +18,7 @@ export const MEDICATION_TRANSITIONS: RecordTransition[] = [
     {
         id: 'discontinue',
         getLabel: (): string => m.health_discontinue(),
-        fields: [
-            ENDED_DATE_FIELD,
-            notesField('discontinuationReason', (): string => m.health_field_reason_stopped()),
-        ],
+        fields: [ENDED_DATE_FIELD, DISCONTINUATION_REASON_FIELD],
         isAvailable: isOpen,
     },
     {

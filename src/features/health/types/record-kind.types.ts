@@ -33,6 +33,11 @@ export type HealthKindId =
 
 export type RecordTransitionId = 'complete' | 'discontinue' | 'resolve' | 'reopen';
 
+/** A property that can only be corrected while the record is in some states. */
+export interface CorrectionField extends RecordField {
+    isAvailable: (record: HealthRecord) => boolean;
+}
+
 /** A change of state with its own backend endpoint. */
 export interface RecordTransition {
     id: RecordTransitionId;
@@ -54,8 +59,10 @@ export interface RecordKind {
     resource: string;
     getTitle: () => string;
     fields: RecordField[];
-    /** Properties listed by the backend besides the editable ones. */
+    /** Properties listed by the backend besides `fields`. */
     readOnlyFields: string[];
+    /** Offered when correcting a record they apply to, never when creating one. */
+    correctionFields?: CorrectionField[];
     summarize: (record: HealthRecord, locale: string) => RecordSummary;
     transitions: RecordTransition[];
 }
