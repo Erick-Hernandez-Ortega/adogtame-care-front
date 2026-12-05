@@ -8,7 +8,7 @@ export function PetTabs({ petId }: { petId: string }): ReactElement {
     return (
         <nav
             aria-label={m.pet_sections()}
-            className="flex gap-1 overflow-x-auto overflow-y-hidden border-b"
+            className="flex [scrollbar-width:none] gap-1 overflow-x-auto overflow-y-hidden border-b"
         >
             {getPetTabs().map(
                 (tab: PetTab): ReactElement => (
@@ -17,7 +17,7 @@ export function PetTabs({ petId }: { petId: string }): ReactElement {
                         to={tab.to}
                         params={{ petId }}
                         activeOptions={{ exact: tab.to === '/pets/$petId' }}
-                        className="text-muted-foreground border-b-2 border-transparent px-4 py-2 text-sm font-medium whitespace-nowrap"
+                        className="text-muted-foreground border-b-2 border-transparent px-2.5 py-2 text-sm font-medium whitespace-nowrap sm:px-4"
                         activeProps={{ className: 'border-primary! text-primary!' }}
                     >
                         {tab.label}
