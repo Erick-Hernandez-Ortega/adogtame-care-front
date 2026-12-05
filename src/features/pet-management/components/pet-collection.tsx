@@ -1,10 +1,11 @@
 import type { ReactElement } from 'react';
 
+import { LoadError } from '@/shared/adogtame-care-ui/load-error/load-error';
+
 import type { PetListResult } from '../api/fetch-active-pets';
 import type { PetSummary } from '../model/pet-summary';
 import { NoPets } from './no-pets';
 import { PetCard } from './pet-card';
-import { PetListError } from './pet-list-error';
 
 interface PetCollectionProps {
     result: PetListResult;
@@ -13,7 +14,7 @@ interface PetCollectionProps {
 /** The pets of the account, or why they cannot be shown. */
 export function PetCollection({ result }: PetCollectionProps): ReactElement {
     if (!result.isSuccessful) {
-        return <PetListError errorCode={result.errorCode} />;
+        return <LoadError errorCode={result.errorCode} />;
     }
 
     if (result.pets.length === 0) {

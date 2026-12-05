@@ -1,50 +1,36 @@
-import { Link } from '@tanstack/react-router';
+import { Link, useRouter } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
+import { toast } from 'sonner';
 
-import { Button } from '@/shared/adogtame-care-ui/button/button';
 import { buttonVariants } from '@/shared/adogtame-care-ui/button/button-variants';
-import { Card } from '@/shared/adogtame-care-ui/card/card';
-import { FormError } from '@/shared/adogtame-care-ui/form-error/form-error';
+import type { ApiResult } from '@/shared/api/api-result';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import {
-    type PetRegistrationFormState,
-    usePetRegistrationForm,
-} from '../hooks/use-pet-registration-form';
-import { getCurrentUtcDate } from '../model/get-current-utc-date';
-import { PetBirthFields } from './pet-birth-fields';
-import { PetExtraFields } from './pet-extra-fields';
-import { PetIdentityFields } from './pet-identity-fields';
+import type { SavedPet } from '../api/create-pet';
+import { registerPet } from '../api/register-pet';
+import type { PetRegistration } from '../model/pet-registration';
+import { PetForm } from './pet-form';
 
 export function PetRegistrationForm(): ReactElement {
-    const form: PetRegistrationFormState = usePetRegistrationForm();
+    const router: ReturnType<typeof useRouter> = useRouter();
+
+    async function handleSaved(pet: SavedPet): Promise<void> {
+        toast.success(m.pet_registered({ name: pet.name }));
+        await router.navigate({ to: '/dashboard' });
+    }
 
     return (
-        <Card>
-            <Card.Content>
-                <form
-                    method="post"
-                    noValidate
-                    onSubmit={form.handleSubmit}
-                    className="flex flex-col gap-5"
-                >
-                    <PetIdentityFields errors={form.fieldErrors} />
-                    <PetBirthFields
-                        error={form.fieldErrors.birthDate}
-                        maximumDate={form.isReady ? getCurrentUtcDate() : undefined}
-                    />
-                    <PetExtraFields />
-                    <FormError message={form.errorMessage} />
-                    <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-                        <Link to="/dashboard" className={buttonVariants({ variant: 'outline' })}>
-                            {m.cancel()}
-                        </Link>
-                        <Button type="submit" disabled={!form.isReady || form.isSubmitting}>
-                            {form.isSubmitting ? m.pet_saving() : m.pet_save()}
-                        </Button>
-                    </div>
-                </form>
-            </Card.Content>
-        </Card>
+        <PetForm
+            send={(pet: PetRegistration): Promise<ApiResult<SavedPet>> =>
+                registerPet({ data: pet })
+            }
+            onSaved={handleSaved}
+            submitLabel={m.pet_save()}
+            cancel={
+                <Link to="/dashboard" className={buttonVariants({ variant: 'outline' })}>
+                    {m.cancel()}
+                </Link>
+            }
+        />
     );
 }

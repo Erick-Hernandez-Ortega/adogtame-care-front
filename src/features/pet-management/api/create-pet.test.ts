@@ -1,9 +1,10 @@
 import { describe, expect, it, type Mock, vi } from 'vitest';
 
 import { createApiClient } from '@/shared/api/api-client';
+import type { ApiResult } from '@/shared/api/api-result';
 
 import type { PetRegistration } from '../model/pet-registration';
-import { createPet, type PetCreationResult } from './create-pet';
+import { createPet, type SavedPet } from './create-pet';
 
 const REGISTRATION: PetRegistration = {
     name: 'Luna',
@@ -13,7 +14,7 @@ const REGISTRATION: PetRegistration = {
     birthInformation: { date: '2023-03-15', accuracy: 'EXACT' },
 };
 
-function send(response: Response): Promise<PetCreationResult> {
+function send(response: Response): Promise<ApiResult<SavedPet>> {
     const fetchRequest: Mock<typeof fetch> = vi.fn<typeof fetch>().mockResolvedValue(response);
 
     return createPet(createApiClient({ baseUrl: 'http://api.test', fetchRequest }), REGISTRATION);
@@ -21,15 +22,15 @@ function send(response: Response): Promise<PetCreationResult> {
 
 describe('createPet', (): void => {
     it('returns the registered name', async (): Promise<void> => {
-        const result: PetCreationResult = await send(
+        const result: ApiResult<SavedPet> = await send(
             Response.json({ id: '1', name: 'Luna' }, { status: 201 }),
         );
 
-        expect(result).toEqual({ isSuccessful: true, name: 'Luna' });
+        expect(result).toEqual({ isSuccessful: true, data: { id: '1', name: 'Luna' } });
     });
 
     it('returns the backend code', async (): Promise<void> => {
-        const result: PetCreationResult = await send(
+        const result: ApiResult<SavedPet> = await send(
             Response.json({ code: 'INVALID_PET' }, { status: 422 }),
         );
 

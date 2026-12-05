@@ -2,12 +2,18 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactElement, ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { ApiResult } from '@/shared/api/api-result';
 import { type Locale, overwriteGetLocale } from '@/shared/i18n/paraglide/runtime.js';
 
-import type { PetCreationResult } from '../api/create-pet';
+import type { SavedPet } from '../api/create-pet';
 import { PetRegistrationForm } from './pet-registration-form';
 
-const mocks = vi.hoisted(() => ({ registerPet: vi.fn(), navigate: vi.fn(), clearCache: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+    registerPet: vi.fn(),
+    navigate: vi.fn(),
+    clearCache: vi.fn(),
+    invalidate: vi.fn(),
+}));
 
 vi.mock('../api/register-pet', () => ({ registerPet: mocks.registerPet }));
 
@@ -17,7 +23,7 @@ vi.mock('@tanstack/react-router', () => ({
         <a href={to}>{children}</a>
     ),
     useHydrated: (): boolean => true,
-    useRouter: (): Pick<typeof mocks, 'navigate' | 'clearCache'> => mocks,
+    useRouter: (): Omit<typeof mocks, 'registerPet'> => mocks,
 }));
 
 function fill(label: string, value: string): void {
@@ -56,8 +62,8 @@ describe('PetRegistrationForm', (): void => {
     it('sends the pet and returns to the dashboard', async (): Promise<void> => {
         mocks.registerPet.mockResolvedValue({
             isSuccessful: true,
-            name: 'Luna',
-        } satisfies PetCreationResult);
+            data: { id: '1', name: 'Luna' },
+        } satisfies ApiResult<SavedPet>);
         render(<PetRegistrationForm />);
 
         submitCompleteForm();
@@ -74,7 +80,7 @@ describe('PetRegistrationForm', (): void => {
         mocks.registerPet.mockResolvedValue({
             isSuccessful: false,
             errorCode: 'UNAUTHENTICATED',
-        } satisfies PetCreationResult);
+        } satisfies ApiResult<SavedPet>);
         render(<PetRegistrationForm />);
 
         submitCompleteForm();

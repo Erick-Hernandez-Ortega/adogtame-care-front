@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { Cat, Dog, type LucideIcon } from 'lucide-react';
 import type { ReactElement } from 'react';
 
@@ -17,7 +18,7 @@ export function PetCard({ pet }: PetCardProps): ReactElement {
     const Icon: LucideIcon = pet.species === 'DOG' ? Dog : Cat;
 
     return (
-        <Card className="h-full pt-0">
+        <Card className="hover:ring-primary/40 relative h-full pt-0">
             <div
                 className={cn(
                     'flex h-32 items-center justify-center',
@@ -30,7 +31,15 @@ export function PetCard({ pet }: PetCardProps): ReactElement {
             </div>
             <Card.Header>
                 <Card.Title>
-                    <h3>{pet.name}</h3>
+                    <h3>
+                        <Link
+                            to="/pets/$petId"
+                            params={{ petId: pet.id }}
+                            className="after:absolute after:inset-0"
+                        >
+                            {pet.name}
+                        </Link>
+                    </h3>
                 </Card.Title>
                 <Card.Description>
                     {getSpeciesLabel(pet.species)} • {pet.breed.name}

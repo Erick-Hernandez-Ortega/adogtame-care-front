@@ -24,7 +24,7 @@ export interface PetSummary {
     status: PetStatus;
 }
 
-export const petSummarySchema: z.ZodType<PetSummary> = z.object({
+export const petSummaryShape = {
     id: z.string().min(1),
     name: z.string(),
     species: z.enum(['DOG', 'CAT']),
@@ -32,4 +32,6 @@ export const petSummarySchema: z.ZodType<PetSummary> = z.object({
     sex: z.enum(['MALE', 'FEMALE', 'UNKNOWN']),
     role: z.enum(['OWNER', 'COLLABORATOR']),
     status: z.enum(['ACTIVE', 'ARCHIVED']),
-});
+};
+
+export const petSummarySchema: z.ZodType<PetSummary> = z.object(petSummaryShape);
