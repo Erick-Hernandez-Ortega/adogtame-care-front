@@ -17,8 +17,8 @@ testing and accessibility matter as much as features.
 
 Early development. The base application, internationalization (English and
 Spanish), UI wrappers, tests, the backend client with session handling, the design
-system and the public landing page exist; no functional area has been implemented
-yet.
+system, the public landing page, and login with logout exist. Registration and the
+other functional areas are pending.
 
 ## Planned functionality
 

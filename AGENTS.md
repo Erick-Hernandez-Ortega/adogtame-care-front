@@ -8,8 +8,8 @@ their collaborators. It consumes the existing NestJS REST API
 It is also a software engineering learning project.
 
 Current state: base setup, internationalization, UI wrappers, tests, the backend
-client with session handling, the design system and the public landing page. No
-backend functional area is implemented yet.
+client with session handling, the design system, the public landing page and login
+with logout. Registration and the other functional areas are pending.
 
 ## Read before working
 
@@ -55,8 +55,8 @@ Run `check`, `check-types` and `test` after changing code.
 - One component per file, at most 150 lines; logic in custom hooks.
 - Follow the design system: color and font tokens only, light theme, and no UI for
   capabilities the backend lacks.
-- Public pages define their metadata with `shared/seo` and are listed in
-  `PUBLIC_PATHS`.
+- Indexable pages define their metadata with `shared/seo` and are listed in
+  `PUBLIC_PATHS`; other pages set `noindex`.
 - No hardcoded user-facing text: English (default) and Spanish, in `messages/`.
 - Environment variables are declared in `.env.schema` (Varlock).
 - Conventional Commits in English, directly on `main`: no branches or pull

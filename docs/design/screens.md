@@ -6,7 +6,7 @@ a screen is built.
 | Screen       | Route       | Status      | Feature          |
 | ------------ | ----------- | ----------- | ---------------- |
 | Landing      | `/`         | Implemented | `landing`        |
-| Login        | `/login`    | Pending     | `identity`       |
+| Login        | `/login`    | Implemented | `identity`       |
 | Registration | `/register` | Pending     | `identity`       |
 | Dashboard    | to decide   | Pending     | to decide        |
 | Pet detail   | to decide   | Pending     | `pet-management` |
@@ -19,6 +19,8 @@ place" with four tinted tiles, and a footer with a wave and the motto. See
 [the module document](../modules/landing.md).
 
 ## Login
+
+See [the module document](../modules/identity.md).
 
 Centered column: logo, "Welcome back", "Log in to continue", email, password with
 visibility toggle, primary button, link to registration, wave at the bottom.

@@ -100,7 +100,8 @@ It holds no business rules, no database and no authentication system of its own.
   token. The token is not additionally encrypted: scripts cannot read it and the
   backend verifies its signature.
 - There is no refresh token. When the backend answers `UNAUTHENTICATED`, the
-  server client clears the cookie. Redirecting to login arrives with `identity`.
+  server client clears the cookie. Redirecting to login arrives with the first
+  protected page.
 - Logout means `endSession`.
 - Server functions are protected against CSRF by the middleware in
   `src/app/start.ts`; cross site requests receive `403`.

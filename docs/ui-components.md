@@ -65,6 +65,7 @@ the editor to read its documentation.
 | `Textarea`        | `textarea/textarea`                 |                                                                                                                                     |
 | `Toaster`         | `toaster/toaster`                   |                                                                                                                                     |
 | `Tooltip`         | `tooltip/tooltip`                   | Provider, Trigger, Content                                                                                                          |
+| `Wave`            | `wave/wave`                         | Own component, decorative                                                                                                           |
 
 Non-component helpers: `button/button-variants`, `marker/marker-variants`,
 `message-scroller/use-message-scroller`,

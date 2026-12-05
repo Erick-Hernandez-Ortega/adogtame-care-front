@@ -19,8 +19,8 @@ funcionalidades.
 
 Desarrollo inicial. Existen la aplicación base, la internacionalización (inglés y
 español), los wrappers de UI, las pruebas, el cliente del backend con manejo de
-sesión, el sistema de diseño y la portada pública; todavía no se ha implementado
-ningún área funcional.
+sesión, el sistema de diseño, la portada pública y el inicio y cierre de sesión.
+Faltan el registro y las demás áreas funcionales.
 
 ## Funcionalidad planeada
 
