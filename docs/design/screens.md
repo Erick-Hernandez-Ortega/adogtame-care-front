@@ -40,9 +40,13 @@ backend rule is a length from 12 to 128 characters.
 
 ## Dashboard
 
-Built: sidebar with the home section, greeting, the pet list and, in the place of
-upcoming activities, the care pending today and the upcoming vaccines. Pending: the
-other sidebar sections, each with its pages, and the summary tiles.
+Built: sidebar with the home section, greeting, three summary tiles (active pets,
+pending routines and vaccines to attend), the pet list and, in the place of upcoming
+activities, the care pending today and the upcoming vaccines. Pending: the other
+sidebar sections, each with its pages.
+
+The tiles for health records and collaborators are left out: counting them takes
+several requests per pet.
 
 Dark indigo sidebar (`sidebar` tokens) with the active item marked, greeting, four
 summary tiles (pets, health records, pending activities, collaborators), pet cards

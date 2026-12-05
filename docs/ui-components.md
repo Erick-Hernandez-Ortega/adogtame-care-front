@@ -71,6 +71,7 @@ the editor to read its documentation.
 | `MessageScroller` | `message-scroller/message-scroller` | Provider, Viewport, Content, Item, Button                                                                                           |
 | `Popover`         | `popover/popover`                   | Trigger, Content                                                                                                                    |
 | `Skeleton`        | `skeleton/skeleton`                 |                                                                                                                                     |
+| `StatTile`        | `stat-tile/stat-tile`               | Own component: a summary number                                                                                                     |
 | `Textarea`        | `textarea/textarea`                 |                                                                                                                                     |
 | `TextareaField`   | `textarea-field/textarea-field`     | Own component: label, area and error                                                                                                |
 | `TextField`       | `text-field/text-field`             | Own component: label, input and error                                                                                               |

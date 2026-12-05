@@ -307,5 +307,10 @@
     "vaccine_upcoming_none": "Ninguna dosis vence en los próximos {days} días. Aquí aparecen las vacunas con fecha de próxima dosis.",
     "vaccine_due_today": "Toca hoy",
     "vaccine_due_on": "Toca el {date}",
-    "vaccine_overdue": "Atrasada desde el {date}"
+    "vaccine_overdue": "Atrasada desde el {date}",
+    "summary_title": "Resumen",
+    "summary_pets": "Mascotas activas",
+    "summary_pending_care": "Rutinas pendientes",
+    "summary_vaccines": "Vacunas por atender",
+    "summary_unavailable": "No disponible"
 }

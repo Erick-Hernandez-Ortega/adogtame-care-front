@@ -307,5 +307,10 @@
     "vaccine_upcoming_none": "No next dose is due in the next {days} days. Vaccines with a next dose date appear here.",
     "vaccine_due_today": "Due today",
     "vaccine_due_on": "Due on {date}",
-    "vaccine_overdue": "Overdue since {date}"
+    "vaccine_overdue": "Overdue since {date}",
+    "summary_title": "Summary",
+    "summary_pets": "Active pets",
+    "summary_pending_care": "Pending routines",
+    "summary_vaccines": "Vaccines to attend",
+    "summary_unavailable": "Not available"
 }

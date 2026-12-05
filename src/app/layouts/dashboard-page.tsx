@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 
+import { DashboardSummary } from '@/app/layouts/dashboard-summary';
 import { TodayCareSection } from '@/features/care/components/today-care-section';
 import type { TodayCare } from '@/features/care/types/care-view.types';
 import { UpcomingVaccinesSection } from '@/features/health/components/upcoming-vaccines-section';
@@ -29,6 +30,9 @@ export function DashboardPage({ pets, care, vaccines }: DashboardPageProps): Rea
                 <h1 className="text-[2rem] leading-tight font-bold">{m.dashboard_greeting()}</h1>
                 <p className="text-muted-foreground text-base">{m.dashboard_description()}</p>
             </div>
+            {care !== null && vaccines !== null && (
+                <DashboardSummary petCount={activePets.length} care={care} vaccines={vaccines} />
+            )}
             <section aria-labelledby="pets-title" className="flex flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 id="pets-title" className="text-xl font-semibold">
