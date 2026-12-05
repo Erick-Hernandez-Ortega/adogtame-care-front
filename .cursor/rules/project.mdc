@@ -8,5 +8,7 @@ Follow `AGENTS.md`.
 
 - Implement only the requested scope.
 - Do not install dependencies without approval. Use Bun.
+- Verify with `bun run check`, `bun run check-types` and `bun run test`.
+- Tests use Vitest and are colocated as `*.test.ts(x)`.
 - Do not invent business functionality; see `docs/api-integration.md`.
 - Discuss significant structural changes first.

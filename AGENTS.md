@@ -20,7 +20,7 @@ Current state: base setup and internationalization. No feature is implemented ye
 ## Stack
 
 TanStack Start (SSR), TanStack Router, React 19, TypeScript, Tailwind CSS 4,
-shadcn/ui, Zod, Varlock, Paraglide JS, Biome, Bun. Single application, not a monorepo.
+shadcn/ui, Zod, Varlock, Paraglide JS, Vitest, Biome, Bun. Single application, not a monorepo.
 
 ## Commands
 
@@ -29,9 +29,10 @@ bun install
 bun run dev          # http://localhost:3001
 bun run check        # format and lint, applying safe fixes
 bun run check-types  # build and type check
+bun run test         # Vitest (not `bun test`)
 ```
 
-Run `check` and `check-types` after changing code.
+Run `check`, `check-types` and `test` after changing code.
 
 ## Non-negotiable rules
 

@@ -43,6 +43,7 @@ src/
 └── shared/              # Genuinely reusable code
     ├── adogtame-care-ui/ # UI components used by the app (wrappers)
     ├── ui/              # shadcn/ui primitives, never edited
+    ├── testing/         # Test setup
     ├── i18n/            # Generated Paraglide runtime and messages
     ├── lib/             # Utilities
     └── styles/          # Global styles and design tokens

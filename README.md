@@ -34,6 +34,7 @@ the project documentation exist; no functional area has been implemented yet.
 - Tailwind CSS 4 and shadcn/ui primitives (Base UI)
 - Zod for validation, Varlock for environment variables
 - Paraglide JS for internationalization
+- Vitest and Testing Library for tests
 - Biome for linting and formatting
 - Bun as package manager
 
@@ -58,6 +59,8 @@ The application runs on [http://localhost:3001](http://localhost:3001).
 | `bun run build`        | Creates the production build.                     |
 | `bun run serve`        | Previews the production build.                    |
 | `bun run check-types`  | Builds the app and runs the TypeScript compiler.  |
+| `bun run test`         | Runs the tests once with Vitest.                  |
+| `bun run test:watch`   | Runs the tests in watch mode.                     |
 | `bun run lint`         | Runs Biome without modifying files.               |
 | `bun run check`        | Runs Biome and applies safe fixes and formatting. |
 | `bun run env:generate` | Regenerates `src/env.ts` from `.env.schema`.      |

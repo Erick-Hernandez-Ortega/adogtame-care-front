@@ -2,8 +2,8 @@
 
 This is the canonical list of rules. `AGENTS.md` and `.cursor/rules` summarize it.
 
-Run `bun run check` and `bun run check-types` before committing. Biome enforces
-part of these rules; the rest are enforced by review.
+Run `bun run check`, `bun run check-types` and `bun run test` before committing.
+Biome enforces part of these rules; the rest are enforced by review.
 
 ## Language
 
@@ -102,10 +102,18 @@ Generated code is not linted or formatted: `route-tree.gen.ts`, `env.ts`,
 
 ## Testing
 
+Vitest with Testing Library, in a jsdom environment. Run `bun run test`, not
+`bun test`, which starts Bun's own runner.
+
 - Colocate tests with the source as `*.test.ts` or `*.test.tsx`.
 - Prioritize pure logic, then hooks and user-visible component behavior.
-- Test behavior, not implementation details.
-- Vitest is the intended runner. It is not installed yet.
+- Test behavior, not implementation details. Query by role and accessible name.
+- Import `describe`, `it`, `expect` and `vi` from `vitest`; there are no globals.
+- Control the locale with `overwriteGetLocale` and `overwriteSetLocale` from the
+  Paraglide runtime.
+- `vitest.config.ts` is separate from `vite.config.ts`: tests need neither the
+  server nor environment variables. Shared setup lives in `src/shared/testing`.
+- Do not test the shadcn primitives. Test wrappers when they add behavior.
 
 ## Dependencies
 
