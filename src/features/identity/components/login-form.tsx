@@ -8,8 +8,8 @@ import { useLoginForm } from '../hooks/use-login-form';
 import { EmailField } from './email-field';
 import { PasswordField } from './password-field';
 
-export function LoginForm(): ReactElement {
-    const form: CredentialsForm = useLoginForm();
+export function LoginForm({ returnPath }: { returnPath?: string | undefined }): ReactElement {
+    const form: CredentialsForm = useLoginForm(returnPath);
 
     return (
         <form method="post" noValidate onSubmit={form.handleSubmit} className="flex flex-col gap-4">

@@ -13,14 +13,18 @@ import { EmailField } from './email-field';
 import { PasswordField } from './password-field';
 import { PasswordRequirement } from './password-requirement';
 
-export function RegistrationForm(): ReactElement {
-    const form: FormState = useRegistrationForm();
+export function RegistrationForm({
+    returnPath,
+}: {
+    returnPath?: string | undefined;
+}): ReactElement {
+    const form: FormState = useRegistrationForm(returnPath);
     const [password, setPassword] = useState<string>('');
     const isPasswordRejected: boolean =
         form.fieldErrors.password !== undefined && !meetsPasswordPolicy(password);
 
     if (form.isAwaitingLogin) {
-        return <AccountCreatedNotice />;
+        return <AccountCreatedNotice returnPath={returnPath} />;
     }
 
     return (

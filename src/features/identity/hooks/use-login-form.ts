@@ -7,7 +7,7 @@ import { getLoginErrorMessage } from '../model/get-login-error-message';
 import { validateLoginCredentials } from '../model/validate-login-credentials';
 import { type CredentialsForm, useCredentialsForm } from './use-credentials-form';
 
-export function useLoginForm(): CredentialsForm {
+export function useLoginForm(returnPath?: string): CredentialsForm {
     const router: ReturnType<typeof useRouter> = useRouter();
 
     return useCredentialsForm({
@@ -22,7 +22,7 @@ export function useLoginForm(): CredentialsForm {
 
             // Nothing cached for a previous session may be shown to this one.
             router.clearCache();
-            await router.navigate({ to: '/dashboard', replace: true });
+            await router.navigate({ to: returnPath ?? '/dashboard', replace: true });
 
             return null;
         },

@@ -13,7 +13,7 @@ export interface RegistrationForm extends CredentialsForm {
     isAwaitingLogin: boolean;
 }
 
-export function useRegistrationForm(): RegistrationForm {
+export function useRegistrationForm(returnPath?: string): RegistrationForm {
     const router: ReturnType<typeof useRouter> = useRouter();
     const [isAwaitingLogin, setIsAwaitingLogin] = useState<boolean>(false);
     const form: CredentialsForm = useCredentialsForm({
@@ -28,7 +28,7 @@ export function useRegistrationForm(): RegistrationForm {
 
             if (result.hasSession) {
                 router.clearCache();
-                await router.navigate({ to: '/dashboard', replace: true });
+                await router.navigate({ to: returnPath ?? '/dashboard', replace: true });
             } else {
                 setIsAwaitingLogin(true);
             }

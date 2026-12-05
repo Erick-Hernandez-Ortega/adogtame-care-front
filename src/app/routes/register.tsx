@@ -4,9 +4,12 @@ import type { ReactElement } from 'react';
 import { redirectWhenAuthenticated } from '@/app/guards/redirect-when-authenticated';
 import { AuthLayout } from '@/app/layouts/auth-layout';
 import { RegistrationPage } from '@/features/identity/components/registration-page';
+import { type AccessSearch, toAccessSearch } from '@/features/identity/model/to-return-path';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 export const Route = createFileRoute('/register')({
+    validateSearch: (search: Record<string, unknown>): AccessSearch =>
+        toAccessSearch(search.redirect),
     beforeLoad: redirectWhenAuthenticated,
     head: () => ({
         meta: [
@@ -21,7 +24,7 @@ export const Route = createFileRoute('/register')({
 function RegisterRoute(): ReactElement {
     return (
         <AuthLayout>
-            <RegistrationPage />
+            <RegistrationPage returnPath={Route.useSearch().redirect} />
         </AuthLayout>
     );
 }
