@@ -15,6 +15,7 @@ a screen is built.
 | Collaborators | `/pets/$petId/members`                  | Implemented | `pet-management` |
 | Invitation    | `/invitations/$invitationId`            | Implemented | `pet-management` |
 | Health        | `/pets/$petId/health/$kind`             | Implemented | `health`         |
+| Health (all)  | `/health/$kind`                         | Implemented | `health`         |
 | Care (all)    | `/care`, `/care/history`                | Implemented | `care`           |
 | Care          | `/pets/$petId/care`, `.../care/history` | Implemented | `care`           |
 

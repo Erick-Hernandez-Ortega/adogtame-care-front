@@ -52,7 +52,9 @@ export function DashboardPage({ pets, care, vaccines }: DashboardPageProps): Rea
                 <PetCollection result={pets} />
             </section>
             {care !== null && <TodayCareSection care={care} pets={activePets} />}
-            {vaccines !== null && <UpcomingVaccinesSection vaccines={vaccines} pets={activePets} />}
+            {vaccines !== null && (
+                <UpcomingVaccinesSection vaccines={vaccines} pets={activePets} isLinkedToAll />
+            )}
         </div>
     );
 }

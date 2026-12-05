@@ -17,6 +17,7 @@ export const CONDITION_KIND: RecordKind = {
         NOTES_FIELD,
     ],
     readOnlyFields: ['status', 'resolvedDate'],
+    isCurrent: (record: HealthRecord): boolean => record.status !== 'RESOLVED',
     transitions: [
         {
             id: 'resolve',

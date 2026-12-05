@@ -340,5 +340,12 @@
     "care_see_all": "See all care",
     "care_meta_title": "Care | Adogtame Care",
     "no_active_pets_title": "No active pets",
-    "no_active_pets_description": "Add a pet to start keeping track of it."
+    "no_active_pets_description": "Add a pet to start keeping track of it.",
+    "navigation_health": "Health",
+    "health_all_description": "The health of all your active pets, one kind of record at a time.",
+    "health_all_open": "Open records of {pet}",
+    "health_all_more": "Records not shown here: {count}",
+    "health_all_nothing_current": "Nothing current.",
+    "health_see_all": "See all health",
+    "health_meta_title": "Health | Adogtame Care"
 }

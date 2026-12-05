@@ -40,6 +40,8 @@ export const MEDICATION_KIND: RecordKind = {
         NOTES_FIELD,
     ],
     readOnlyFields: ['status', 'endedDate', 'discontinuationReason'],
+    isCurrent: (record: HealthRecord): boolean =>
+        record.status !== 'COMPLETED' && record.status !== 'DISCONTINUED',
     correctionFields: MEDICATION_CORRECTIONS,
     transitions: MEDICATION_TRANSITIONS,
     summarize,

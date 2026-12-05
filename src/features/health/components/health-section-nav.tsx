@@ -1,6 +1,10 @@
 import { Link } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
+import {
+    ACTIVE_SECTION_LINK_CLASSES,
+    SECTION_LINK_CLASSES,
+} from '@/shared/adogtame-care-ui/section-nav/section-nav.classes';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 import { HEALTH_KINDS } from '../definitions/health-kinds';
@@ -15,8 +19,8 @@ export function HealthSectionNav({ petId }: { petId: string }): ReactElement {
                         key={kind.id}
                         to="/pets/$petId/health/$kind"
                         params={{ petId, kind: kind.id }}
-                        className="bg-card rounded-full border px-4 py-1.5 text-sm font-medium"
-                        activeProps={{ className: 'border-primary! bg-secondary! text-primary' }}
+                        className={SECTION_LINK_CLASSES}
+                        activeProps={{ className: ACTIVE_SECTION_LINK_CLASSES }}
                     >
                         {kind.getTitle()}
                     </Link>

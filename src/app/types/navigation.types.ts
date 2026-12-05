@@ -6,7 +6,7 @@ export interface PetTab {
 }
 
 export interface PrivateLink {
-    to: '/dashboard' | '/pets' | '/care';
+    to: '/dashboard' | '/pets' | '/care' | '/health';
     label: string;
     icon: LucideIcon;
 }

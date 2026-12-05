@@ -51,3 +51,38 @@ test('care across pets marks routines and gathers the history', async ({
     await page.getByRole('link', { name: 'History', exact: true }).click();
     await expect(page.getByText('Walk Toby · Toby')).toBeVisible();
 });
+
+test('health across pets shows what matters of each one', async ({
+    page,
+    account,
+}): Promise<void> => {
+    const pet: Pet = await createPet(account, 'Toby');
+
+    await createPet(account, 'Luna');
+    await post(`/pets/${pet.id}/health/allergies`, account.token, {
+        allergen: 'Pollen',
+        category: 'ENVIRONMENTAL',
+        severity: 'MILD',
+    });
+
+    for (const day of ['01', '02', '03', '04']) {
+        await post(`/pets/${pet.id}/health/weight-records`, account.token, {
+            weightKg: `1${day}`,
+            measuredDate: `2026-01-${day}`,
+        });
+    }
+
+    await open(page, '/dashboard');
+    await goToSection(page, 'Health');
+    await expect(page.getByRole('region', { name: 'Upcoming vaccines' })).toBeVisible();
+
+    const toby: Locator = page.getByRole('region', { name: 'Toby' });
+
+    await page.getByRole('link', { name: 'Allergies', exact: true }).click();
+    await expect(toby.getByRole('heading', { name: 'Pollen' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Luna' })).toContainText('no records yet');
+    await page.getByRole('link', { name: 'Weight', exact: true }).click();
+    await expect(toby.getByRole('heading', { name: '104 kg' })).toBeVisible();
+    await expect(toby.getByRole('heading', { name: '101 kg' })).toHaveCount(0);
+    await expect(toby).toContainText('Records not shown here: 1');
+});

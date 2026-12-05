@@ -340,5 +340,12 @@
     "care_see_all": "Ver todos los cuidados",
     "care_meta_title": "Cuidados | Adogtame Care",
     "no_active_pets_title": "No hay mascotas activas",
-    "no_active_pets_description": "Agrega una mascota para empezar a darle seguimiento."
+    "no_active_pets_description": "Agrega una mascota para empezar a darle seguimiento.",
+    "navigation_health": "Salud",
+    "health_all_description": "La salud de todas tus mascotas activas, un tipo de registro a la vez.",
+    "health_all_open": "Abrir registros de {pet}",
+    "health_all_more": "Registros que no se muestran aquí: {count}",
+    "health_all_nothing_current": "Nada vigente.",
+    "health_see_all": "Ver toda la salud",
+    "health_meta_title": "Salud | Adogtame Care"
 }

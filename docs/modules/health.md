@@ -16,18 +16,24 @@ conditions and veterinary visits.
 - Records of an archived pet are read only.
 - The dashboard lists, under "Upcoming vaccines", the next doses of every active
   pet that are late or due within 30 days.
+- "Health", in the sidebar, shows one kind of record of every active pet, to read.
+  Each pet links to its own page, where records are added and changed. Vaccines is
+  the first tab and starts with the upcoming doses.
 
 ## Routes
 
-| Route                       | Notes               |
-| --------------------------- | ------------------- |
-| `/pets/$petId/health`       | Redirects to weight |
-| `/pets/$petId/health/$kind` | One kind of record  |
+| Route                       | Notes                 |
+| --------------------------- | --------------------- |
+| `/pets/$petId/health`       | Redirects to weight   |
+| `/pets/$petId/health/$kind` | One kind of record    |
+| `/health`                   | Redirects to vaccines |
+| `/health/$kind`             | One kind, every pet   |
 
 `$kind` is `weight`, `vaccinations`, `medications`, `allergies`, `conditions` or
 `visits`.
 
-`/dashboard` composes the upcoming vaccines block in `app`.
+`/dashboard` composes the upcoming vaccines block in `app`. The views across pets
+are composed by `app/loaders`.
 
 ## Backend endpoints
 
@@ -52,7 +58,7 @@ src/features/health/
 ├── api/         # Request builders, fetching and server functions
 ├── queries/     # The cached records of one pet and kind
 ├── hooks/       # useRecordForm
-└── components/  # One page, list, card and form for every kind, and upcoming vaccines
+└── components/  # One page, list, card and form for every kind, upcoming vaccines and the view across pets
 ```
 
 ## Decisions and limitations
@@ -67,6 +73,12 @@ src/features/health/
 - Weights are sent as decimal text, as the backend stores them; a decimal comma is
   accepted.
 - Only one form is open at a time.
+- Across pets, records that matter today are all listed: every allergy, the
+  medications in progress and the active conditions (`isCurrent` of a kind). Weight,
+  vaccines and visits show the latest three of each pet, and the page says how many
+  more there are.
+- One kind is shown at a time because the backend has no view across pets: each tab
+  asks once per pet.
 - Only the latest application of each vaccine says when the next dose is due, so
   recording a new one replaces the earlier date, even without a next date of its
   own. Vaccine names are free text: they match ignoring case and extra spaces, so

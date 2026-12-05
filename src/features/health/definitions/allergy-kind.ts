@@ -34,6 +34,7 @@ export const ALLERGY_KIND: RecordKind = {
         NOTES_FIELD,
     ],
     readOnlyFields: [],
+    isCurrent: (): boolean => true,
     transitions: [],
     summarize: (record: HealthRecord): RecordSummary => ({
         title: record.allergen ?? '',

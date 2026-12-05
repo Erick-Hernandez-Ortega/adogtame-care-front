@@ -64,5 +64,10 @@ export interface RecordKind {
     /** Offered when correcting a record they apply to, never when creating one. */
     correctionFields?: CorrectionField[];
     summarize: (record: HealthRecord, locale: string) => RecordSummary;
+    /**
+     * Whether a record matters today. Views across pets list all of those; kinds
+     * without it show their latest records.
+     */
+    isCurrent?: (record: HealthRecord) => boolean;
     transitions: RecordTransition[];
 }
