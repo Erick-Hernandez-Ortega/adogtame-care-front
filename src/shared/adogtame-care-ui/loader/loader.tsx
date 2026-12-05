@@ -3,6 +3,13 @@ import type { ReactElement } from 'react';
 
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
+/**
+ * Centered spinner for pending views, with a translated label for screen readers.
+ * It takes no props.
+ *
+ * @example
+ * <Loader />
+ */
 export function Loader(): ReactElement {
     return (
         <output className="flex h-full items-center justify-center pt-8">

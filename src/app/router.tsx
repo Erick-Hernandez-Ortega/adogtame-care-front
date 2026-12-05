@@ -1,7 +1,7 @@
 import { createRouter as createTanStackRouter } from '@tanstack/react-router';
 
 import { NotFound } from '@/app/layouts/not-found';
-import { Loader } from '@/shared/ui/loader';
+import { Loader } from '@/shared/adogtame-care-ui/loader/loader';
 
 import { routeTree } from './route-tree.gen';
 

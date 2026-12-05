@@ -5,5 +5,8 @@
     "navigation_home": "Home",
     "locale_switcher_label": "Language",
     "loading": "Loading",
-    "not_found": "Page not found"
+    "not_found": "Page not found",
+    "notifications": "Notifications",
+    "scroll_to_start": "Scroll to start",
+    "scroll_to_end": "Scroll to end"
 }

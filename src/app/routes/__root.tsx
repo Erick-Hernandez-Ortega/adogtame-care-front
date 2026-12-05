@@ -3,10 +3,10 @@ import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import type { ReactElement } from 'react';
 
 import { AppHeader } from '@/app/layouts/app-header';
+import { Toaster } from '@/shared/adogtame-care-ui/toaster/toaster';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 import { getLocale } from '@/shared/i18n/paraglide/runtime.js';
 import appStylesUrl from '@/shared/styles/globals.css?url';
-import { Toaster } from '@/shared/ui/sonner';
 
 export type RouterAppContext = Record<string, never>;
 
@@ -33,7 +33,7 @@ function RootDocument(): ReactElement {
                     <AppHeader />
                     <Outlet />
                 </div>
-                <Toaster richColors />
+                <Toaster />
                 <TanStackRouterDevtools position="bottom-left" />
                 <Scripts />
             </body>

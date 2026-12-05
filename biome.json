@@ -6,7 +6,14 @@
         "useIgnoreFile": true
     },
     "files": {
-        "includes": ["**", "!**/route-tree.gen.ts", "!src/env.ts", "!src/shared/i18n/paraglide"]
+        "includes": [
+            "**",
+            "!**/route-tree.gen.ts",
+            "!src/env.ts",
+            "!src/shared/i18n/paraglide",
+            "!src/shared/ui",
+            "!src/shared/lib/utils.ts"
+        ]
     },
     "formatter": {
         "enabled": true,
@@ -103,7 +110,17 @@
             }
         },
         {
-            "includes": ["src/shared/**"],
+            "includes": ["src/app/routes/**"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "useFilenamingConvention": "off"
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/app/**"],
             "linter": {
                 "rules": {
                     "style": {
@@ -112,8 +129,8 @@
                             "options": {
                                 "patterns": [
                                     {
-                                        "group": ["@/app/**", "@/features/**"],
-                                        "message": "shared must not depend on app or features."
+                                        "group": ["@/shared/ui/**"],
+                                        "message": "Use the wrappers in @/shared/adogtame-care-ui instead of shadcn primitives."
                                     }
                                 ]
                             }
@@ -134,6 +151,10 @@
                                     {
                                         "group": ["@/app/**"],
                                         "message": "features must not depend on app."
+                                    },
+                                    {
+                                        "group": ["@/shared/ui/**"],
+                                        "message": "Use the wrappers in @/shared/adogtame-care-ui instead of shadcn primitives."
                                     }
                                 ]
                             }
@@ -143,50 +164,82 @@
             }
         },
         {
-            "includes": ["src/shared/ui/**", "!src/shared/ui/loader.tsx"],
+            "includes": ["src/shared/**"],
             "linter": {
                 "rules": {
                     "style": {
-                        "noExcessiveLinesPerFile": "off",
-                        "useNamingConvention": "off",
-                        "useBlockStatements": "off",
-                        "noNestedTernary": "off",
-                        "useConsistentTypeDefinitions": "off"
-                    },
-                    "nursery": {
-                        "useExplicitType": "off"
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": ["@/app/**"],
+                                        "message": "shared must not depend on app or features."
+                                    },
+                                    {
+                                        "group": ["@/features/**"],
+                                        "message": "shared must not depend on app or features."
+                                    },
+                                    {
+                                        "group": ["@/shared/ui/**"],
+                                        "message": "Use the wrappers in @/shared/adogtame-care-ui instead of shadcn primitives."
+                                    }
+                                ]
+                            }
+                        }
                     }
                 }
             }
         },
         {
-            "includes": ["src/shared/lib/utils.ts"],
-            "linter": {
-                "rules": {
-                    "performance": {
-                        "noBarrelFile": "off"
-                    }
-                }
-            }
-        },
-        {
-            "includes": ["src/shared/ui/input-group.tsx", "src/shared/ui/label.tsx"],
-            "linter": {
-                "rules": {
-                    "a11y": {
-                        "useSemanticElements": "off",
-                        "useKeyWithClickEvents": "off",
-                        "noLabelWithoutControl": "off"
-                    }
-                }
-            }
-        },
-        {
-            "includes": ["src/app/routes/**"],
+            "includes": ["src/shared/adogtame-care-ui/**"],
             "linter": {
                 "rules": {
                     "style": {
-                        "useFilenamingConvention": "off"
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": ["@/app/**"],
+                                        "message": "shared must not depend on app or features."
+                                    },
+                                    {
+                                        "group": ["@/features/**"],
+                                        "message": "shared must not depend on app or features."
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/shared/adogtame-care-ui/**"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "useNamingConvention": {
+                            "level": "error",
+                            "options": {
+                                "strictCase": false,
+                                "conventions": [
+                                    {
+                                        "selector": {
+                                            "kind": "objectLiteralProperty"
+                                        },
+                                        "formats": ["camelCase", "PascalCase"]
+                                    },
+                                    {
+                                        "selector": {
+                                            "kind": "typeProperty"
+                                        },
+                                        "formats": ["camelCase", "PascalCase"]
+                                    }
+                                ]
+                            }
+                        }
                     }
                 }
             }

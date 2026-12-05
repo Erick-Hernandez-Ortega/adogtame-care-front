@@ -1,8 +1,7 @@
 import type { ReactElement } from 'react';
-
+import { Button } from '@/shared/adogtame-care-ui/button/button';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 import { getLocale, type Locale, locales, setLocale } from '@/shared/i18n/paraglide/runtime.js';
-import { Button } from '@/shared/ui/button';
 
 // Each language is shown in its own name, so these are not translated.
 const LOCALE_NAMES: Record<Locale, string> = {
