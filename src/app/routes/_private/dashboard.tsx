@@ -4,8 +4,8 @@ import type { ReactElement } from 'react';
 import { ensureLoaded } from '@/app/guards/ensure-loaded';
 import { DashboardPage } from '@/app/layouts/dashboard-page';
 import { listPets } from '@/features/pet-management/api/list-pets';
-import type { PetSummary } from '@/features/pet-management/model/pet-summary';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { PetSummary } from '@/features/pet-management/contracts/pet.contract';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 export const Route = createFileRoute('/_private/dashboard')({

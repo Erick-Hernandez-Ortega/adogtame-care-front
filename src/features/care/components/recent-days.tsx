@@ -5,7 +5,7 @@ import { m } from '@/shared/i18n/paraglide/messages.js';
 import { getLocale } from '@/shared/i18n/paraglide/runtime.js';
 import { cn } from '@/shared/lib/utils';
 
-import type { CareDay } from '../model/care-summary';
+import type { CareDay } from '../contracts/care-summary.contract';
 
 function describeDay(day: CareDay): string {
     return m.care_day_progress({

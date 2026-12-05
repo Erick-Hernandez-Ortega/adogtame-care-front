@@ -4,9 +4,9 @@ import { ChoiceGroup } from '@/shared/adogtame-care-ui/choice-group/choice-group
 import { TextField } from '@/shared/adogtame-care-ui/text-field/text-field';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import type { RoutineFrequency } from '../model/care-routine';
-import { getWeekdayOptions } from '../model/get-care-labels';
-import type { RoutineErrors } from '../model/parse-routine-form';
+import type { RoutineFrequency } from '../contracts/care-routine.contract';
+import { getWeekdayOptions } from '../messages/get-care-labels';
+import type { RoutineErrors } from '../types/care-form.types';
 
 interface RoutineFrequencyFieldsProps {
     frequency: RoutineFrequency | undefined;

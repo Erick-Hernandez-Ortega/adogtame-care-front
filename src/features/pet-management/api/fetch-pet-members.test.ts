@@ -1,9 +1,9 @@
 import { describe, expect, it, type Mock, vi } from 'vitest';
 
 import { createApiClient } from '@/shared/api/api-client';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import type { PetMember } from '../model/pet-member';
+import type { PetMember } from '../types/pet-member.types';
 import { fetchPetMembers } from './fetch-pet-members';
 
 describe('fetchPetMembers', (): void => {

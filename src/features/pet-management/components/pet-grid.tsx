@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 
-import type { PetSummary } from '../model/pet-summary';
+import type { PetSummary } from '../contracts/pet.contract';
 import { PetCard } from './pet-card';
 
 export function PetGrid({ pets }: { pets: PetSummary[] }): ReactElement {

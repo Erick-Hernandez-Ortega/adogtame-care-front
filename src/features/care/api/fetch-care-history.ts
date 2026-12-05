@@ -1,17 +1,17 @@
-import type { ApiClient } from '@/shared/api/api-client';
-import { type ApiResult, toApiResult } from '@/shared/api/api-result';
+import { toApiResult } from '@/shared/api/api-result';
 import { fetchAllPages } from '@/shared/api/fetch-all-pages';
+import type { ApiClient } from '@/shared/api/types/api-client.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { shiftCivilDate } from '@/shared/date/shift-civil-date';
 
-import {
-    type CareActivity,
-    type CareHistoryEntry,
-    careActivitySchema,
-} from '../model/care-activity';
-import { type CareRoutine, careRoutineSchema } from '../model/care-routine';
-import { buildCarePath } from './fetch-care-overview';
-
-export const HISTORY_DAYS: number = 30;
+import { HISTORY_DAYS } from '../constants/care.constants';
+import type { CareActivity } from '../contracts/care-activity.contract';
+import type { CareRoutine } from '../contracts/care-routine.contract';
+import { toHistoryEntry } from '../mappers/to-history-entry';
+import { careActivitySchema } from '../schemas/care-activity.schema';
+import { careRoutineSchema } from '../schemas/care-routine.schema';
+import type { CareHistoryEntry } from '../types/care-view.types';
+import { buildCarePath } from './build-care-path';
 
 /** Activities of the latest days, newest first, with the title of their routine. */
 export function fetchCareHistory(
@@ -27,12 +27,7 @@ export function fetchCareHistory(
         ]);
 
         return activities.map(
-            (activity: CareActivity): CareHistoryEntry => ({
-                ...activity,
-                routineTitle:
-                    routines.find((routine): boolean => routine.id === activity.routineId)?.title ??
-                    '',
-            }),
+            (activity: CareActivity): CareHistoryEntry => toHistoryEntry(activity, routines),
         );
     });
 }

@@ -1,9 +1,10 @@
 import { createServerFn } from '@tanstack/react-start';
 
-import { type ApiResult, toApiResult } from '@/shared/api/api-result';
+import { toApiResult } from '@/shared/api/api-result';
 import { createServerApiClient } from '@/shared/api/create-server-api-client.server';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import { activityLogSchema } from './care-input';
+import { activityLogSchema } from '../schemas/care-input.schema';
 import { buildActivityRequest } from './care-requests';
 
 export const logCareActivity = createServerFn({ method: 'POST' })

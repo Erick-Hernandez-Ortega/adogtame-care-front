@@ -4,10 +4,10 @@ import { Button } from '@/shared/adogtame-care-ui/button/button';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 import { cn } from '@/shared/lib/utils';
 
-import { describeProgress } from '../model/describe-progress';
-import { describeFrequency, getTypeOptions } from '../model/get-care-labels';
-import type { OpenCareForm } from '../model/open-care-form';
-import { isPending, type RoutineProgress } from '../model/routine-progress';
+import { describeProgress } from '../messages/describe-progress';
+import { describeFrequency, getTypeOptions } from '../messages/get-care-labels';
+import type { OpenCareForm, RoutineProgress } from '../types/care-view.types';
+import { isPending } from '../utils/is-pending';
 import { RecentDays } from './recent-days';
 
 interface RoutineDetailsProps {

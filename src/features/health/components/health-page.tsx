@@ -1,11 +1,11 @@
 import type { ReactElement } from 'react';
 
 import { LoadError } from '@/shared/adogtame-care-ui/load-error/load-error';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import type { RecordTarget } from '../api/health-requests';
-import { HEALTH_KINDS } from '../model/health-kinds';
-import type { HealthRecord } from '../model/health-record';
+import type { RecordTarget } from '../contracts/health-inputs.contract';
+import type { HealthRecord } from '../contracts/health-record.contract';
+import { HEALTH_KINDS } from '../definitions/health-kinds';
 import { HealthRecords } from './health-records';
 import { HealthSectionNav } from './health-section-nav';
 

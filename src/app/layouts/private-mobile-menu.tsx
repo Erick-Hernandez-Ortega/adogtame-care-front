@@ -2,8 +2,10 @@ import { Link } from '@tanstack/react-router';
 import { Menu } from 'lucide-react';
 import type { ReactElement } from 'react';
 
-import { getPrivateNavigationLinks, type PrivateLink } from '@/app/layouts/private-navigation';
-import { type LogOut, useLogOut } from '@/features/identity/hooks/use-log-out';
+import { getPrivateNavigationLinks } from '@/app/layouts/private-navigation';
+import type { PrivateLink } from '@/app/types/navigation.types';
+import { useLogOut } from '@/features/identity/hooks/use-log-out';
+import type { LogOut } from '@/features/identity/types/log-out.types';
 import { buttonVariants } from '@/shared/adogtame-care-ui/button/button-variants';
 import { DropdownMenu } from '@/shared/adogtame-care-ui/dropdown-menu/dropdown-menu';
 import { m } from '@/shared/i18n/paraglide/messages.js';

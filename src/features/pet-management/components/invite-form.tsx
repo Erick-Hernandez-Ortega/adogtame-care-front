@@ -3,13 +3,14 @@ import { type FormEvent, type ReactElement, useState } from 'react';
 import { Button } from '@/shared/adogtame-care-ui/button/button';
 import { FormError } from '@/shared/adogtame-care-ui/form-error/form-error';
 import { TextField } from '@/shared/adogtame-care-ui/text-field/text-field';
-import type { ApiResult } from '@/shared/api/api-result';
-import { type ApiAction, useApiAction } from '@/shared/api/use-api-action';
+import type { ApiAction } from '@/shared/api/types/api-action.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
+import { useApiAction } from '@/shared/api/use-api-action';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 import { inviteCollaborator } from '../api/invite-collaborator';
-import { getInvitationErrorMessage } from '../model/get-invitation-error-message';
-import type { CreatedInvitation } from '../model/invitation';
+import type { CreatedInvitation } from '../contracts/invitation.contract';
+import { getInvitationErrorMessage } from '../messages/get-invitation-error-message';
 
 interface InviteFormProps {
     petId: string;

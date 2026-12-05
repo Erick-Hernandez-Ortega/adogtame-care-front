@@ -1,9 +1,9 @@
 import { createServerFn } from '@tanstack/react-start';
 
-import type { ApiResult } from '@/shared/api/api-result';
 import { createServerApiClient } from '@/shared/api/create-server-api-client.server';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import { recordChangeSchema } from './health-input';
+import { recordChangeSchema } from '../schemas/health-input.schema';
 import { buildChangeRequest } from './health-requests';
 import { sendHealthRequest } from './send-health-request';
 

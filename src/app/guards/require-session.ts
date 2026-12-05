@@ -1,7 +1,9 @@
 import { redirect } from '@tanstack/react-router';
 
-import { getSession, type Session } from '@/features/identity/api/get-session';
-import { type AccessSearch, toAccessSearch } from '@/features/identity/model/to-return-path';
+import { getSession } from '@/features/identity/api/get-session';
+import { toAccessSearch } from '@/features/identity/mappers/to-return-path';
+import type { AccessSearch } from '@/features/identity/types/access-search.types';
+import type { Session } from '@/features/identity/types/auth-result.types';
 
 interface GuardedLocation {
     location: { pathname: string };

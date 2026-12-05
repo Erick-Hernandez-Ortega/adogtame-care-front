@@ -2,11 +2,7 @@ import type { ReactElement } from 'react';
 
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-export interface Detail {
-    label: string;
-    /** Empty values are shown as not provided. */
-    value: string | null | undefined;
-}
+import type { Detail } from './detail.types';
 
 /** Props of `DetailList`. */
 export interface DetailListProps {

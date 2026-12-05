@@ -4,21 +4,11 @@ import { Card } from '@/shared/adogtame-care-ui/card/card';
 import { DetailList } from '@/shared/adogtame-care-ui/detail-list/detail-list';
 import { getLocale } from '@/shared/i18n/paraglide/runtime.js';
 
-import type { RecordTarget } from '../api/health-requests';
-import type { ActiveForm } from '../model/active-form';
-import { HEALTH_KINDS } from '../model/health-kinds';
-import type { HealthRecord } from '../model/health-record';
-import type { RecordSummary } from '../model/record-kind';
+import { HEALTH_KINDS } from '../definitions/health-kinds';
+import type { RecordCardProps } from '../types/record-card.types';
+import type { RecordSummary } from '../types/record-kind.types';
 import { RecordActions } from './record-actions';
 import { RecordCardForm } from './record-card-form';
-
-export interface RecordCardProps {
-    target: RecordTarget;
-    record: HealthRecord;
-    isReadOnly: boolean;
-    activeForm: ActiveForm;
-    onOpen: (form: ActiveForm) => void;
-}
 
 export function RecordCard(props: RecordCardProps): ReactElement {
     const { target, record, activeForm, onOpen }: RecordCardProps = props;

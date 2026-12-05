@@ -5,7 +5,8 @@ import type { ReactElement } from 'react';
 import { buttonVariants } from '@/shared/adogtame-care-ui/button/button-variants';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import { canManagePet, type PetDetail } from '../model/pet-detail';
+import type { PetDetail } from '../contracts/pet.contract';
+import { canManagePet } from '../utils/can-manage-pet';
 import { PetArchiveAction } from './pet-archive-action';
 import { PetProfile } from './pet-profile';
 

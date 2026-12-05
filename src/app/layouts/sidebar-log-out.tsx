@@ -1,7 +1,8 @@
 import { LogOut as LogOutIcon } from 'lucide-react';
 import type { ReactElement } from 'react';
 
-import { type LogOut, useLogOut } from '@/features/identity/hooks/use-log-out';
+import { useLogOut } from '@/features/identity/hooks/use-log-out';
+import type { LogOut } from '@/features/identity/types/log-out.types';
 import { Button } from '@/shared/adogtame-care-ui/button/button';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 

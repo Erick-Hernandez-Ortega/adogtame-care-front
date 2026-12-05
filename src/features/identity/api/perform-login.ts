@@ -1,35 +1,13 @@
-import { z } from 'zod';
-
-import type { ApiClient } from '@/shared/api/api-client';
 import { ApiError } from '@/shared/api/api-error';
 
-import type { Credentials } from '../model/credentials';
-
-export interface LoginSuccess {
-    isSuccessful: true;
-}
-
-export interface LoginFailure {
-    isSuccessful: false;
-    errorCode: string;
-}
-
-export type LoginResult = LoginSuccess | LoginFailure;
-
-export interface PerformLoginInput {
-    client: ApiClient;
-    credentials: Credentials;
-    startSession: (accessToken: string) => void;
-}
-
-const loginResponseSchema: z.ZodType<{ accessToken: string }> = z.object({
-    accessToken: z.string().min(1),
-});
+import type { LoginResponse } from '../contracts/auth-response.contract';
+import { loginResponseSchema } from '../schemas/auth-response.schema';
+import type { LoginResult, PerformLoginInput } from '../types/auth-result.types';
 
 /** Exchanges credentials for a session. Backend failures are returned as data. */
 export async function performLogin(input: PerformLoginInput): Promise<LoginResult> {
     try {
-        const { accessToken }: { accessToken: string } = await input.client.request({
+        const { accessToken }: LoginResponse = await input.client.request({
             path: '/auth/login',
             method: 'POST',
             body: input.credentials,

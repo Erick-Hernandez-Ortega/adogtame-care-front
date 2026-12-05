@@ -1,8 +1,12 @@
-import type { ApiClient } from '@/shared/api/api-client';
-import { type ApiResult, toApiResult } from '@/shared/api/api-result';
+import { toApiResult } from '@/shared/api/api-result';
 import { fetchAllPages } from '@/shared/api/fetch-all-pages';
+import type { ApiClient } from '@/shared/api/types/api-client.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import { type PetMember, type PetMemberRecord, petMemberRecordSchema } from '../model/pet-member';
+import type { PetMemberRecord } from '../contracts/pet-member.contract';
+import { toPetMember } from '../mappers/to-pet-member';
+import { petMemberRecordSchema } from '../schemas/pet-member.schema';
+import type { PetMember } from '../types/pet-member.types';
 
 export function fetchPetMembers(
     client: ApiClient,
@@ -17,10 +21,7 @@ export function fetchPetMembers(
         );
 
         return records.map(
-            ({ accountId, ...member }: PetMemberRecord): PetMember => ({
-                ...member,
-                isCurrentAccount: accountId === currentAccountId,
-            }),
+            (record: PetMemberRecord): PetMember => toPetMember(record, currentAccountId),
         );
     });
 }

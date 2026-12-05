@@ -1,9 +1,5 @@
+import type { NavigationLink } from '@/app/types/navigation.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
-
-export interface NavigationLink {
-    href: string;
-    label: string;
-}
 
 export function getPublicNavigationLinks(): NavigationLink[] {
     return [

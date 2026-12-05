@@ -1,7 +1,8 @@
 import { describe, expect, it, type Mock, vi } from 'vitest';
 import { z } from 'zod';
 
-import { type ApiClient, type ApiClientOptions, createApiClient } from './api-client';
+import { createApiClient } from './api-client';
+import type { ApiClient, ApiClientOptions } from './types/api-client.types';
 
 const petSchema: z.ZodType<{ name: string }> = z.object({ name: z.string() });
 

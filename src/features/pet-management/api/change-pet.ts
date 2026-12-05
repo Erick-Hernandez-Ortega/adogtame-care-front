@@ -1,12 +1,10 @@
 import { z } from 'zod';
 
-import type { ApiClient, HttpMethod } from '@/shared/api/api-client';
-import { type ApiResult, toApiResult } from '@/shared/api/api-result';
+import { toApiResult } from '@/shared/api/api-result';
+import type { ApiClient } from '@/shared/api/types/api-client.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-export interface PetChange {
-    path: string;
-    method: HttpMethod;
-}
+import type { PetChange } from '../types/pet-change.types';
 
 /** Runs an operation the backend answers without content. */
 export function changePet(client: ApiClient, change: PetChange): Promise<ApiResult<null>> {

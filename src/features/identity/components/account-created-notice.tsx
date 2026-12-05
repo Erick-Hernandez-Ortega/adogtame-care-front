@@ -4,7 +4,7 @@ import type { ReactElement } from 'react';
 import { buttonVariants } from '@/shared/adogtame-care-ui/button/button-variants';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import { toAccessSearch } from '../model/to-return-path';
+import { toAccessSearch } from '../mappers/to-return-path';
 
 export function AccountCreatedNotice({
     returnPath,

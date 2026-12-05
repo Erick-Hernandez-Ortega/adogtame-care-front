@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type Locale, overwriteGetLocale } from '@/shared/i18n/paraglide/runtime.js';
 
-import type { RegistrationResult } from '../api/perform-registration';
+import type { RegistrationResult } from '../types/auth-result.types';
 import { RegistrationForm } from './registration-form';
 
 const mocks = vi.hoisted(() => ({

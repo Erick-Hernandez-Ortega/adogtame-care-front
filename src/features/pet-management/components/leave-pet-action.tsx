@@ -4,13 +4,14 @@ import { toast } from 'sonner';
 
 import { ConfirmButton } from '@/shared/adogtame-care-ui/confirm-button/confirm-button';
 import { FormError } from '@/shared/adogtame-care-ui/form-error/form-error';
-import type { ApiResult } from '@/shared/api/api-result';
-import { type ApiAction, useApiAction } from '@/shared/api/use-api-action';
+import type { ApiAction } from '@/shared/api/types/api-action.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
+import { useApiAction } from '@/shared/api/use-api-action';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 import { leavePet } from '../api/leave-pet';
-import { getMembershipErrorMessage } from '../model/get-membership-error-message';
-import type { PetSummary } from '../model/pet-summary';
+import type { PetSummary } from '../contracts/pet.contract';
+import { getMembershipErrorMessage } from '../messages/get-membership-error-message';
 
 export function LeavePetAction({ pet }: { pet: PetSummary }): ReactElement {
     const router: ReturnType<typeof useRouter> = useRouter();

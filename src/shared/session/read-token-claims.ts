@@ -1,14 +1,5 @@
-import { z } from 'zod';
-
-export interface TokenClaims {
-    exp: number;
-    sub?: string | undefined;
-}
-
-const claimsSchema: z.ZodType<TokenClaims> = z.object({
-    exp: z.number().int().positive(),
-    sub: z.string().min(1).optional(),
-});
+import type { TokenClaims } from './contracts/token-claims.contract';
+import { tokenClaimsSchema } from './schemas/token-claims.schema';
 
 /**
  * Reads a JWT without verifying it. Only for presentation and cookie sizing: the
@@ -24,7 +15,7 @@ export function readTokenClaims(token: string): TokenClaims | null {
     try {
         const json: string = atob(payload.replaceAll('-', '+').replaceAll('_', '/'));
 
-        return claimsSchema.parse(JSON.parse(json));
+        return tokenClaimsSchema.parse(JSON.parse(json));
     } catch {
         return null;
     }

@@ -4,13 +4,10 @@ import { Button } from '@/shared/adogtame-care-ui/button/button';
 import { FormError } from '@/shared/adogtame-care-ui/form-error/form-error';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import {
-    type RecordFormOptions,
-    type RecordFormState,
-    useRecordForm,
-} from '../hooks/use-record-form';
-import type { HealthRecord } from '../model/health-record';
-import type { RecordField } from '../model/record-field';
+import type { HealthRecord } from '../contracts/health-record.contract';
+import { useRecordForm } from '../hooks/use-record-form';
+import type { RecordFormOptions, RecordFormState } from '../types/record-form.types';
+import type { RecordField } from '../types/record-kind.types';
 import { RecordFieldControl } from './record-field-control';
 
 interface RecordFormProps extends RecordFormOptions {

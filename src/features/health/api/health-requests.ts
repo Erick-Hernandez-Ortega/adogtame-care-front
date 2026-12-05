@@ -1,28 +1,11 @@
 import { z } from 'zod';
 
-import type { ApiRequest } from '@/shared/api/api-client';
+import type { ApiRequest } from '@/shared/api/types/api-client.types';
 
-import { HEALTH_KINDS } from '../model/health-kinds';
-import type { RecordValues } from '../model/parse-record-form';
-import type { RecordField } from '../model/record-field';
-import type { HealthKindId, RecordTransition, RecordTransitionId } from '../model/record-kind';
-
-export interface RecordTarget {
-    petId: string;
-    kind: HealthKindId;
-}
-
-export interface RecordSave extends RecordTarget {
-    /** Absent for a new record. */
-    recordId?: string | undefined;
-    values: RecordValues;
-}
-
-export interface RecordChange extends RecordTarget {
-    recordId: string;
-    action: RecordTransitionId | 'delete';
-    values: RecordValues;
-}
+import type { RecordChange, RecordSave, RecordTarget } from '../contracts/health-inputs.contract';
+import type { RecordValues } from '../contracts/health-record.contract';
+import { HEALTH_KINDS } from '../definitions/health-kinds';
+import type { RecordField, RecordTransition } from '../types/record-kind.types';
 
 export function buildCollectionPath({ petId, kind }: RecordTarget): string {
     return `/pets/${encodeURIComponent(petId)}/health/${HEALTH_KINDS[kind].resource}`;

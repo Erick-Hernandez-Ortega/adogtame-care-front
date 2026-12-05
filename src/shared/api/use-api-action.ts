@@ -1,21 +1,10 @@
 import { useHydrated, useRouter } from '@tanstack/react-router';
 import { useState } from 'react';
 
-import { CLIENT_ERROR_CODES } from './api-error';
-import type { ApiResult } from './api-result';
+import { CLIENT_ERROR_CODES } from './constants/api-error.constants';
 import { getErrorMessage } from './get-error-message';
-
-export interface ApiAction {
-    isPending: boolean;
-    /** False until hydrated, so the browser never acts on its own. */
-    isReady: boolean;
-    errorMessage: string | null;
-    /** After `onSuccess`, which may navigate, the page shown is loaded again. */
-    run: <Data>(
-        operation: () => Promise<ApiResult<Data>>,
-        onSuccess?: (data: Data) => unknown,
-    ) => Promise<void>;
-}
+import type { ApiAction } from './types/api-action.types';
+import type { ApiResult } from './types/api-result.types';
 
 /** State of a change sent to the backend through a server function. */
 export function useApiAction(translate: (code: string) => string = getErrorMessage): ApiAction {

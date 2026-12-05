@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
-import type { ApiRequest } from '@/shared/api/api-client';
+import type { ApiRequest } from '@/shared/api/types/api-client.types';
 
-import type { ActivityLog, RoutineSave } from './care-input';
-import { buildCarePath } from './fetch-care-overview';
+import type { ActivityLog, RoutineSave } from '../contracts/care-inputs.contract';
+import { buildCarePath } from './build-care-path';
 
 export function buildRoutineRequest(save: RoutineSave): ApiRequest<unknown> {
     const routines: string = buildCarePath(save.petId, 'routines');

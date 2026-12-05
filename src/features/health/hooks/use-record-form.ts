@@ -1,29 +1,19 @@
 import { type FormEvent, useState } from 'react';
 
-import type { ApiResult } from '@/shared/api/api-result';
-import { type ApiAction, useApiAction } from '@/shared/api/use-api-action';
+import type { ApiAction } from '@/shared/api/types/api-action.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
+import { useApiAction } from '@/shared/api/use-api-action';
 import { getCurrentUtcDate } from '@/shared/date/get-current-utc-date';
 import { focusFirstInvalidField, readFormValues } from '@/shared/form/form-elements';
 
-import { getHealthErrorMessage } from '../model/get-health-error-message';
-import type { RecordValues } from '../model/parse-record-form';
-import {
-    type ParsedRecordForm,
-    parseRecordForm,
-    type RecordErrors,
-} from '../model/parse-record-form';
-import type { RecordField } from '../model/record-field';
-
-export interface RecordFormOptions {
-    fields: RecordField[];
-    send: (values: RecordValues) => Promise<ApiResult<null>>;
-    onDone: () => void;
-}
-
-export interface RecordFormState extends Omit<ApiAction, 'run'> {
-    fieldErrors: RecordErrors;
-    handleSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>;
-}
+import { parseRecordForm } from '../mappers/parse-record-form';
+import { getHealthErrorMessage } from '../messages/get-health-error-message';
+import type {
+    ParsedRecordForm,
+    RecordErrors,
+    RecordFormOptions,
+    RecordFormState,
+} from '../types/record-form.types';
 
 export function useRecordForm({ fields, send, onDone }: RecordFormOptions): RecordFormState {
     const { run, ...action }: ApiAction = useApiAction(getHealthErrorMessage);

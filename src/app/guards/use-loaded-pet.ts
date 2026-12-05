@@ -1,7 +1,7 @@
 import { getRouteApi } from '@tanstack/react-router';
 
-import type { PetDetail } from '@/features/pet-management/model/pet-detail';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { PetDetail } from '@/features/pet-management/contracts/pet.contract';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
 const petRoute = getRouteApi('/_private/pets/$petId');
 

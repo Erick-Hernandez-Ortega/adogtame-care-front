@@ -2,8 +2,7 @@ import type { ReactElement } from 'react';
 
 import { Card } from '@/shared/adogtame-care-ui/card/card';
 
-import type { OpenCareForm } from '../model/open-care-form';
-import type { RoutineProgress } from '../model/routine-progress';
+import type { OpenCareForm, RoutineProgress } from '../types/care-view.types';
 import { ActivityForm } from './activity-form';
 import { RoutineDetails } from './routine-details';
 import { RoutineForm } from './routine-form';

@@ -1,13 +1,13 @@
 import type { ReactElement } from 'react';
 
-import type { ApiResult } from '@/shared/api/api-result';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 import { changeHealthRecord } from '../api/change-health-record';
 import { saveHealthRecord } from '../api/save-health-record';
-import { HEALTH_KINDS } from '../model/health-kinds';
-import type { RecordValues } from '../model/parse-record-form';
-import type { RecordCardProps } from './record-card';
+import type { RecordValues } from '../contracts/health-record.contract';
+import { HEALTH_KINDS } from '../definitions/health-kinds';
+import type { RecordCardProps } from '../types/record-card.types';
 import { RecordForm } from './record-form';
 
 /** Correction of a record, or the data a change of state asks for. */

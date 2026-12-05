@@ -3,14 +3,14 @@ import type { ReactElement } from 'react';
 
 import { Button } from '@/shared/adogtame-care-ui/button/button';
 import { Card } from '@/shared/adogtame-care-ui/card/card';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import type { RecordTarget } from '../api/health-requests';
 import { saveHealthRecord } from '../api/save-health-record';
-import type { ActiveForm } from '../model/active-form';
-import { HEALTH_KINDS } from '../model/health-kinds';
-import type { RecordValues } from '../model/parse-record-form';
+import type { RecordTarget } from '../contracts/health-inputs.contract';
+import type { RecordValues } from '../contracts/health-record.contract';
+import { HEALTH_KINDS } from '../definitions/health-kinds';
+import type { ActiveForm } from '../types/record-form.types';
 import { RecordForm } from './record-form';
 
 interface NewRecordProps {

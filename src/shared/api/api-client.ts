@@ -1,33 +1,11 @@
 import type { z } from 'zod';
 
-import { ApiError, CLIENT_ERROR_CODES } from './api-error';
+import { ApiError } from './api-error';
+import { CLIENT_ERROR_CODES } from './constants/api-error.constants';
 import { readApiError } from './read-api-error';
+import type { ApiClient, ApiClientOptions, ApiRequest } from './types/api-client.types';
 
 const REQUEST_TIMEOUT_MILLISECONDS: number = 10_000;
-
-export type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
-
-export interface ApiRequest<Output> {
-    /** Path starting with `/`. Encode dynamic segments with `encodeURIComponent`. */
-    path: string;
-    /** Expected shape of the response. Use `z.undefined()` for empty responses. */
-    schema: z.ZodType<Output>;
-    method?: HttpMethod;
-    query?: Record<string, string | number | undefined>;
-    body?: unknown;
-}
-
-export interface ApiClientOptions {
-    baseUrl: string;
-    getAccessToken?: () => string | undefined;
-    /** Called when the backend rejects the access token that was sent. */
-    onUnauthenticated?: () => void;
-    fetchRequest?: typeof fetch;
-}
-
-export interface ApiClient {
-    request<Output>(request: ApiRequest<Output>): Promise<Output>;
-}
 
 function buildUrl(baseUrl: string, request: ApiRequest<unknown>): string {
     const url: URL = new URL(`${baseUrl.replace(/\/+$/, '')}${request.path}`);

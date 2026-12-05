@@ -4,11 +4,12 @@ import { Label } from '@/shared/adogtame-care-ui/label/label';
 import { TextField } from '@/shared/adogtame-care-ui/text-field/text-field';
 import { Textarea } from '@/shared/adogtame-care-ui/textarea/textarea';
 import { m } from '@/shared/i18n/paraglide/messages.js';
-import type { PetFormValues } from '../model/parse-pet-form';
+
 import {
     DISTINCTIVE_MARKS_MAXIMUM_LENGTH,
     PET_TEXT_MAXIMUM_LENGTH,
-} from '../model/pet-registration';
+} from '../constants/pet.constants';
+import type { PetFormValues } from '../types/pet-form.types';
 
 function optionalLabel(label: string): string {
     return m.optional_field({ label });

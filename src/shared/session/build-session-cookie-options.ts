@@ -1,12 +1,4 @@
-export const SESSION_COOKIE_NAME: string = 'adogtame_session';
-
-export interface SessionCookieOptions {
-    httpOnly: boolean;
-    secure: boolean;
-    sameSite: 'lax';
-    path: string;
-    expires: Date;
-}
+import type { SessionCookieOptions } from './types/session-cookie.types';
 
 export function buildSessionCookieOptions(
     expiresAt: Date,

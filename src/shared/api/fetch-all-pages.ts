@@ -1,11 +1,8 @@
-import { z } from 'zod';
+import type { z } from 'zod';
 
-import type { ApiClient } from './api-client';
-
-interface Page<Item> {
-    items: Item[];
-    nextCursor: string | null;
-}
+import type { Page } from './contracts/page.contract';
+import { buildPageSchema } from './schemas/page.schema';
+import type { ApiClient } from './types/api-client.types';
 
 const PAGE_SIZE: number = 100;
 
@@ -19,10 +16,7 @@ export async function fetchAllPages<Item>(
     itemSchema: z.ZodType<Item>,
     filters: Record<string, string> = {},
 ): Promise<Item[]> {
-    const schema: z.ZodType<Page<Item>> = z.object({
-        items: z.array(itemSchema),
-        nextCursor: z.string().nullable(),
-    }) as z.ZodType<Page<Item>>;
+    const schema: z.ZodType<Page<Item>> = buildPageSchema(itemSchema);
     const items: Item[] = [];
     let cursor: string | null = null;
 

@@ -1,12 +1,7 @@
-import { House, type LucideIcon } from 'lucide-react';
+import { House } from 'lucide-react';
 
+import type { PrivateLink } from '@/app/types/navigation.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
-
-export interface PrivateLink {
-    to: '/dashboard';
-    label: string;
-    icon: LucideIcon;
-}
 
 /** Only sections that exist. Add each one when its pages are built. */
 export function getPrivateNavigationLinks(): PrivateLink[] {

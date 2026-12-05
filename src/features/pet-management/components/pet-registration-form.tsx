@@ -3,12 +3,12 @@ import type { ReactElement } from 'react';
 import { toast } from 'sonner';
 
 import { buttonVariants } from '@/shared/adogtame-care-ui/button/button-variants';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import type { SavedPet } from '../api/create-pet';
 import { registerPet } from '../api/register-pet';
-import type { PetRegistration } from '../model/pet-registration';
+import type { SavedPet } from '../contracts/pet.contract';
+import type { PetRegistration } from '../contracts/pet-requests.contract';
 import { PetForm } from './pet-form';
 
 export function PetRegistrationForm(): ReactElement {

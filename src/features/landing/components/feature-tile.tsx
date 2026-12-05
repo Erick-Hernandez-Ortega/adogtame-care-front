@@ -4,14 +4,7 @@ import type { ReactElement } from 'react';
 import { Card } from '@/shared/adogtame-care-ui/card/card';
 import { cn } from '@/shared/lib/utils';
 
-export type FeatureTone = 'brand' | 'highlight' | 'success' | 'info';
-
-export interface Feature {
-    icon: LucideIcon;
-    tone: FeatureTone;
-    title: string;
-    description: string;
-}
+import type { Feature, FeatureTone } from '../types/feature.types';
 
 interface FeatureTileProps {
     feature: Feature;

@@ -1,9 +1,11 @@
 import { deleteCookie, getCookie, setCookie } from '@tanstack/react-start/server';
 
 import { ENV } from '@/env';
-import { ApiError, CLIENT_ERROR_CODES } from '@/shared/api/api-error';
+import { ApiError } from '@/shared/api/api-error';
+import { CLIENT_ERROR_CODES } from '@/shared/api/constants/api-error.constants';
 
-import { buildSessionCookieOptions, SESSION_COOKIE_NAME } from './build-session-cookie-options';
+import { buildSessionCookieOptions } from './build-session-cookie-options';
+import { SESSION_COOKIE_NAME } from './constants/session.constants';
 import { readTokenClaims } from './read-token-claims';
 import { readTokenExpiry } from './read-token-expiry';
 

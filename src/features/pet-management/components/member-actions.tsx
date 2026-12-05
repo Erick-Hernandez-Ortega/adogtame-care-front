@@ -2,13 +2,14 @@ import type { ReactElement } from 'react';
 
 import { ConfirmButton } from '@/shared/adogtame-care-ui/confirm-button/confirm-button';
 import { FormError } from '@/shared/adogtame-care-ui/form-error/form-error';
-import type { ApiResult } from '@/shared/api/api-result';
-import { type ApiAction, useApiAction } from '@/shared/api/use-api-action';
+import type { ApiAction } from '@/shared/api/types/api-action.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
+import { useApiAction } from '@/shared/api/use-api-action';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 import { changePetMember } from '../api/change-pet-member';
-import { getMembershipErrorMessage } from '../model/get-membership-error-message';
-import type { PetMember } from '../model/pet-member';
+import { getMembershipErrorMessage } from '../messages/get-membership-error-message';
+import type { PetMember } from '../types/pet-member.types';
 
 interface MemberActionsProps {
     petId: string;

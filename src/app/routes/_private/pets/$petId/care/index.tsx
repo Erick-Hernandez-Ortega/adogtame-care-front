@@ -5,8 +5,8 @@ import { ensureLoaded } from '@/app/guards/ensure-loaded';
 import { useLoadedPet } from '@/app/guards/use-loaded-pet';
 import { getCareOverview } from '@/features/care/api/get-care-overview';
 import { CarePage } from '@/features/care/components/care-page';
-import type { RoutineProgress } from '@/features/care/model/routine-progress';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { RoutineProgress } from '@/features/care/types/care-view.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
 export const Route = createFileRoute('/_private/pets/$petId/care/')({
     loader: async ({

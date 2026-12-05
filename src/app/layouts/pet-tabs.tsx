@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
-import { getPetTabs, type PetTab } from '@/app/layouts/pet-navigation';
+import { getPetTabs } from '@/app/layouts/pet-navigation';
+import type { PetTab } from '@/app/types/navigation.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 export function PetTabs({ petId }: { petId: string }): ReactElement {

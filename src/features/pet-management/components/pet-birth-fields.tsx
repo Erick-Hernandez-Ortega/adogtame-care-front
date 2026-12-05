@@ -3,7 +3,8 @@ import type { ReactElement } from 'react';
 import { ChoiceGroup } from '@/shared/adogtame-care-ui/choice-group/choice-group';
 import { DateField } from '@/shared/adogtame-care-ui/date-field/date-field';
 import { m } from '@/shared/i18n/paraglide/messages.js';
-import type { PetFormValues } from '../model/parse-pet-form';
+
+import type { PetFormValues } from '../types/pet-form.types';
 
 interface PetBirthFieldsProps {
     error: string | undefined;

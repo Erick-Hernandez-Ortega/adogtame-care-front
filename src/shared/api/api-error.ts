@@ -1,18 +1,4 @@
-/** Codes produced by the frontend, for failures the backend cannot describe. */
-export const CLIENT_ERROR_CODES = {
-    network: 'NETWORK_ERROR',
-    invalidResponse: 'INVALID_RESPONSE',
-    unexpected: 'UNEXPECTED_ERROR',
-} as const;
-
-export interface ApiErrorDetails {
-    /** Backend error code, or one of `CLIENT_ERROR_CODES`. */
-    code: string;
-    /** HTTP status, or `null` when no response was received. */
-    status: number | null;
-    /** Seconds to wait before retrying, when the backend says so. */
-    retryAfterSeconds?: number | null;
-}
+import type { ApiErrorDetails } from './types/api-error.types';
 
 export class ApiError extends Error {
     readonly code: string;

@@ -2,8 +2,8 @@ import type { ReactElement } from 'react';
 
 import { getLocale } from '@/shared/i18n/paraglide/runtime.js';
 
-import type { CareHistoryEntry } from '../model/care-activity';
-import { formatCompletion } from '../model/format-completion';
+import type { CareHistoryEntry } from '../types/care-view.types';
+import { formatCompletion } from '../utils/format-completion';
 
 export function CareHistoryItem({ entry }: { entry: CareHistoryEntry }): ReactElement {
     return (

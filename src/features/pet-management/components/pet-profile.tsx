@@ -7,10 +7,10 @@ import { getCurrentUtcDate } from '@/shared/date/get-current-utc-date';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 import { getLocale } from '@/shared/i18n/paraglide/runtime.js';
 
-import { getPetAge } from '../model/get-pet-age';
-import { getSexLabel } from '../model/get-sex-label';
-import { getSpeciesLabel } from '../model/get-species-label';
-import type { PetDetail } from '../model/pet-detail';
+import type { PetDetail } from '../contracts/pet.contract';
+import { getPetAge } from '../messages/get-pet-age';
+import { getSexLabel } from '../messages/get-sex-label';
+import { getSpeciesLabel } from '../messages/get-species-label';
 
 /** Everything the backend knows about a pet. */
 export function PetProfile({ pet }: { pet: PetDetail }): ReactElement {

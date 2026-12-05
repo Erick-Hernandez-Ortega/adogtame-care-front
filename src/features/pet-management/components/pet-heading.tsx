@@ -4,8 +4,8 @@ import type { ReactElement } from 'react';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 import { cn } from '@/shared/lib/utils';
 
-import { getSpeciesLabel } from '../model/get-species-label';
-import type { PetSummary } from '../model/pet-summary';
+import type { PetSummary } from '../contracts/pet.contract';
+import { getSpeciesLabel } from '../messages/get-species-label';
 
 export function PetHeading({ pet }: { pet: PetSummary }): ReactElement {
     const Icon: LucideIcon = pet.species === 'DOG' ? Dog : Cat;

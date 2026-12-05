@@ -2,9 +2,9 @@ import type { ReactElement } from 'react';
 
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import { canManagePet } from '../model/pet-detail';
-import type { PetMember } from '../model/pet-member';
-import type { PetSummary } from '../model/pet-summary';
+import type { PetSummary } from '../contracts/pet.contract';
+import type { PetMember } from '../types/pet-member.types';
+import { canManagePet } from '../utils/can-manage-pet';
 import { LeavePetAction } from './leave-pet-action';
 import { MemberActions } from './member-actions';
 

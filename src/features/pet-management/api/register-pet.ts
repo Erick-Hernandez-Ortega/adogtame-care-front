@@ -1,10 +1,11 @@
 import { createServerFn } from '@tanstack/react-start';
 
-import type { ApiResult } from '@/shared/api/api-result';
 import { createServerApiClient } from '@/shared/api/create-server-api-client.server';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import { petRegistrationSchema } from '../model/pet-registration';
-import { createPet, type SavedPet } from './create-pet';
+import type { SavedPet } from '../contracts/pet.contract';
+import { petRegistrationSchema } from '../schemas/pet-registration.schema';
+import { createPet } from './create-pet';
 
 export const registerPet = createServerFn({ method: 'POST' })
     .validator(petRegistrationSchema)

@@ -1,7 +1,8 @@
 import { ENV } from '@/env';
 import { endSession, getAccessToken } from '@/shared/session/session.server';
 
-import { type ApiClient, createApiClient } from './api-client';
+import { createApiClient } from './api-client';
+import type { ApiClient } from './types/api-client.types';
 
 /** Backend client bound to the session of the current request. Server only. */
 export function createServerApiClient(): ApiClient {

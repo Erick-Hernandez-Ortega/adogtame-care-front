@@ -5,8 +5,7 @@ import { Button } from '@/shared/adogtame-care-ui/button/button';
 import { Card } from '@/shared/adogtame-care-ui/card/card';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import type { OpenCareForm } from '../model/open-care-form';
-import type { RoutineProgress } from '../model/routine-progress';
+import type { OpenCareForm, RoutineProgress } from '../types/care-view.types';
 import { RoutineCard } from './routine-card';
 import { RoutineForm } from './routine-form';
 

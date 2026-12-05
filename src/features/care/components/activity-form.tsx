@@ -7,11 +7,8 @@ import { TextareaField } from '@/shared/adogtame-care-ui/textarea-field/textarea
 import { toCivilDate } from '@/shared/date/civil-date';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import {
-    type ActivityFormOptions,
-    type ActivityFormState,
-    useActivityForm,
-} from '../hooks/use-activity-form';
+import { useActivityForm } from '../hooks/use-activity-form';
+import type { ActivityFormOptions, ActivityFormState } from '../types/care-form.types';
 import { FormButtons } from './form-buttons';
 
 /** Records that a routine was done. Only rendered after a click, so "now" is the browser's. */

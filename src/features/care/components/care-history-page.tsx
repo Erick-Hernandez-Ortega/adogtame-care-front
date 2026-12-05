@@ -2,10 +2,10 @@ import type { ReactElement } from 'react';
 
 import { Card } from '@/shared/adogtame-care-ui/card/card';
 import { LoadError } from '@/shared/adogtame-care-ui/load-error/load-error';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import type { CareHistoryEntry } from '../model/care-activity';
+import type { CareHistoryEntry } from '../types/care-view.types';
 import { CareHistoryItem } from './care-history-item';
 import { CareSectionNav } from './care-section-nav';
 

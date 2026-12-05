@@ -1,22 +1,18 @@
 import { useRouter } from '@tanstack/react-router';
 import { useState } from 'react';
 
-import type { RegistrationResult } from '../api/perform-registration';
 import { registerAccount } from '../api/register-account';
-import type { Credentials } from '../model/credentials';
-import { getRegistrationErrorMessage } from '../model/get-registration-error-message';
-import { validateRegistration } from '../model/validate-registration';
-import { type CredentialsForm, useCredentialsForm } from './use-credentials-form';
+import type { Credentials } from '../contracts/credentials.contract';
+import { getRegistrationErrorMessage } from '../messages/get-registration-error-message';
+import type { RegistrationResult } from '../types/auth-result.types';
+import type { CredentialsFormState, RegistrationFormState } from '../types/credentials-form.types';
+import { validateRegistration } from '../validations/validate-registration';
+import { useCredentialsForm } from './use-credentials-form';
 
-export interface RegistrationForm extends CredentialsForm {
-    /** The account exists but has no session: the user has to log in. */
-    isAwaitingLogin: boolean;
-}
-
-export function useRegistrationForm(returnPath?: string): RegistrationForm {
+export function useRegistrationForm(returnPath?: string): RegistrationFormState {
     const router: ReturnType<typeof useRouter> = useRouter();
     const [isAwaitingLogin, setIsAwaitingLogin] = useState<boolean>(false);
-    const form: CredentialsForm = useCredentialsForm({
+    const form: CredentialsFormState = useCredentialsForm({
         validate: validateRegistration,
         getErrorMessage: getRegistrationErrorMessage,
         send: async (credentials: Credentials): Promise<string | null> => {

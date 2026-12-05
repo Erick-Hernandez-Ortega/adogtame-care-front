@@ -2,10 +2,7 @@ import type { ReactElement } from 'react';
 
 import { FieldError } from '@/shared/adogtame-care-ui/field-error/field-error';
 
-export interface Choice {
-    value: string;
-    label: string;
-}
+import type { Choice } from './choice.types';
 
 /** Props of `ChoiceGroup`. */
 export interface ChoiceGroupProps {

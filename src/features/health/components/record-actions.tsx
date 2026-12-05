@@ -3,17 +3,18 @@ import type { ReactElement } from 'react';
 import { Button } from '@/shared/adogtame-care-ui/button/button';
 import { ConfirmButton } from '@/shared/adogtame-care-ui/confirm-button/confirm-button';
 import { FormError } from '@/shared/adogtame-care-ui/form-error/form-error';
-import type { ApiResult } from '@/shared/api/api-result';
-import { type ApiAction, useApiAction } from '@/shared/api/use-api-action';
+import type { ApiAction } from '@/shared/api/types/api-action.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
+import { useApiAction } from '@/shared/api/use-api-action';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 import { changeHealthRecord } from '../api/change-health-record';
-import type { RecordTarget } from '../api/health-requests';
-import type { ActiveForm } from '../model/active-form';
-import { getHealthErrorMessage } from '../model/get-health-error-message';
-import { HEALTH_KINDS } from '../model/health-kinds';
-import type { HealthRecord } from '../model/health-record';
-import type { RecordTransition } from '../model/record-kind';
+import type { RecordTarget } from '../contracts/health-inputs.contract';
+import type { HealthRecord } from '../contracts/health-record.contract';
+import { HEALTH_KINDS } from '../definitions/health-kinds';
+import { getHealthErrorMessage } from '../messages/get-health-error-message';
+import type { ActiveForm } from '../types/record-form.types';
+import type { RecordTransition } from '../types/record-kind.types';
 
 interface RecordActionsProps {
     target: RecordTarget;

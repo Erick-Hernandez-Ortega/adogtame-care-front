@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
-import { toAccessSearch } from '../model/to-return-path';
+import { toAccessSearch } from '../mappers/to-return-path';
 
 interface AuthSwitchProps {
     question: string;

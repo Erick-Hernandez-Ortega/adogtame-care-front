@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
 import { InvitationPage } from '@/features/pet-management/components/invitation-page';
-import { invitationIdSchema } from '@/features/pet-management/model/invitation';
+import { invitationIdSchema } from '@/features/pet-management/schemas/invitation.schema';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 export const Route = createFileRoute('/_private/invitations/$invitationId')({

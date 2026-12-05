@@ -1,7 +1,9 @@
-import type { ApiClient } from '@/shared/api/api-client';
-import { type ApiResult, toApiResult } from '@/shared/api/api-result';
+import { toApiResult } from '@/shared/api/api-result';
+import type { ApiClient } from '@/shared/api/types/api-client.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import { type PetDetail, petDetailSchema } from '../model/pet-detail';
+import type { PetDetail } from '../contracts/pet.contract';
+import { petDetailSchema } from '../schemas/pet-detail.schema';
 
 export function fetchPet(client: ApiClient, petId: string): Promise<ApiResult<PetDetail>> {
     return toApiResult(

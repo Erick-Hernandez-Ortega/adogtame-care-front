@@ -2,9 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 
 import { getAccessToken } from '@/shared/session/session.server';
 
-export interface Session {
-    isAuthenticated: boolean;
-}
+import type { Session } from '../types/auth-result.types';
 
 /** For the interface only: the backend verifies the token on every request. */
 export const getSession = createServerFn({ method: 'GET' }).handler(

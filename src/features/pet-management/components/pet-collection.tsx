@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react';
 
 import { LoadError } from '@/shared/adogtame-care-ui/load-error/load-error';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import type { PetSummary } from '../model/pet-summary';
+import type { PetSummary } from '../contracts/pet.contract';
 import { ArchivedPets } from './archived-pets';
 import { NoPets } from './no-pets';
 import { PetGrid } from './pet-grid';

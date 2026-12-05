@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { MetaTag, PageHead } from '@/shared/seo/build-page-head';
+import type { MetaTag, PageHead } from '@/shared/seo/types/page-head.types';
 
 import { buildLandingHead } from './build-landing-head';
 

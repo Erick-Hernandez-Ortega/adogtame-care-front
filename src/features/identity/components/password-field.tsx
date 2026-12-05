@@ -1,10 +1,12 @@
 import { Lock } from 'lucide-react';
 import { type ChangeEvent, type ReactElement, useState } from 'react';
+
 import { FieldError } from '@/shared/adogtame-care-ui/field-error/field-error';
 import { InputGroup } from '@/shared/adogtame-care-ui/input-group/input-group';
 import { Label } from '@/shared/adogtame-care-ui/label/label';
 import { m } from '@/shared/i18n/paraglide/messages.js';
-import { PASSWORD_MAXIMUM_LENGTH } from '../model/credentials';
+
+import { PASSWORD_MAXIMUM_LENGTH } from '../constants/credentials.constants';
 import { PasswordVisibilityButton } from './password-visibility-button';
 
 interface PasswordFieldProps {

@@ -3,14 +3,14 @@ import type { ReactElement } from 'react';
 import { toast } from 'sonner';
 
 import { buttonVariants } from '@/shared/adogtame-care-ui/button/button-variants';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 import { updatePet } from '../api/update-pet';
-import type { PetDetail } from '../model/pet-detail';
-import type { PetRegistration } from '../model/pet-registration';
-import { buildPetUpdate } from '../model/pet-update';
-import { toPetFormValues } from '../model/to-pet-form-values';
+import type { PetDetail } from '../contracts/pet.contract';
+import type { PetRegistration } from '../contracts/pet-requests.contract';
+import { buildPetUpdate } from '../mappers/build-pet-update';
+import { toPetFormValues } from '../mappers/to-pet-form-values';
 import { PetForm } from './pet-form';
 
 export function PetEditForm({ pet }: { pet: PetDetail }): ReactElement {

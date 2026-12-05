@@ -4,7 +4,7 @@ import type { ReactElement, ReactNode } from 'react';
 
 import { PetTabs } from '@/app/layouts/pet-tabs';
 import { PetHeading } from '@/features/pet-management/components/pet-heading';
-import type { PetDetail } from '@/features/pet-management/model/pet-detail';
+import type { PetDetail } from '@/features/pet-management/contracts/pet.contract';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 interface PetFrameProps {

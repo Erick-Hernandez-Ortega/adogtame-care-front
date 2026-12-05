@@ -6,12 +6,9 @@ import { TextField } from '@/shared/adogtame-care-ui/text-field/text-field';
 import { TextareaField } from '@/shared/adogtame-care-ui/textarea-field/textarea-field';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import {
-    type RoutineFormOptions,
-    type RoutineFormState,
-    useRoutineForm,
-} from '../hooks/use-routine-form';
-import { getTypeOptions } from '../model/get-care-labels';
+import { useRoutineForm } from '../hooks/use-routine-form';
+import { getTypeOptions } from '../messages/get-care-labels';
+import type { RoutineFormOptions, RoutineFormState } from '../types/care-form.types';
 import { FormButtons } from './form-buttons';
 import { RoutineFrequencyFields } from './routine-frequency-fields';
 

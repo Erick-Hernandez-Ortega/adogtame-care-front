@@ -1,11 +1,11 @@
 import { createServerFn } from '@tanstack/react-start';
 
-import type { ApiResult } from '@/shared/api/api-result';
 import { createServerApiClient } from '@/shared/api/create-server-api-client.server';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import type { HealthRecord } from '../model/health-record';
+import type { HealthRecord } from '../contracts/health-record.contract';
+import { recordTargetSchema } from '../schemas/health-input.schema';
 import { fetchHealthRecords } from './fetch-health-records';
-import { recordTargetSchema } from './health-input';
 
 export const listHealthRecords = createServerFn({ method: 'GET' })
     .validator(recordTargetSchema)

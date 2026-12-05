@@ -1,22 +1,15 @@
 import { createServerFn } from '@tanstack/react-start';
-import { z } from 'zod';
 
-import { type ApiResult, toApiResult } from '@/shared/api/api-result';
+import { toApiResult } from '@/shared/api/api-result';
 import { createServerApiClient } from '@/shared/api/create-server-api-client.server';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import {
-    type AnsweredInvitation,
-    answeredInvitationSchema,
-    invitationIdSchema,
-} from '../model/invitation';
+import type { AnsweredInvitation } from '../contracts/invitation.contract';
+import { answeredInvitationSchema } from '../schemas/invitation.schema';
+import { invitationAnswerSchema } from '../schemas/pet-input.schema';
 
 export const answerInvitation = createServerFn({ method: 'POST' })
-    .validator(
-        z.strictObject({
-            invitationId: invitationIdSchema,
-            action: z.enum(['accept', 'reject', 'cancel']),
-        }),
-    )
+    .validator(invitationAnswerSchema)
     .handler(
         async ({ data }): Promise<ApiResult<AnsweredInvitation>> =>
             await toApiResult(

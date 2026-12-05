@@ -1,8 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import type { ReactElement } from 'react';
 
-import { getPrivateNavigationLinks, type PrivateLink } from '@/app/layouts/private-navigation';
+import { getPrivateNavigationLinks } from '@/app/layouts/private-navigation';
 import { SidebarLogOut } from '@/app/layouts/sidebar-log-out';
+import type { PrivateLink } from '@/app/types/navigation.types';
 import { Logo } from '@/shared/adogtame-care-ui/logo/logo';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 

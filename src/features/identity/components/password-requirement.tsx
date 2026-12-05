@@ -4,8 +4,8 @@ import type { ReactElement } from 'react';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 import { cn } from '@/shared/lib/utils';
 
-import { getPasswordRuleMessage } from '../model/get-password-rule-message';
-import { meetsPasswordPolicy } from '../model/password-policy';
+import { getPasswordRuleMessage } from '../messages/get-password-rule-message';
+import { meetsPasswordPolicy } from '../validations/meets-password-policy';
 
 interface PasswordRequirementProps {
     id: string;

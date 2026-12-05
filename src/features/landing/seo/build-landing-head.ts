@@ -1,12 +1,9 @@
 import { m } from '@/shared/i18n/paraglide/messages.js';
-import type { Locale } from '@/shared/i18n/paraglide/runtime.js';
 import { buildAbsoluteUrl } from '@/shared/seo/build-absolute-url';
-import { buildPageHead, type PageHead, type SocialImage } from '@/shared/seo/build-page-head';
+import { buildPageHead } from '@/shared/seo/build-page-head';
+import type { PageHead, SocialImage } from '@/shared/seo/types/page-head.types';
 
-export interface LandingHeadInput {
-    siteUrl: string;
-    locale: Locale;
-}
+import type { LandingHeadInput } from '../types/landing-head.types';
 
 const SOCIAL_IMAGE_PATH: string = '/images/social-cover.jpg';
 

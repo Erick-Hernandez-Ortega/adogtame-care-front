@@ -3,7 +3,8 @@ import type { ReactElement } from 'react';
 import { AccountActions } from '@/app/layouts/account-actions';
 import { LocaleSwitcher } from '@/app/layouts/locale-switcher';
 import { MobileMenu } from '@/app/layouts/mobile-menu';
-import { getPublicNavigationLinks, type NavigationLink } from '@/app/layouts/public-navigation';
+import { getPublicNavigationLinks } from '@/app/layouts/public-navigation';
+import type { NavigationLink } from '@/app/types/navigation.types';
 import { Logo } from '@/shared/adogtame-care-ui/logo/logo';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 

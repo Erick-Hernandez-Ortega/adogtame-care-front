@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type Locale, overwriteGetLocale } from '@/shared/i18n/paraglide/runtime.js';
 
-import type { LoginResult } from '../api/perform-login';
+import type { LoginResult } from '../types/auth-result.types';
 import { LoginForm } from './login-form';
 
 const mocks = vi.hoisted(() => ({ logIn: vi.fn(), navigate: vi.fn(), clearCache: vi.fn() }));

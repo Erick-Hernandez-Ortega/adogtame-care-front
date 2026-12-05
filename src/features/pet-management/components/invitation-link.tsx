@@ -4,13 +4,14 @@ import { Button } from '@/shared/adogtame-care-ui/button/button';
 import { ConfirmButton } from '@/shared/adogtame-care-ui/confirm-button/confirm-button';
 import { FormError } from '@/shared/adogtame-care-ui/form-error/form-error';
 import { Input } from '@/shared/adogtame-care-ui/input/input';
-import type { ApiResult } from '@/shared/api/api-result';
-import { type ApiAction, useApiAction } from '@/shared/api/use-api-action';
+import type { ApiAction } from '@/shared/api/types/api-action.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
+import { useApiAction } from '@/shared/api/use-api-action';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 import { answerInvitation } from '../api/answer-invitation';
-import { getInvitationErrorMessage } from '../model/get-invitation-error-message';
-import type { AnsweredInvitation, CreatedInvitation } from '../model/invitation';
+import type { AnsweredInvitation, CreatedInvitation } from '../contracts/invitation.contract';
+import { getInvitationErrorMessage } from '../messages/get-invitation-error-message';
 
 interface InvitationLinkProps {
     invitation: CreatedInvitation;

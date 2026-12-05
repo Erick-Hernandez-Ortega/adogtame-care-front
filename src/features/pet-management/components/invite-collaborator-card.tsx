@@ -3,7 +3,7 @@ import { type ReactElement, useState } from 'react';
 import { Card } from '@/shared/adogtame-care-ui/card/card';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import type { CreatedInvitation } from '../model/invitation';
+import type { CreatedInvitation } from '../contracts/invitation.contract';
 import { InvitationLink } from './invitation-link';
 import { InviteForm } from './invite-form';
 

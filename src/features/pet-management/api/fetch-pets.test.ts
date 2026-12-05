@@ -1,9 +1,10 @@
 import { describe, expect, it, type Mock, vi } from 'vitest';
 
-import { type ApiClient, createApiClient } from '@/shared/api/api-client';
-import type { ApiResult } from '@/shared/api/api-result';
+import { createApiClient } from '@/shared/api/api-client';
+import type { ApiClient } from '@/shared/api/types/api-client.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import type { PetSummary } from '../model/pet-summary';
+import type { PetSummary } from '../contracts/pet.contract';
 import { fetchPets } from './fetch-pets';
 
 function buildPet(overrides: Partial<PetSummary>): PetSummary {

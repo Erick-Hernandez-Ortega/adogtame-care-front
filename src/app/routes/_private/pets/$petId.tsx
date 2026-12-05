@@ -4,10 +4,10 @@ import type { ReactElement } from 'react';
 import { ensureLoaded } from '@/app/guards/ensure-loaded';
 import { PetFrame } from '@/app/layouts/pet-frame';
 import { getPet } from '@/features/pet-management/api/get-pet';
-import type { PetDetail } from '@/features/pet-management/model/pet-detail';
-import { petIdSchema } from '@/features/pet-management/model/pet-id';
+import type { PetDetail } from '@/features/pet-management/contracts/pet.contract';
+import { petIdSchema } from '@/features/pet-management/schemas/pet-id.schema';
 import { LoadError } from '@/shared/adogtame-care-ui/load-error/load-error';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 interface PetParams {

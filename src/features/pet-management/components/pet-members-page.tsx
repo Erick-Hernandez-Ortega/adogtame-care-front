@@ -2,12 +2,12 @@ import type { ReactElement } from 'react';
 
 import { Card } from '@/shared/adogtame-care-ui/card/card';
 import { LoadError } from '@/shared/adogtame-care-ui/load-error/load-error';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import { canManagePet } from '../model/pet-detail';
-import type { PetMember } from '../model/pet-member';
-import type { PetSummary } from '../model/pet-summary';
+import type { PetSummary } from '../contracts/pet.contract';
+import type { PetMember } from '../types/pet-member.types';
+import { canManagePet } from '../utils/can-manage-pet';
 import { InviteCollaboratorCard } from './invite-collaborator-card';
 import { MemberRow } from './member-row';
 

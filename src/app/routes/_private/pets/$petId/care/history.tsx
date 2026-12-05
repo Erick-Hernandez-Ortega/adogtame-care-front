@@ -5,8 +5,8 @@ import { ensureLoaded } from '@/app/guards/ensure-loaded';
 import { useLoadedPet } from '@/app/guards/use-loaded-pet';
 import { getCareHistory } from '@/features/care/api/get-care-history';
 import { CareHistoryPage } from '@/features/care/components/care-history-page';
-import type { CareHistoryEntry } from '@/features/care/model/care-activity';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { CareHistoryEntry } from '@/features/care/types/care-view.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
 export const Route = createFileRoute('/_private/pets/$petId/care/history')({
     loader: async ({

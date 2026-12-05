@@ -3,7 +3,8 @@ import type { ReactElement } from 'react';
 
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import { type Feature, FeatureTile } from './feature-tile';
+import type { Feature } from '../types/feature.types';
+import { FeatureTile } from './feature-tile';
 
 export function PlatformSection(): ReactElement {
     const areas: Feature[] = [

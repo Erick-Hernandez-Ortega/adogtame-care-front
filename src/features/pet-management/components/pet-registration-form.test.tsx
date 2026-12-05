@@ -2,10 +2,10 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactElement, ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { ApiResult } from '@/shared/api/api-result';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { type Locale, overwriteGetLocale } from '@/shared/i18n/paraglide/runtime.js';
 
-import type { SavedPet } from '../api/create-pet';
+import type { SavedPet } from '../contracts/pet.contract';
 import { PetRegistrationForm } from './pet-registration-form';
 
 const mocks = vi.hoisted(() => ({

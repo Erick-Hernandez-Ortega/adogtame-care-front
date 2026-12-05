@@ -5,10 +5,10 @@ import { ensureLoaded } from '@/app/guards/ensure-loaded';
 import { useLoadedPet } from '@/app/guards/use-loaded-pet';
 import { listHealthRecords } from '@/features/health/api/list-health-records';
 import { HealthPage } from '@/features/health/components/health-page';
-import { isHealthKindId } from '@/features/health/model/health-kinds';
-import type { HealthRecord } from '@/features/health/model/health-record';
-import type { HealthKindId } from '@/features/health/model/record-kind';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { HealthRecord } from '@/features/health/contracts/health-record.contract';
+import type { HealthKindId } from '@/features/health/types/record-kind.types';
+import { isHealthKindId } from '@/features/health/utils/is-health-kind-id';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
 interface HealthParams {
     petId: string;

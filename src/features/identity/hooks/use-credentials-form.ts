@@ -1,26 +1,14 @@
 import { useHydrated } from '@tanstack/react-router';
 import { type FormEvent, useState } from 'react';
 
-import { CLIENT_ERROR_CODES } from '@/shared/api/api-error';
+import { CLIENT_ERROR_CODES } from '@/shared/api/constants/api-error.constants';
 
-import type { Credentials } from '../model/credentials';
-import type { CredentialsFieldErrors } from '../model/credentials-field-errors';
-
-export interface CredentialsFormOptions {
-    validate: (credentials: Credentials) => CredentialsFieldErrors;
-    /** Resolves with an error code, or `null` when it worked. */
-    send: (credentials: Credentials) => Promise<string | null>;
-    getErrorMessage: (code: string) => string;
-}
-
-export interface CredentialsForm {
-    fieldErrors: CredentialsFieldErrors;
-    errorMessage: string | null;
-    isSubmitting: boolean;
-    /** False until hydrated, so the browser never submits the form on its own. */
-    isReady: boolean;
-    handleSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>;
-}
+import type { Credentials } from '../contracts/credentials.contract';
+import type {
+    CredentialsFieldErrors,
+    CredentialsFormOptions,
+    CredentialsFormState,
+} from '../types/credentials-form.types';
 
 function readCredentials(form: HTMLFormElement): Credentials {
     const data: FormData = new FormData(form);
@@ -38,7 +26,7 @@ function focusFirstInvalidField(form: HTMLFormElement, errors: CredentialsFieldE
 }
 
 /** Validation, submission and error state of a form with email and password. */
-export function useCredentialsForm(options: CredentialsFormOptions): CredentialsForm {
+export function useCredentialsForm(options: CredentialsFormOptions): CredentialsFormState {
     const isReady: boolean = useHydrated();
     const [fieldErrors, setFieldErrors] = useState<CredentialsFieldErrors>({});
     const [errorMessage, setErrorMessage] = useState<string | null>(null);

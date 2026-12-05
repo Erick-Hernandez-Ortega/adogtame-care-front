@@ -6,8 +6,8 @@ import { Card } from '@/shared/adogtame-care-ui/card/card';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 import { cn } from '@/shared/lib/utils';
 
-import { getSpeciesLabel } from '../model/get-species-label';
-import type { PetSummary } from '../model/pet-summary';
+import type { PetSummary } from '../contracts/pet.contract';
+import { getSpeciesLabel } from '../messages/get-species-label';
 
 interface PetCardProps {
     pet: PetSummary;

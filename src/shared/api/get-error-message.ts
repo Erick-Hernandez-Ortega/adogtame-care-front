@@ -1,8 +1,7 @@
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import { CLIENT_ERROR_CODES } from './api-error';
-
-type MessageBuilder = () => string;
+import { CLIENT_ERROR_CODES } from './constants/api-error.constants';
+import type { MessageBuilder } from './types/message-builder.types';
 
 // Cross cutting codes only: each feature translates the codes of its own endpoints.
 const ERROR_MESSAGES: ReadonlyMap<string, MessageBuilder> = new Map<string, MessageBuilder>([

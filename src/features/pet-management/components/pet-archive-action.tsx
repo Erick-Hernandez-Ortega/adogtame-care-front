@@ -3,13 +3,14 @@ import type { ReactElement } from 'react';
 import { Button } from '@/shared/adogtame-care-ui/button/button';
 import { ConfirmButton } from '@/shared/adogtame-care-ui/confirm-button/confirm-button';
 import { FormError } from '@/shared/adogtame-care-ui/form-error/form-error';
-import type { ApiResult } from '@/shared/api/api-result';
-import { type ApiAction, useApiAction } from '@/shared/api/use-api-action';
+import type { ApiAction } from '@/shared/api/types/api-action.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
+import { useApiAction } from '@/shared/api/use-api-action';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 import { setPetStatus } from '../api/set-pet-status';
-import { getPetErrorMessage } from '../model/get-pet-error-message';
-import type { PetDetail } from '../model/pet-detail';
+import type { PetDetail } from '../contracts/pet.contract';
+import { getPetErrorMessage } from '../messages/get-pet-error-message';
 
 /** Lets an owner archive a pet, or bring it back. */
 export function PetArchiveAction({ pet }: { pet: PetDetail }): ReactElement | null {

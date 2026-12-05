@@ -3,9 +3,9 @@ import type { ReactElement } from 'react';
 import { ChoiceGroup } from '@/shared/adogtame-care-ui/choice-group/choice-group';
 import { TextField } from '@/shared/adogtame-care-ui/text-field/text-field';
 import { m } from '@/shared/i18n/paraglide/messages.js';
-import type { PetFormValues } from '../model/parse-pet-form';
-import { PET_TEXT_MAXIMUM_LENGTH } from '../model/pet-registration';
-import type { PetFieldErrors } from '../model/validate-pet-form';
+
+import { PET_TEXT_MAXIMUM_LENGTH } from '../constants/pet.constants';
+import type { PetFieldErrors, PetFormValues } from '../types/pet-form.types';
 
 interface PetIdentityFieldsProps {
     errors: PetFieldErrors;

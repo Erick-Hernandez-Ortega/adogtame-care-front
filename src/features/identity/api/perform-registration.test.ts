@@ -1,8 +1,10 @@
 import { describe, expect, it, type Mock, vi } from 'vitest';
 
-import { type ApiClient, createApiClient } from '@/shared/api/api-client';
+import { createApiClient } from '@/shared/api/api-client';
+import type { ApiClient } from '@/shared/api/types/api-client.types';
 
-import { performRegistration, type RegistrationResult } from './perform-registration';
+import type { RegistrationResult } from '../types/auth-result.types';
+import { performRegistration } from './perform-registration';
 
 function buildClient(...responses: Response[]): ApiClient {
     const fetchRequest: Mock<typeof fetch> = vi.fn<typeof fetch>();

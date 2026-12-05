@@ -2,11 +2,7 @@ import { useRouter } from '@tanstack/react-router';
 import { useState } from 'react';
 
 import { logOut } from '../api/log-out';
-
-export interface LogOut {
-    isLoggingOut: boolean;
-    handleLogOut: () => Promise<void>;
-}
+import type { LogOut } from '../types/log-out.types';
 
 export function useLogOut(): LogOut {
     const router: ReturnType<typeof useRouter> = useRouter();

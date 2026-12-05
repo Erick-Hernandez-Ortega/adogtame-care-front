@@ -2,7 +2,7 @@ import type { ReactElement } from 'react';
 
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import type { PetSummary } from '../model/pet-summary';
+import type { PetSummary } from '../contracts/pet.contract';
 import { PetGrid } from './pet-grid';
 
 /** Archived pets, folded away until asked for. */

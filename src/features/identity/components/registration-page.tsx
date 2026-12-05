@@ -1,7 +1,6 @@
 import type { ReactElement } from 'react';
 
 import { m } from '@/shared/i18n/paraglide/messages.js';
-
 import { AuthCard } from './auth-card';
 import { AuthSwitch } from './auth-switch';
 import { RegistrationForm } from './registration-form';

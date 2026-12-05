@@ -3,8 +3,8 @@ import type { ReactElement } from 'react';
 
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import { HEALTH_KINDS } from '../model/health-kinds';
-import type { RecordKind } from '../model/record-kind';
+import { HEALTH_KINDS } from '../definitions/health-kinds';
+import type { RecordKind } from '../types/record-kind.types';
 
 export function HealthSectionNav({ petId }: { petId: string }): ReactElement {
     return (

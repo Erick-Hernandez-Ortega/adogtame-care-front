@@ -4,7 +4,8 @@ import type { ReactElement } from 'react';
 import { redirectWhenAuthenticated } from '@/app/guards/redirect-when-authenticated';
 import { AuthLayout } from '@/app/layouts/auth-layout';
 import { RegistrationPage } from '@/features/identity/components/registration-page';
-import { type AccessSearch, toAccessSearch } from '@/features/identity/model/to-return-path';
+import { toAccessSearch } from '@/features/identity/mappers/to-return-path';
+import type { AccessSearch } from '@/features/identity/types/access-search.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 export const Route = createFileRoute('/register')({

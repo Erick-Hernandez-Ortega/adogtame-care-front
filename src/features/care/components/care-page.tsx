@@ -1,10 +1,10 @@
 import type { ReactElement } from 'react';
 
 import { LoadError } from '@/shared/adogtame-care-ui/load-error/load-error';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import type { RoutineProgress } from '../model/routine-progress';
+import type { RoutineProgress } from '../types/care-view.types';
 import { CareSectionNav } from './care-section-nav';
 import { RoutineList } from './routine-list';
 

@@ -1,8 +1,10 @@
 import { describe, expect, it, type Mock, vi } from 'vitest';
 
-import { type ApiClient, createApiClient } from '@/shared/api/api-client';
+import { createApiClient } from '@/shared/api/api-client';
+import type { ApiClient } from '@/shared/api/types/api-client.types';
 
-import { type LoginResult, performLogin } from './perform-login';
+import type { LoginResult } from '../types/auth-result.types';
+import { performLogin } from './perform-login';
 
 function buildClient(response: Response): ApiClient {
     return createApiClient({

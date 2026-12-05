@@ -2,8 +2,8 @@ import type { ReactElement } from 'react';
 
 import { AddPetLink } from '@/features/pet-management/components/add-pet-link';
 import { PetCollection } from '@/features/pet-management/components/pet-collection';
-import type { PetSummary } from '@/features/pet-management/model/pet-summary';
-import type { ApiResult } from '@/shared/api/api-result';
+import type { PetSummary } from '@/features/pet-management/contracts/pet.contract';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 interface DashboardPageProps {

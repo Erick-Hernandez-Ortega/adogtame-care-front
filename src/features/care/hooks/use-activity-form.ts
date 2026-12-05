@@ -1,29 +1,21 @@
 import { type FormEvent, useState } from 'react';
 import { toast } from 'sonner';
 
-import type { ApiResult } from '@/shared/api/api-result';
-import { type ApiAction, useApiAction } from '@/shared/api/use-api-action';
+import type { ApiAction } from '@/shared/api/types/api-action.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
+import { useApiAction } from '@/shared/api/use-api-action';
 import { focusFirstInvalidField, readFormValues } from '@/shared/form/form-elements';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
 import { logCareActivity } from '../api/log-care-activity';
-import { getCareErrorMessage } from '../model/get-care-error-message';
-import {
-    type ActivityErrors,
-    type ParsedActivityForm,
-    parseActivityForm,
-} from '../model/parse-activity-form';
-
-export interface ActivityFormOptions {
-    petId: string;
-    routineId: string;
-    onDone: () => void;
-}
-
-export interface ActivityFormState extends Omit<ApiAction, 'run'> {
-    fieldErrors: ActivityErrors;
-    handleSubmit: (event: FormEvent<HTMLFormElement>) => Promise<void>;
-}
+import { parseActivityForm } from '../mappers/parse-activity-form';
+import { getCareErrorMessage } from '../messages/get-care-error-message';
+import type {
+    ActivityErrors,
+    ActivityFormOptions,
+    ActivityFormState,
+    ParsedActivityForm,
+} from '../types/care-form.types';
 
 export function useActivityForm(options: ActivityFormOptions): ActivityFormState {
     const { run, ...action }: ApiAction = useApiAction(getCareErrorMessage);

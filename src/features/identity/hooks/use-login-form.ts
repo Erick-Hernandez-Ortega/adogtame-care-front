@@ -1,13 +1,14 @@
 import { useRouter } from '@tanstack/react-router';
 
 import { logIn } from '../api/log-in';
-import type { LoginResult } from '../api/perform-login';
-import type { Credentials } from '../model/credentials';
-import { getLoginErrorMessage } from '../model/get-login-error-message';
-import { validateLoginCredentials } from '../model/validate-login-credentials';
-import { type CredentialsForm, useCredentialsForm } from './use-credentials-form';
+import type { Credentials } from '../contracts/credentials.contract';
+import { getLoginErrorMessage } from '../messages/get-login-error-message';
+import type { LoginResult } from '../types/auth-result.types';
+import type { CredentialsFormState } from '../types/credentials-form.types';
+import { validateLoginCredentials } from '../validations/validate-login-credentials';
+import { useCredentialsForm } from './use-credentials-form';
 
-export function useLoginForm(returnPath?: string): CredentialsForm {
+export function useLoginForm(returnPath?: string): CredentialsFormState {
     const router: ReturnType<typeof useRouter> = useRouter();
 
     return useCredentialsForm({

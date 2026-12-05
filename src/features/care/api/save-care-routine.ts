@@ -1,9 +1,10 @@
 import { createServerFn } from '@tanstack/react-start';
 
-import { type ApiResult, toApiResult } from '@/shared/api/api-result';
+import { toApiResult } from '@/shared/api/api-result';
 import { createServerApiClient } from '@/shared/api/create-server-api-client.server';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import { routineSaveSchema } from './care-input';
+import { routineSaveSchema } from '../schemas/care-input.schema';
 import { buildRoutineRequest } from './care-requests';
 
 export const saveCareRoutine = createServerFn({ method: 'POST' })

@@ -2,9 +2,9 @@ import { type ReactElement, useState } from 'react';
 
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import type { RecordTarget } from '../api/health-requests';
-import type { ActiveForm } from '../model/active-form';
-import type { HealthRecord } from '../model/health-record';
+import type { RecordTarget } from '../contracts/health-inputs.contract';
+import type { HealthRecord } from '../contracts/health-record.contract';
+import type { ActiveForm } from '../types/record-form.types';
 import { NewRecord } from './new-record';
 import { RecordCard } from './record-card';
 

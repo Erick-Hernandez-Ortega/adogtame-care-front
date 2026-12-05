@@ -1,4 +1,5 @@
-import { readTokenClaims, type TokenClaims } from './read-token-claims';
+import type { TokenClaims } from './contracts/token-claims.contract';
+import { readTokenClaims } from './read-token-claims';
 
 /** Expiry of the access token, used to size the cookie. */
 export function readTokenExpiry(token: string): Date | null {

@@ -6,8 +6,8 @@ import { FormError } from '@/shared/adogtame-care-ui/form-error/form-error';
 import { getCurrentUtcDate } from '@/shared/date/get-current-utc-date';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import { type PetFormOptions, type PetFormState, usePetForm } from '../hooks/use-pet-form';
-import type { PetFormValues } from '../model/parse-pet-form';
+import { usePetForm } from '../hooks/use-pet-form';
+import type { PetFormOptions, PetFormState, PetFormValues } from '../types/pet-form.types';
 import { PetBirthFields } from './pet-birth-fields';
 import { PetExtraFields } from './pet-extra-fields';
 import { PetIdentityFields } from './pet-identity-fields';

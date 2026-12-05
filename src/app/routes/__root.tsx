@@ -2,12 +2,11 @@ import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from '@tanst
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import type { ReactElement } from 'react';
 
+import type { RouterAppContext } from '@/app/types/router.types';
 import { Toaster } from '@/shared/adogtame-care-ui/toaster/toaster';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 import { getLocale } from '@/shared/i18n/paraglide/runtime.js';
 import appStylesUrl from '@/shared/styles/globals.css?url';
-
-export type RouterAppContext = Record<string, never>;
 
 export const Route = createRootRouteWithContext<RouterAppContext>()({
     head: () => ({

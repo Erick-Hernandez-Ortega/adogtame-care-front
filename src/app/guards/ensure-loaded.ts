@@ -1,6 +1,6 @@
 import { notFound, redirect } from '@tanstack/react-router';
 
-import type { ApiResult } from '@/shared/api/api-result';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
 /** Handles the failures every protected loader shares. Others are shown by the page. */
 export function ensureLoaded<Data>(result: ApiResult<Data>): ApiResult<Data> {

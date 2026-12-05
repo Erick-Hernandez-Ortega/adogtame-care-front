@@ -1,12 +1,14 @@
-import type { ApiClient } from '@/shared/api/api-client';
-import { type ApiResult, toApiResult } from '@/shared/api/api-result';
+import { toApiResult } from '@/shared/api/api-result';
 import { fetchAllPages } from '@/shared/api/fetch-all-pages';
+import type { ApiClient } from '@/shared/api/types/api-client.types';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import { HEALTH_KINDS } from '../model/health-kinds';
-import { buildRecordSchema, type HealthRecord } from '../model/health-record';
-import type { RecordField } from '../model/record-field';
-import type { RecordKind } from '../model/record-kind';
-import { buildCollectionPath, type RecordTarget } from './health-requests';
+import type { RecordTarget } from '../contracts/health-inputs.contract';
+import type { HealthRecord } from '../contracts/health-record.contract';
+import { HEALTH_KINDS } from '../definitions/health-kinds';
+import { buildRecordSchema } from '../schemas/health-record.schema';
+import type { RecordField, RecordKind } from '../types/record-kind.types';
+import { buildCollectionPath } from './health-requests';
 
 export function fetchHealthRecords(
     client: ApiClient,

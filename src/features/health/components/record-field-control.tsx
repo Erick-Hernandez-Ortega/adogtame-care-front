@@ -7,7 +7,7 @@ import { TextareaField } from '@/shared/adogtame-care-ui/textarea-field/textarea
 import { getCurrentUtcDate } from '@/shared/date/get-current-utc-date';
 import { m } from '@/shared/i18n/paraglide/messages.js';
 
-import type { RecordField } from '../model/record-field';
+import type { RecordField } from '../types/record-kind.types';
 
 interface RecordFieldControlProps {
     field: RecordField;

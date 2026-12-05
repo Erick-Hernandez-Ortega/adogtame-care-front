@@ -1,8 +1,9 @@
-import { z } from 'zod';
+import type { z } from 'zod';
 
-import { ApiError, CLIENT_ERROR_CODES } from './api-error';
-
-const errorBodySchema: z.ZodType<{ code: string }> = z.object({ code: z.string() });
+import { ApiError } from './api-error';
+import { CLIENT_ERROR_CODES } from './constants/api-error.constants';
+import type { ApiErrorBody } from './contracts/api-error-body.contract';
+import { apiErrorBodySchema } from './schemas/api-error-body.schema';
 
 function readRetryAfter(response: Response): number | null {
     const header: string | null = response.headers.get('retry-after');
@@ -14,7 +15,7 @@ function readRetryAfter(response: Response): number | null {
 /** Turns a non successful response into an `ApiError`. */
 export async function readApiError(response: Response): Promise<ApiError> {
     const body: unknown = await response.json().catch((): null => null);
-    const result: z.ZodSafeParseResult<{ code: string }> = errorBodySchema.safeParse(body);
+    const result: z.ZodSafeParseResult<ApiErrorBody> = apiErrorBodySchema.safeParse(body);
 
     return new ApiError({
         code: result.success ? result.data.code : CLIENT_ERROR_CODES.unexpected,

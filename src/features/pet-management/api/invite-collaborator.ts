@@ -1,14 +1,15 @@
 import { createServerFn } from '@tanstack/react-start';
-import { z } from 'zod';
 
-import { type ApiResult, toApiResult } from '@/shared/api/api-result';
+import { toApiResult } from '@/shared/api/api-result';
 import { createServerApiClient } from '@/shared/api/create-server-api-client.server';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
 
-import { type CreatedInvitation, createdInvitationSchema } from '../model/invitation';
-import { petIdSchema } from '../model/pet-id';
+import type { CreatedInvitation } from '../contracts/invitation.contract';
+import { createdInvitationSchema } from '../schemas/invitation.schema';
+import { invitationRequestSchema } from '../schemas/pet-input.schema';
 
 export const inviteCollaborator = createServerFn({ method: 'POST' })
-    .validator(z.strictObject({ petId: petIdSchema, email: z.string().max(508) }))
+    .validator(invitationRequestSchema)
     .handler(
         async ({ data }): Promise<ApiResult<CreatedInvitation>> =>
             await toApiResult(

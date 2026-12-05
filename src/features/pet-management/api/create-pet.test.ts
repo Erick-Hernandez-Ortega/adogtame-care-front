@@ -1,10 +1,10 @@
 import { describe, expect, it, type Mock, vi } from 'vitest';
 
 import { createApiClient } from '@/shared/api/api-client';
-import type { ApiResult } from '@/shared/api/api-result';
-
-import type { PetRegistration } from '../model/pet-registration';
-import { createPet, type SavedPet } from './create-pet';
+import type { ApiResult } from '@/shared/api/types/api-result.types';
+import type { SavedPet } from '../contracts/pet.contract';
+import type { PetRegistration } from '../contracts/pet-requests.contract';
+import { createPet } from './create-pet';
 
 const REGISTRATION: PetRegistration = {
     name: 'Luna',
