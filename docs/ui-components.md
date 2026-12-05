@@ -51,8 +51,11 @@ the editor to read its documentation.
 | `Button`          | `button/button`                     |                                                                                                                                     |
 | `Card`            | `card/card`                         | Header, Title, Description, Action, Content, Footer                                                                                 |
 | `Checkbox`        | `checkbox/checkbox`                 |                                                                                                                                     |
+| `ChoiceGroup`     | `choice-group/choice-group`         | Own component, native radios                                                                                                        |
 | `DropdownMenu`    | `dropdown-menu/dropdown-menu`       | Trigger, Portal, Content, Group, Label, Item, CheckboxItem, RadioGroup, RadioItem, Separator, Shortcut, Sub, SubTrigger, SubContent |
 | `Empty`           | `empty/empty`                       | Header, Media, Title, Description, Content                                                                                          |
+| `FieldError`      | `field-error/field-error`           | Own component                                                                                                                       |
+| `FormError`       | `form-error/form-error`             | Own component                                                                                                                       |
 | `Input`           | `input/input`                       |                                                                                                                                     |
 | `InputGroup`      | `input-group/input-group`           | Addon, Button, Text, Input, Textarea                                                                                                |
 | `Label`           | `label/label`                       |                                                                                                                                     |

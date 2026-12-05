@@ -9,6 +9,7 @@ a screen is built.
 | Login        | `/login`     | Implemented | `identity`       |
 | Registration | `/register`  | Implemented | `identity`       |
 | Dashboard    | `/dashboard` | Partial     | `pet-management` |
+| New pet      | `/pets/new`  | Implemented | `pet-management` |
 | Pet detail   | to decide    | Pending     | `pet-management` |
 
 ## Landing
@@ -42,6 +43,11 @@ health and care.
 Dark indigo sidebar (`sidebar` tokens) with the active item marked, greeting, four
 summary tiles (pets, health records, pending activities, collaborators), pet cards
 and upcoming activities. On phones the sidebar becomes a menu.
+
+## New pet
+
+Not in the boards. Back link, title, a card with the fields, native radio buttons
+for short choices, and cancel and save actions.
 
 ## Pet detail
 

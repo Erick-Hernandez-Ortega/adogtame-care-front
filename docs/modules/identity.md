@@ -58,7 +58,7 @@ src/features/identity/
 ├── model/       # Credential bounds, password policy, validation, error messages
 ├── api/         # performLogin, performRegistration and the server functions
 ├── hooks/       # useCredentialsForm and the login, registration and logout hooks
-└── components/  # Pages, forms, fields, AuthCard, LogOutButton
+└── components/  # Pages, forms, credential fields, AuthCard, LogOutButton
 ```
 
 `app/guards` holds `requireSession`, used by the `_private` layout route, and

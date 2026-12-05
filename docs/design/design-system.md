@@ -82,6 +82,7 @@ Style changes live in the wrappers (see [UI components](../ui-components.md)).
 | Disabled button   | `Button disabled`                                          |
 | Link as button    | `<a className={buttonVariants(...)}>`                      |
 | Card              | `Card`                                                     |
+| Short choices     | `ChoiceGroup`                                              |
 | Text field        | `Input`, or `InputGroup` for icons and the password toggle |
 | Remember / checks | `Checkbox`                                                 |
 | Feedback          | `Toaster` for toasts, `Skeleton` and `Loader` for loading  |
